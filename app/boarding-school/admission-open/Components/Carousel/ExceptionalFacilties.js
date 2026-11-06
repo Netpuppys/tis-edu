@@ -13,6 +13,7 @@ function ExceptionalFacilties() {
   const features = [
     {
       image: classroom,
+      alt: "Dehradun Residential School",
       name: (
         <>
           Digital <span className="text-[#b90124]">Workstations</span>
@@ -28,6 +29,7 @@ function ExceptionalFacilties() {
     },
     {
       image: lab,
+      alt: "Best Girls Boarding School in Dehradun with Fees",
       name: (
         <>
           Well-Equipped <span className="text-[#b90124]">Laboratories</span>
@@ -44,6 +46,7 @@ function ExceptionalFacilties() {
     },
     {
       image: library,
+      alt: "Girls Boarding School in Dehradun",
       name: (
         <>
           Library with{" "}
@@ -60,6 +63,7 @@ function ExceptionalFacilties() {
     },
     {
       image: clubs,
+      alt: "Dehradun Boarding School for Girls",
       name: (
         <>
           Multiple Clubs <span className="text-[#b90124]">& Societies</span>
@@ -74,6 +78,7 @@ function ExceptionalFacilties() {
     },
     {
       image: gymnasium,
+      alt: "Boarding School in Dehradun for Boys with Fees",
       name: (
         <>
           Enriching Fitness{" "}
@@ -154,7 +159,7 @@ function ExceptionalFacilties() {
               <div className="flex flex-col md:flex-row h-[380px] md:h-[250px] rounded-3xl w-[85%] border border-[#b90124] overflow-hidden mx-auto md:items-center md:justify-center">
                 <Image
                   src={feature.image}
-                  alt=""
+                  alt={feature.alt}
                   className="w-full md:w-[50%] h-[200px] md:h-full object-cover"
                 />
                 <div

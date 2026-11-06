@@ -1,18 +1,9 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import "../../../styles/globalComponents/navbar/NavBar.css";
 import "../../../styles/home/HomeLayout.css";
-import ActivityGrid from "@/components/home/components/activityGrid/ActivityGrid";
-import Ranking from "@/components/home/components/Ranking/ranking";
-import SixthSection from "@/components/home/components/sixthSection/sixthSection";
-import AwardSection from "@/components/home/components/awardsSection/AwardSection";
-import ParentsReviews from "@/components/home/components/parentsReviews/ParentsReviews";
-import HeroLanding from "../admission-open/Components/Hero/HeroLanding";
-import Banner from "../admission-open/Components/Banner/Banner";
-import ExceptionalFacilties from "../admission-open/Components/Carousel/ExceptionalFacilties";
-import GoogleReviews from "../admission-open/Components/Hero/components/GoogleReviews";
-import Stats from "@/components/home/components/TisByNumbers/stats";
 import { FaPhone } from "react-icons/fa6";
 import { useMobile } from "@/components/globalComponents/IsMobileContext";
 import { FaWhatsapp } from "react-icons/fa";
@@ -20,9 +11,30 @@ import scrollArrow from "../../../public/icons/downArrowDoodle.svg";
 import campusAerial from "../../../public/backgrounds/schoolTopView.webp";
 import Image from "next/image";
 import NewStats from "@/components/home/components/stats/stats";
-import TisByNumbers from "@/components/home/components/TisByNumbers/TisByNumbers";
 import { SiGoogleforms } from "react-icons/si";
 import CarouselPage from "../admission-open/Components/Banner/CarouselPage";
+
+// Below-the-fold sections are split into separate JS chunks so the hero +
+// enquiry form become interactive sooner. They are still server-rendered for SEO.
+const Ranking = dynamic(() => import("@/components/home/components/Ranking/ranking"));
+const ExceptionalFacilties = dynamic(() =>
+  import("../admission-open/Components/Carousel/ExceptionalFacilties")
+);
+const ActivityGrid = dynamic(() =>
+  import("@/components/home/components/activityGrid/ActivityGrid")
+);
+const TisByNumbers = dynamic(() =>
+  import("@/components/home/components/TisByNumbers/TisByNumbers")
+);
+const AwardSection = dynamic(() =>
+  import("@/components/home/components/awardsSection/AwardSection")
+);
+const ParentsReviews = dynamic(() =>
+  import("@/components/home/components/parentsReviews/ParentsReviews")
+);
+const GoogleReviews = dynamic(() =>
+  import("../admission-open/Components/Hero/components/GoogleReviews")
+);
 const LandingLayout = () => {
   const bubbleRef = useRef(null);
   const scrollRef = useRef();
@@ -33,8 +45,11 @@ const LandingLayout = () => {
   const handleScrollArrow = () => {
     scrollRef.current?.scrollIntoView({ behavior: "smooth" });
   };
-  const searchParams = new URLSearchParams(window.location.search);
-  const utmSource = searchParams.get("utm_source");
+  // Read UTM after mount (window is not available during server render).
+  const [utmSource, setUtmSource] = useState(null);
+  useEffect(() => {
+    setUtmSource(new URLSearchParams(window.location.search).get("utm_source"));
+  }, []);
 
   return (
     <div className="home-layout-container">
@@ -77,7 +92,7 @@ const LandingLayout = () => {
               <div className="relative overflow-hidden rounded-2xl md:rounded-[32px] shadow-2xl">
                 <Image
                   src={campusAerial}
-                  alt="Tulas International School campus"
+                  alt="Best Boarding School for Boys in Dehradun"
                   fill
                   sizes="(max-width: 768px) 92vw, 80vw"
                   className="object-cover scale-105"
