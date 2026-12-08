@@ -1,0 +1,509 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* archive/ holds unused files kept for reference: don't build classes from it. */
+@source not "../../archive";
+
+/* ----- Theme tokens -----
+   Token names match tulas_rev so the shared components (Button, Wrapper,
+   Slider, Popup) work unchanged; the values are TIS brand colours.
+   Use these (text-primary, bg-navy, ...) instead of raw hex in new code. */
+@theme inline {
+  --color-primary: #b90124; /* TIS red */
+  --color-orange-deep: #660113;
+  --color-secondary: #60bab1; /* TIS teal */
+  --color-navy: #202833;
+  --color-navy-deep: #1c1c1c;
+  --color-ivory: #f8f5f0;
+  --color-ink-soft: #4b4b4b;
+
+  --color-white: white;
+  --color-white1: #f4f4f4;
+  --color-gray1: #565656;
+  --color-gray2: #9a9a9a;
+  --color-gray3: #e8e8e8;
+  --color-light_orange: #ffe4e4;
+  --color-black1: #212121;
+
+  --background-linear1: linear-gradient(135deg, #202833 0%, #1c1c1c 55%, #660113 100%);
+  --background-linear2: radial-gradient(circle, #304352, #616b79, #9397a1, #c5c5cb, #f7f7f7);
+
+  --shadow-orange-glow: 0 4px 16px rgba(185, 1, 36, 0.4);
+  --shadow-orange-light: 0 4px 16px rgba(185 1 36 / 0.19);
+  --shadow-navy-card: 0 12px 6px 5px rgba(32, 40, 51, 0.1);
+  --shadow-navy-heavy: 0 24px 60px rgba(32, 40, 51, 0.22);
+  --shadow-dark-heavy: 0 24px 60px rgba(0, 0, 0, 0.4);
+  --shadow-orange-heavy: 0 8px 24px rgba(185, 1, 36, 0.4);
+  --shadow-dark-soft: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ----- Tailwind v3 compatibility -----
+   The site was designed on Tailwind v3. These keep it looking the same on v4. */
+
+/* v3 default font stacks (Tailwind 4.3 changed font-sans and font-mono,
+   which would swap fonts on Windows/Android for text using the defaults). */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* v3 default colours (v4 changed the palette, e.g. red-600, gray-700). */
+@theme {
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-yellow-50: #fefce8;
+  --color-yellow-100: #fef9c3;
+  --color-yellow-200: #fef08a;
+  --color-yellow-300: #fde047;
+  --color-yellow-400: #facc15;
+  --color-yellow-500: #eab308;
+  --color-yellow-600: #ca8a04;
+  --color-yellow-700: #a16207;
+  --color-yellow-800: #854d0e;
+  --color-yellow-900: #713f12;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+}
+
+/* v3 applied hover styles on touch devices too. */
+@custom-variant hover (&:hover);
+
+/* Tailwind v3's space-x/space-y selector: every visible child after the first.
+   v4's space-* spaces from the other side (margin on all but the last child),
+   which moved things on pages built for v3, so those pages use
+   `siblings:mt-4 siblings:mb-0` (= v3 space-y-4) instead. */
+@custom-variant siblings (& > :not([hidden]) ~ :not([hidden]));
+
+/* Header breakpoints, inclusive like the original navbar CSS (max-width).
+   Tailwind's own max-* variants are exclusive (width < N), which would move
+   the switch by one pixel, e.g. at 768px (iPad portrait). Later ones win. */
+@custom-variant upto-1600 (@media (max-width: 1600px));
+@custom-variant upto-1500 (@media (max-width: 1500px));
+@custom-variant upto-1400 (@media (max-width: 1400px));
+@custom-variant upto-1000 (@media (max-width: 1000px));
+@custom-variant upto-768 (@media (max-width: 768px));
+
+@layer base {
+  /* v3 borders defaulted to gray-200; v4 uses the text colour. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  /* v3 placeholders were gray-400; v4 uses the text colour at 50%. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+  /* v3 gave buttons a pointer cursor; v4 uses the default cursor. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ----- Animations (moved from tailwind.config.js) ----- */
+@theme {
+  --animate-scrollSpin: scrollSpin 6s linear infinite;
+  --animate-scrollSpinExpand: scrollSpinExpand 0.1s linear;
+  --animate-translateLeft: translateLeft 0.8s linear;
+  --animate-translateLeftMenu: translateLeftMenu 0.3s linear;
+  --animate-translateRight: translateRight 0.8s linear;
+  --animate-translateRightHalf: translateRightHalf 0.2s linear;
+  --animate-translateRightMenu: translateRightMenu 0.3s linear;
+  --animate-translateTop: translateTop 0.8s linear;
+  --animate-translateBottom: translateBottom 0.8s linear;
+  --animate-translateBottomHalf: translateBottomHalf 0.2s linear;
+  --animate-scrollAnimation: scrollAnimation 0.6s infinite alternate;
+  --animate-overlay: overlay 0.5s ease;
+  --animate-backgroundColor: backgroundColor 0.5s ease-in;
+  --animate-marquee: marquee 6s infinite;
+  --animate-marqueeOpposite: marqueeOpposite 6s infinite;
+
+  /* Header (src/app/header.jsx) */
+  --animate-nav-underline: nav-underline 0.2s linear;
+  --animate-nav-menu-label: nav-menu-label 300ms ease-out;
+  --animate-nav-close-spin: nav-close-spin 800ms ease-in-out;
+  --animate-nav-expand-spin: nav-expand-spin 150ms ease;
+
+  @keyframes nav-underline {
+    from { transform: translateY(0); }
+    to { transform: translateY(-0.2rem); }
+  }
+  @keyframes nav-menu-label {
+    from { transform: rotate(20deg); opacity: 0; }
+    to { transform: rotate(0deg); opacity: 1; }
+  }
+  @keyframes nav-close-spin {
+    from { transform: rotate(-270deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes nav-expand-spin {
+    from { transform: rotate(-90deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+  }
+  @keyframes marqueeOpposite {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0%); }
+  }
+  @keyframes backgroundColor {
+    from { bottom: 2.5rem; }
+    to { top: 2.5rem; }
+  }
+  @keyframes overlay {
+    from { background: transparent; opacity: 0; }
+    to { background: #ffffff; opacity: 0.6; }
+  }
+  @keyframes scrollAnimation {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-30px); }
+  }
+  @keyframes scrollSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes scrollSpinExpand {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(90deg); }
+  }
+  @keyframes translateLeft {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0%); }
+  }
+  @keyframes translateRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0%); }
+  }
+  @keyframes translateRightHalf {
+    from { transform: translateX(20%); }
+    to { transform: translateX(0%); }
+  }
+  @keyframes translateLeftMenu {
+    from { left: -100%; transform: translateX(-100%); }
+    to { left: 0px; transform: translateX(0%); }
+  }
+  @keyframes translateRightMenu {
+    from { left: 0px; transform: translateX(0%); }
+    to { left: -100%; transform: translateX(-100%); }
+  }
+  @keyframes translateTop {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0%); }
+  }
+  @keyframes translateBottom {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0%); }
+  }
+  @keyframes translateBottomHalf {
+    from { transform: translateY(25%); }
+    to { transform: translateY(0%); }
+  }
+}
+
+/* Keep semantic headings inside their available width (shared Text component). */
+.heading-wrap {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* Scale down large text on screens <= 640px (shared Text component). */
+@media (max-width: 640px) {
+  .responsive-text {
+    font-size: calc(var(--text-size) * 0.65) !important;
+    line-height: calc(var(--line-height) * 0.8) !important;
+  }
+}
+
+:root {
+  background-color: white;
+}
+
+@font-face {
+  font-family: "Mirador";
+  src: url("../assets/fonts/mirador-bold-demo.otf");
+}
+@font-face {
+  font-family: "Helvetica";
+  src: url("../assets/fonts/helvetica-now-display-light.ttf");
+}
+@font-face {
+  font-family: "HelveticaBold";
+  src: url("../assets/fonts/helvetica-bold.woff");
+}
+@font-face {
+  font-family: "Mirador800";
+  src: url("../assets/fonts/mirador-black-italic.otf");
+}
+@font-face {
+  font-family: "Miltonian";
+  src: url("../assets/fonts/miltonian-regular.ttf");
+}
+@font-face {
+  font-family: "darwin-pro";
+  src: url("../assets/fonts/darwin-pro-light.otf");
+}
+@font-face {
+  font-family: "TT Chocolates";
+  src: url("../assets/fonts/tt-chocolates-trial-regular.otf");
+}
+@font-face {
+  font-family: "TTChocolates";
+  src: url("../assets/fonts/tt-chocolates-trial-medium.otf");
+}
+@font-face {
+  font-family: "TTChocolatesBold";
+  src: url("../assets/fonts/tt-chocolates-trial-bold.otf");
+}
+@font-face {
+  font-family: "Zurdo W01 Regular";
+  src: url("../assets/fonts/zurdo-w01-regular.ttf");
+}
+@font-face {
+  font-family: "PF DIN";
+  src: url("../assets/fonts/pf-din-serif-bold.otf");
+}
+@font-face {
+  font-family: "PFDinTextPro";
+  src: url("../assets/fonts/pf-din-text-pro-bold.ttf");
+}
+@font-face {
+  font-family: "URW Din Arabic";
+  src: url("../assets/fonts/urw-din-arabic.ttf");
+}
+@font-face {
+  font-family: "PF din Display";
+  src: url("../assets/fonts/pf-din-display-pro-regular.woff");
+}
+@font-face {
+  font-family: "PF din Display100";
+  src: url("../assets/fonts/pf-din-display-pro-extra-thin.ttf");
+}
+@font-face {
+  font-family: "Mirador100";
+  src: url("../assets/fonts/mirador-medium.ttf");
+}
+@font-face {
+  font-family: "NeueHaasDisplayBold";
+  src: url("../assets/fonts/neue-haas-display-bold.ttf");
+}
+.list-image {
+  list-style-image: url("/common/icons/bullet.webp");
+}
+.list-image li {
+  padding-left: 10px;
+}
+.list-image-green {
+  list-style-image: url("/common/icons/bullet-green.webp");
+}
+.list-image-green li {
+  padding-left: 10px;
+}
+.material-bubble {
+  background-color: transparent;
+  color: "#FFFFFF";
+  border: none;
+  overflow: hidden;
+  box-shadow: none;
+}
+.material-bubble:hover {
+  color: "#FFFFFF";
+}
+.material-bubble::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.5s;
+}
+.material-bubble:hover::before {
+  opacity: 0;
+}
+.material-bubble::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1000px;
+  height: 200px;
+  background-color: #b90124;
+  border-color: transparent;
+  transform: translate(-10px, -70px) scale(0.1);
+  opacity: 0;
+  z-index: -1;
+  transition: transform 0.5s, opacity 0.5s, background-color 0.5s;
+}
+.material-bubble:hover::after {
+  opacity: 1;
+  transform-origin: 100px 100px;
+  transform: scale(1) translate(-10px, -70px);
+}
+/* Site-wide element defaults. They sit in the base layer so that Tailwind
+   utilities (mt-4 on a <p>, underline on an <a>, …) still win, as they did
+   with Tailwind v3; unlayered they would beat every utility. */
+@layer base {
+  body {
+    margin: 0px;
+    font-family: TT Chocolates;
+    overscroll-behavior: none;
+  }
+  a {
+    text-decoration: none;
+  }
+  p {
+    margin-block-start: 0rem;
+    margin-block-end: 0rem;
+  }
+  /* Site-wide scrollbar: thin and dark, hidden on phones. Components can
+     still style their own scrollbars with utilities. */
+  ::-webkit-scrollbar {
+    width: 4px;
+    position: absolute;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #2d2d2d;
+    border-radius: 20px;
+  }
+  @media (max-width: 768px) {
+    ::-webkit-scrollbar-thumb {
+      display: none;
+    }
+    ::-webkit-scrollbar {
+      width: 0px;
+      display: none;
+    }
+  }
+  /* v4's preflight makes form fields transparent; v3 left the browser's
+     default (white) background, which the forms were designed on. */
+  input:where(:not([type="button"], [type="reset"], [type="submit"])),
+  select,
+  textarea,
+  optgroup {
+    background-color: revert;
+  }
+  select {
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+}
+.miltonian-regular {
+  font-family: "Miltonian", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.no-scrollbar::-webkit-scrollbar-thumb {
+  display: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  width: 0px;
+  display: none;
+}
+.swiper-3d .swiper-slide-shadow-left,
+.swiper-3d .swiper-slide-shadow-right {
+  background: rgba(0, 0, 0, 0) !important;
+}
+
+.backgroundGoogle {
+  background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.2) 100%
+    ),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%),
+    linear-gradient(
+      0deg,
+      rgba(96, 186, 177, 0.46) 0%,
+      rgba(96, 186, 177, 0.46) 100%
+    ),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%),
+    url(/common/testimonials/google-reviews-background-right.webp) lightgray 50% /
+      cover no-repeat;
+}
+.cardsFacilities {
+  background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.2) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(185, 1, 36, 0.79) 0%,
+      rgba(185, 1, 36, 0.79) 100%
+    ),
+    url(/common/backgrounds/mission.webp) lightgray 50% / cover no-repeat;
+}
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: 60px;
+  aspect-ratio: 2;
+  --_g: no-repeat radial-gradient(circle closest-side, #b90124 90%, #fff);
+  background: var(--_g) 0% 50%, var(--_g) 50% 50%, var(--_g) 100% 50%;
+  background-size: calc(100% / 3) 50%;
+  animation: l3 1s infinite linear;
+}
+@keyframes l3 {
+  20% {
+    background-position: 0% 0%, 50% 50%, 100% 50%;
+  }
+  40% {
+    background-position: 0% 100%, 50% 0%, 100% 50%;
+  }
+  60% {
+    background-position: 0% 50%, 50% 100%, 100% 0%;
+  }
+  80% {
+    background-position: 0% 50%, 50% 50%, 100% 100%;
+  }
+}
+@media (max-width: 768px) {
+  .list-image li {
+    padding-left: 5px;
+  }
+}
+
+
