@@ -1,9 +1,12 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "@/components/common/Image";
-import "@/styles/quick-links/blog.css";
 import { useUtmParams } from "@/context/UtmContext";
 import { BLOG_API_URL } from "@/lib/config";
+
+// "Load more" button under the blog cards.
+const LOAD_MORE =
+  "mx-auto my-[20px] flex cursor-pointer list-none items-center justify-center rounded-[8px] border-2 border-[#b90124] bg-white px-[30px] py-[5px] text-center align-baseline font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] whitespace-nowrap text-black select-none touch-manipulation [transition:all_200ms] hover:bg-[#b90124] hover:text-white upto-1550:text-[24px] upto-768:text-[24px] upto-768:leading-[20px]";
 
 const Blog = () => {
   const [blogs, setBlogs] = useState([]); // Initialize as an empty array
@@ -61,16 +64,16 @@ const Blog = () => {
 
   if (loading && blogs.length === 0) {
     return (
-      <div className="loader">
-        <Image src="/pages/blog/loader.svg" alt="Loading..." />
+      <div className="loader m-auto flex h-[40vh] items-center justify-center">
+        <Image src="/pages/blog/loader.svg" alt="Loading..." className="h-[100px] w-[100px]" />
       </div>
     ); // Display loader if still loading and no blogs are fetched
   }
 
   return (
     <>
-      <div className="blog-container">
-        <div className="card-grid">
+      <div className="relative mx-auto my-20 w-[65%] font-['TT_Chocolates'] upto-1400:my-12 upto-1400:w-3/4 upto-768:my-4 upto-768:w-[90%]">
+        <div className="grid grid-cols-[repeat(3,minmax(250px,1fr))] gap-8 upto-768:grid-cols-[repeat(1,minmax(250px,1fr))] upto-768:gap-4">
           {blogs.map((blog) => {
             const formattedDate = formatDate(blog.created_at);
 
@@ -80,19 +83,19 @@ const Blog = () => {
               : ""; // Fallback if title is not available
 
             return (
-              <a href={`/${blog.slug}${utmParams}`} key={blog.slug}>
+              <a className="text-black no-underline" href={`/${blog.slug}${utmParams}`} key={blog.slug}>
                 <div>
-                  <div className="card-wrapper">
+                  <div className="cursor-pointer overflow-hidden rounded-[8px] [box-shadow:0_0_10px_rgba(0,0,0,0.1)] [transition:all_0.3s] hover:[transform:translateY(-5px)] hover:[box-shadow:0_0_20px_rgba(0,0,0,0.2)]">
                     <Image
                       width="400"
                       height="250"
                       src={blog.banner_img}
-                      className="cardImage"
+                      className="h-[200px] w-full object-cover"
                       alt="Blog Image"
                     />
-                    <div className="card-text">
-                      <p>{formattedDate}</p>
-                      <h5>{formattedTitle}</h5>
+                    <div className="p-[10px] font-['TT_Chocolates'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] upto-1550:text-[24px] upto-768:text-[15px] upto-768:leading-[20px]">
+                      <p className="font-['TT_Chocolates'] text-[15px] leading-[15px] font-medium upto-768:text-[12px] upto-768:leading-[10px]">{formattedDate}</p>
+                      <h5 className="my-0 text-left">{formattedTitle}</h5>
                     </div>
                   </div>
                 </div>
@@ -101,11 +104,11 @@ const Blog = () => {
           })}
         </div>
         {allBlogsLoaded ? (
-          <button className="load-more" disabled>
+          <button className={LOAD_MORE} disabled>
             All Blogs Loaded
           </button>
         ) : (
-          <button className="load-more" onClick={handleLoadMore}>
+          <button className={LOAD_MORE} onClick={handleLoadMore}>
             Load More
           </button>
         )}
@@ -119,7 +122,6 @@ export default Blog;
 // "use client";
 // import React, { useEffect, useState } from "react";
 // import Image from "next/image";
-// import "@/styles/quick-links/blog.css";
 
 // const Blog = () => {
 //   const [blogs, setBlogs] = useState([]); // Initialize as an empty array

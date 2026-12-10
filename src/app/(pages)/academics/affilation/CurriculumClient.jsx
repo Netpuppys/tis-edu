@@ -1,12 +1,9 @@
 "use client";
 import React from "react";
 import SectionHeading from "@/components/common/SectionHeading";
-import "@/styles/academics/cbse-affiliation.css";
 import Header from "@/components/common/PageHeader";
-import { useMobile } from "@/context/MobileContext";
 
 export default function CurriculumClient() {
-  const { isMobile } = useMobile();
   const bannerText =
     "Our curriculum understands and supports the journey of every child";
 

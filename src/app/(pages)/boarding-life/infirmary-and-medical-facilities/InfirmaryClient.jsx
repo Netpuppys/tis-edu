@@ -1,14 +1,12 @@
 "use client";
 import React from "react";
 import Header from "@/components/common/PageHeader";
-import { useMobile } from "@/context/MobileContext";
 import Image from "@/components/common/Image";
 import SectionHeading from "@/components/common/SectionHeading";
 
 const IMAGE_URL = "/pages/boarding-life/infirmary-and-medical-facilities/";
 
 const Table = () => {
-  const { isMobile } = useMobile();
   const data = [
     {
       name: "Dr. Kapil Arora",
@@ -83,7 +81,6 @@ const Table = () => {
   );
 };
 export default function InfirmaryClient() {
-  const { isMobile } = useMobile();
   const button = ["ECG", "PHYSIOTHERAPY", "DENTAL", "EYE CHECKUP", "BMI"];
   const logos = [
     { title: "Max Healthcare", logo: IMAGE_URL + "max.webp" },

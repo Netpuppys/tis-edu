@@ -1,6 +1,6 @@
 import React from "react";
 import Header from "@/components/common/PageHeader";
-import "@/styles/footer-pages/privacy.css";
+import { POLICY_HEADING, POLICY_BOX, POLICY_TEXT } from "@/components/common/policyStyles";
 import Image from "@/components/common/Image";
 export default function DisclaimerClient() {
   return (
@@ -11,18 +11,18 @@ export default function DisclaimerClient() {
         headerImg={HeaderFAQImg}
         headerImgMobile={HeaderFAQImg}
       /> */}
-      <h1 className="faq-heading mt-20">
+      <h1 className={`${POLICY_HEADING} mt-20`}>
         Disclaimer
       </h1>
-      <div className="redbox-Privacy">
-              <h1 className="faq-heading">
+      <div className={POLICY_BOX}>
+              <h1 className={POLICY_HEADING}>
         Website {" "}
         <span>
           Usage Policy
           <Image src="/common/doodles/line-img.webp" alt="" />
         </span>
       </h1>
-        <div className="text-privacy">
+        <div className={POLICY_TEXT}>
           <span> This disclaimer governs the use of the official website of Tulas International School.</span>
           <br />
           <br />

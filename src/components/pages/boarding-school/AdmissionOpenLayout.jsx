@@ -2,9 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import "@/styles/home/home-layout.css";
 import { FaPhone } from "react-icons/fa6";
-import { useMobile } from "@/context/MobileContext";
 import { FaWhatsapp } from "react-icons/fa";
 import Image from "@/components/common/Image";
 import NewStats from "@/components/pages/home/Stats";
@@ -35,7 +33,6 @@ const GoogleReviews = dynamic(() =>
 const LandingLayout = () => {
   const bubbleRef = useRef(null);
   const scrollRef = useRef();
-  const { isMobile } = useMobile();
   const handleWhatsapp = () => {
     window.open("https://api.whatsapp.com/send?phone=919258159249", "_blank");
   };
@@ -49,11 +46,11 @@ const LandingLayout = () => {
   }, []);
 
   return (
-    <div className="home-layout-container">
+    <div className="z-1 scroll-smooth">
       <div>
         <>
           <div
-            className="home-layout-allSection flex flex-col gap-16 md:gap-16"
+            className="z-2 overflow-hidden flex flex-col gap-16 md:gap-16"
             ref={bubbleRef}
           >
             <div ref={scrollRef} className="z-50 ">
@@ -77,7 +74,7 @@ const LandingLayout = () => {
           </div>
           {/* <HeroLanding bubbleRef={bubbleRef} /> */}
           <div
-            className="home-layout-allSection flex flex-col mt-16 md:mt-16 gap-16 md:gap-16"
+            className="z-2 overflow-hidden flex flex-col mt-16 md:mt-16 gap-16 md:gap-16"
             ref={bubbleRef}
           >
             <TisByNumbers />
@@ -154,32 +151,30 @@ const LandingLayout = () => {
           </div>
         </div>
       )} */}
-      {isMobile && (
-        <div
-          style={{
-            fontFamily: "TT Chocolates",
-          }}
-          className="fixed md:hidden bg-[#60BAB1] flex w-full h-fit z-99999 bottom-0"
+      <div
+        style={{
+          fontFamily: "TT Chocolates",
+        }}
+        className="fixed md:hidden bg-[#60BAB1] flex w-full h-fit z-99999 bottom-0"
+      >
+        <button
+          onClick={handleScrollArrow}
+          className="flex justify-center gap-2 h-12 items-center text-black w-full"
         >
-          <button
-            onClick={handleScrollArrow}
-            className="flex justify-center gap-2 h-12 items-center text-black w-full"
-          >
-            <SiGoogleforms />
-            Enquire Now
-          </button>
+          <SiGoogleforms />
+          Enquire Now
+        </button>
 
-          <a
-            className="flex justify-center gap-2 h-12 items-center text-black w-full"
-            href={`tel:+91-${
-              utmSource === "MetaADS" ? "8069204014" : "8069204029"
-            }`}
-          >
-            <FaPhone />
-            +91-{utmSource === "MetaADS" ? "8069204014" : "8069204029"}
-          </a>
-        </div>
-      )}
+        <a
+          className="flex justify-center gap-2 h-12 items-center text-black w-full"
+          href={`tel:+91-${
+            utmSource === "MetaADS" ? "8069204014" : "8069204029"
+          }`}
+        >
+          <FaPhone />
+          +91-{utmSource === "MetaADS" ? "8069204014" : "8069204029"}
+        </a>
+      </div>
       <div
         className="bg-[#25d366] flex justify-center items-center p-3 md:p-4 rounded-full fixed right-[50%] translate-x-1/2 md:translate-x-0 md:right-8 bottom-0 md:bottom-8 z-999999 cursor-pointer"
         onClick={handleWhatsapp}

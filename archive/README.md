@@ -13,7 +13,7 @@ Each file keeps its original path, prefixed with `archive/`. For example
 | --- | --- |
 | `app/`, `components/`, `lib/`, `styles/` | Old components replaced by shared ones in `src/` (e.g. the two webinar landing pages now share `src/components/pages/boarding-school/webinar/`) and dead code (backup home page, unused form, unused loading screens) |
 | `public/` | Images and fonts that no page referenced (about 115 MB), plus the original PNG/JPG files under `public/pages/` and `public/common/` that were replaced by WebP copies at the same path (same name, `.webp` extension) |
-| `src/` | Header files replaced when the header moved to Tailwind in `src/app/header.jsx`: the old Navbar, NavMenu, MobileNestedLinks, PhotoGridItem components and their CSS |
+| `src/` | Header files replaced when the header moved to Tailwind in `src/app/header.jsx`: the old Navbar, NavMenu, MobileNestedLinks, PhotoGridItem components and their CSS; also `assets/fonts/urw-din-arabic.ttf`, a font no page used; `styles/`, the whole former `src/styles/` folder, whose rules are now Tailwind classes in the components; `context/MobileContext.jsx`, the JS `isMobile` switch now replaced by Tailwind `md:` classes and Swiper `breakpoints`; and unused components (`HeroLanding`, `HeroTextLanding`, `BubbleLanding`, home `SixthSection`) |
 | `__check_*.js`, `.seo_batch1.py` | One-off scripts from earlier SEO and syntax checks |
 
 ## Using a file again

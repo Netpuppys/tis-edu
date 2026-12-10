@@ -65,11 +65,13 @@ export const LinkButton = ({
   useImage,
   className = "",
   target,
+  ...props
 }) => {
   const styles = buttonConfig[variant];
 
   return (
     <a
+      {...props}
       href={href}
       target={target}
       rel={target === "_blank" ? "noopener noreferrer" : undefined}

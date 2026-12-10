@@ -1,7 +1,15 @@
 import React from "react";
 import SectionHeading from "@/components/common/SectionHeading";
 import Header from "@/components/common/PageHeader";
-import "@/styles/academics/career-counselling.css";
+// Body text, the red "personal counselling" bands and the section headings.
+const TEXT =
+  "relative mx-auto w-[60%] px-0 py-12 text-left font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black upto-1550:text-[24px] upto-768:w-[80%] upto-768:py-4 upto-768:text-[15px] upto-768:leading-[20px]";
+const BAND = "flex w-full bg-[rgba(185,1,36,1)] upto-768:block upto-768:px-0 upto-768:py-4";
+const BAND_TITLE =
+  "mx-[5%] my-auto w-[30%] text-center font-[Mirador800] text-[45px] leading-[54px] font-black text-white upto-1550:text-[40px] upto-1400:text-[35px] upto-768:w-[80%] upto-768:text-[20px]";
+const BAND_TEXT =
+  "mx-[5%] my-8 w-[60%] text-left font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-white upto-1550:text-[24px] upto-1400:text-[20px] upto-768:mx-auto upto-768:mt-0 upto-768:w-[80%] upto-768:text-[15px] upto-768:leading-[20px]";
+
 export default function CareerCounsellingClient() {
   return (
     <>
@@ -13,8 +21,8 @@ export default function CareerCounsellingClient() {
         headerImg="/pages/academics/career-counselling/career-counselling.webp"
         headerImgMobile="/pages/academics/career-counselling/career-counselling-mobile.webp"
       />
-      <div className="main">
-        <p className="text-above-career">
+      <div>
+        <p className={TEXT}>
           Students often turn to their parents, teachers, friends, and their own
           academic performance for career advice. While these sources are
           valuable, they sometimes leave students grappling with tough decisions
@@ -26,10 +34,10 @@ export default function CareerCounsellingClient() {
           paths that align with their interests and strengths.
           <br />
         </p>
-        <div className="personal-career">
-          <div className="personal">
-            <div className="headingPersonal">Personal Counselling</div>
-            <div className="textPersonal">
+        <div>
+          <div className={BAND}>
+            <div className={BAND_TITLE}>Personal Counselling</div>
+            <div className={BAND_TEXT}>
               Tulas provides personal counselling through a dedicated center,
               ensuring students have a safe space to share their thoughts and
               challenges with trained professionals. Life skills and value-based
@@ -41,8 +49,8 @@ export default function CareerCounsellingClient() {
             </div>
           </div>
         </div>
-        <div className="career-heading">Career Counselling</div>
-        <div className="text-above-career">
+        <div className="mt-8 items-center text-center font-[Mirador800] text-[45px] leading-[normal] font-black text-black upto-1550:text-[40px] upto-768:mt-4 upto-768:text-[20px]">Career Counselling</div>
+        <div className={TEXT}>
           The career counselling programme at Tulas International School is dedicated
           to helping students build fulfilling and successful careers. The
           program includes:
@@ -132,12 +140,12 @@ export default function CareerCounsellingClient() {
             </div>
           </div>
         </div> */}
-        <div className="personal-career">
-          <div className="personal">
-            <div className="headingPersonal">
+        <div>
+          <div className={BAND}>
+            <div className={BAND_TITLE}>
               Why Does Your Child Need Counselling?
             </div>
-            <div className="textPersonal">
+            <div className={BAND_TEXT}>
               Tulas career counselling program helps students:
               <ul className="ml-5 list-disc">
                 <li>
@@ -165,11 +173,11 @@ export default function CareerCounsellingClient() {
         </div>
 
         <div className="preparation">
-          <SectionHeading as="h1" className="heading-preparation" lineClassName="preparation-yellow-line">
+          <SectionHeading as="h1" className="mx-auto mt-[30px] mb-0 text-center font-[Mirador800] text-[45px] leading-[normal] font-medium text-black upto-1550:text-[40px] upto-768:pt-2 upto-768:text-[20px]" lineClassName="mr-auto ml-[50%] block h-auto w-1/5 upto-768:w-[30%]">
             Preparation for Competitive Exams
           </SectionHeading>
 
-          <h3 className="text-preparation">
+          <h3 className="mx-auto w-[60%] font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black upto-1550:text-[24px] upto-768:w-[80%] upto-768:text-[15px] upto-768:leading-[20px]">
             With increasing competition, entrance examinations have become the benchmark
             for identifying top talent. Preparing for these exams requires a
             different approach than regular theory papers.

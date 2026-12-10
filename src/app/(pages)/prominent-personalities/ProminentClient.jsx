@@ -8,7 +8,6 @@ import {
   IoChevronForwardOutline,
   IoClose,
 } from "react-icons/io5";
-import { useMobile } from "@/context/MobileContext";
 
 // Portraits also used by the home page "Famous" section live in /common.
 const SHARED_IMG = "/common/prominent-personalities/";
@@ -435,7 +434,6 @@ function ProminentPersonalities() {
       swiperInstance.slideTo(prevIndex);
     }
   };
-  const { isMobile } = useMobile();
   const handleForwardClick = () => {
     if (swiperInstance) {
       const nextIndex =
@@ -484,7 +482,8 @@ function ProminentPersonalities() {
                       setActiveIndex(swiper.activeIndex);
                     }}
                     centeredSlides={true}
-                    slidesPerView={isMobile ? 1.4 : 2}
+                    slidesPerView={1.4}
+                    breakpoints={{ 768: { slidesPerView: 2 } }}
                     initialSlide={1}
                   >
                     {banner.map((bannerImg, index) => (

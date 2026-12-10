@@ -2,12 +2,9 @@
 import React from "react";
 import SectionHeading from "@/components/common/SectionHeading";
 import Header from "@/components/common/PageHeader";
-import "@/styles/boarding-life/food-and-nutrition.css";
-import { useMobile } from "@/context/MobileContext";
 export default function FoodAndNutritionClient() {
   const bannerText =
     "We provide tasty meals packed with nutrients for students' best health!";
-  const { isMobile } = useMobile();
   return (
     <>
       <Header

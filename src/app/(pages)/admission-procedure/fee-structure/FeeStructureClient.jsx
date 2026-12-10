@@ -3,7 +3,6 @@ import React from "react";
 import Image from "@/components/common/Image";
 import SectionHeading from "@/components/common/SectionHeading";
 import Header from "@/components/common/PageHeader";
-import { useMobile } from "@/context/MobileContext";
 
 function FeeStructureClient() {
   const data = [
@@ -18,7 +17,6 @@ function FeeStructureClient() {
     { name: "MICR Code:", amount: "248024059" },
     { name: "SWIFT Code:", amount: "PUNBINBBDPR" },
   ];
-  const { isMobile } = useMobile();
   const heading = (
     <>
       Fee Structure of Boarding School in Dehradun for the{" "}

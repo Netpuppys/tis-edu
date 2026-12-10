@@ -2,7 +2,6 @@
 
 import React, { useRef, useState } from "react";
 import Image from "@/components/common/Image";
-import { useMobile } from "@/context/MobileContext";
 import Header from "@/components/common/PageHeader";
 import { RxDoubleArrowDown } from "react-icons/rx";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -12,7 +11,6 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 const IMAGE_URL = "/pages/about-tis/about-management/";
 
 export default function OurManagementClient() {
-  const { isMobile } = useMobile();
   const [expandedIndex, setExpandedIndex] = useState(0);
   const handleExpand = (index) => {
     if (expandedIndex !== index) {

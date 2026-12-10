@@ -3,7 +3,7 @@ import { EXTERNAL_LINKS, SITE_NAME } from "@/lib/config";
 // Shared by the desktop bottom bar and the mobile footer.
 export default function Copyright() {
   return (
-    <p className="copyright-text" suppressHydrationWarning>
+    <p className="block w-full text-center text-white upto-768:ml-0 upto-768:text-[0.9rem]" suppressHydrationWarning>
       Copyright © {new Date().getFullYear()} {SITE_NAME}, Dehradun | All Rights Reserved
       <br />
       Designed and Managed By{" "}

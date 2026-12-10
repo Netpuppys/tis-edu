@@ -1,13 +1,11 @@
 "use client";
 import React from "react";
 import Image from "@/components/common/Image";
-import { useMobile } from "@/context/MobileContext";
 import Header from "@/components/common/PageHeader";
 
 const IMAGE_URL = "/pages/about-tis/vision-mission/";
 
 export default function Mission() {
-  const { isMobile } = useMobile();
   const subTitle =
     "We aim to inspire purpose and guide students toward endless possibilities";
   const sections = [

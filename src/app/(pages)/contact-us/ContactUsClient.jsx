@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import Header from "@/components/common/PageHeader";
-import "@/styles/quick-links/contact.css";
 import { FaPhone } from "react-icons/fa6";
 import { Email } from "@mui/icons-material";
 import { IoLocationSharp } from "react-icons/io5";

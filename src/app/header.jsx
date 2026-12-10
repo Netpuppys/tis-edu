@@ -20,7 +20,6 @@ import { FaPhone } from "react-icons/fa6";
 import { SiGoogleforms } from "react-icons/si";
 import Image from "@/components/common/Image";
 import Chatbot from "@/components/common/Chatbot";
-import { useMobile } from "@/context/MobileContext";
 import { useUtmParams } from "@/context/UtmContext";
 import { NAV_MENU, NAV_MENU_PROMOS } from "@/lib/data/navigation";
 import { CONTACT, EXTERNAL_LINKS } from "@/lib/config";
@@ -239,7 +238,6 @@ function PromoCard({ image, title, path, utmParams }) {
 
 // Section list + photo cards, shown when the menu button is pressed.
 function SideMenu({ onNavigate, utmParams }) {
-  const { isMobile } = useMobile();
   const [sectionOpen, setSectionOpen] = useState(false);
   const [activeLink, setActiveLink] = useState();
   const activeSection = NAV_MENU[activeLink];
@@ -255,42 +253,43 @@ function SideMenu({ onNavigate, utmParams }) {
   return (
     <div className="fixed box-border flex h-screen w-screen flex-row items-center justify-center bg-[#fbfaf8] pt-[4.5rem] upto-768:relative upto-768:h-fit upto-768:flex-col">
       <div className="relative h-full w-1/2 bg-white upto-768:h-fit upto-768:w-full">
-        {isMobile && sectionOpen ? (
-          <MobileMenuSectionLinks
-            title={activeSection.title}
-            navlinks={activeSection.nestedLinks}
-            onBack={() => setSectionOpen(false)}
-            utmParams={utmParams}
-          />
-        ) : (
-          <>
-            <ul className={`${MENU_LIST} h-full justify-start p-0 pt-[4.5rem] upto-768:pt-0`}>
-              <li className={`${ITEM} text-[#262626]`}>
-                <a
-                  href={`/${utmParams}`}
-                  onClick={onNavigate}
-                  className="flex h-full w-[78.5%] items-center justify-between font-semibold text-primary no-underline"
-                >
-                  Home
-                </a>
-              </li>
-              {NAV_MENU.map((item, index) => (
-                <li key={item.title} className={`${ITEM} ${activeLink === index ? "bg-[#f8f5f0] text-primary" : "text-[#262626]"}`}>
-                  <p onClick={() => openSection(index)} className="flex h-full w-[78.5%] items-center justify-between">
-                    {item.title}
-                    <FaLongArrowAltRight className="group-hover/li:[transform:translateX(0.5rem)] group-hover/li:[transition:100ms_ease-in]" />
-                  </p>
-                </li>
-              ))}
-            </ul>
-            {!isMobile && sectionOpen && (
-              <MenuSectionLinks
-                navlinks={activeSection.nestedLinks}
-                onClose={() => setSectionOpen(false)}
-                utmParams={utmParams}
-              />
-            )}
-          </>
+        {sectionOpen && (
+          <div className="contents md:hidden">
+            <MobileMenuSectionLinks
+              title={activeSection.title}
+              navlinks={activeSection.nestedLinks}
+              onBack={() => setSectionOpen(false)}
+              utmParams={utmParams}
+            />
+          </div>
+        )}
+        <ul className={`${MENU_LIST} h-full justify-start p-0 pt-[4.5rem] upto-768:pt-0 ${sectionOpen ? "max-md:hidden" : ""}`}>
+          <li className={`${ITEM} text-[#262626]`}>
+            <a
+              href={`/${utmParams}`}
+              onClick={onNavigate}
+              className="flex h-full w-[78.5%] items-center justify-between font-semibold text-primary no-underline"
+            >
+              Home
+            </a>
+          </li>
+          {NAV_MENU.map((item, index) => (
+            <li key={item.title} className={`${ITEM} ${activeLink === index ? "bg-[#f8f5f0] text-primary" : "text-[#262626]"}`}>
+              <p onClick={() => openSection(index)} className="flex h-full w-[78.5%] items-center justify-between">
+                {item.title}
+                <FaLongArrowAltRight className="group-hover/li:[transform:translateX(0.5rem)] group-hover/li:[transition:100ms_ease-in]" />
+              </p>
+            </li>
+          ))}
+        </ul>
+        {sectionOpen && (
+          <div className="contents max-md:hidden">
+            <MenuSectionLinks
+              navlinks={activeSection.nestedLinks}
+              onClose={() => setSectionOpen(false)}
+              utmParams={utmParams}
+            />
+          </div>
         )}
       </div>
       <div style={{ opacity: sectionOpen ? 0.3 : 1 }} className="h-full w-1/2 upto-768:w-full">

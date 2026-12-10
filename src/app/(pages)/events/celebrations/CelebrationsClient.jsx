@@ -2,13 +2,11 @@
 import Header from "@/components/common/PageHeader";
 import Image from "@/components/common/Image";
 import React from "react";
-import { useMobile } from "@/context/MobileContext";
 
 const CLUBS_IMG = "/common/clubs/";
 const CELEBRATIONS_IMG = "/pages/events/celebrations/";
 
 export default function Events() {
-  const { isMobile } = useMobile();
   const data = [
     {
       title: "Ashirwad Ceremony",

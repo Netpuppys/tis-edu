@@ -2,14 +2,11 @@
 import { useEffect } from "react";
 import Header from "@/components/common/PageHeader";
 import Image from "@/components/common/Image";
-import "@/styles/academics/publications.css";
-import { useMobile } from "@/context/MobileContext";
 import { Download } from "@mui/icons-material";
 
 const IMAGE_URL = "/pages/academics/publications/";
 
 export default function Publication() {
-  const { isMobile } = useMobile();
 
   useEffect(() => {
     // Initialize Publuu Viewer when the component mounts
@@ -140,8 +137,8 @@ export default function Publication() {
         headerImgMobile={IMAGE_URL + "publications-mobile.webp"}
       />
 
-      <div className="publication-main">
-        <p className="publication-text">
+      <div>
+        <p className="mx-auto w-[60%] px-0 py-12 font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black upto-1550:p-8 upto-1550:text-[24px] upto-768:w-full upto-768:text-[15px] upto-768:leading-[20px]">
           At Tulas International School, publishing is where student creativity finds its voice. Our Editorial Board gives students hands-on experience in writing, editing, design, and print production. They work as a team. They meet deadlines. They take an idea and turn it into something worth reading.
           <br />
           <br />
@@ -155,14 +152,14 @@ export default function Publication() {
         </p>
       </div>
 
-      <div className="card-publication">
+      <div className="mx-auto mt-8 mb-12 grid w-[80%] grid-cols-[repeat(3,minmax(250px,1fr))] justify-center gap-x-[10%] upto-768:block">
         {documents.map((document, index) => (
-          <div key={index} className="card-content-publication">
-            <Image src={document.img} alt="" />
+          <div key={index} className="mb-12 w-full text-center">
+            <Image src={document.img} alt="" className="mx-auto h-auto w-[70%] border-3 border-[#b90124]" />
 
             <a href={document.link}>
-              <button className="view-pdf-button">
-                <Download style={{ width: isMobile ? "18%" : "auto" }} />
+              <button className="relative z-9 mx-auto -mt-8 flex w-fit cursor-pointer items-center justify-center gap-[10px] rounded-[29px] border-none bg-[#b90124] px-5 py-2.5 font-['PF_din_Display'] text-[20px] leading-[normal] font-medium not-italic text-white upto-768:px-[15px] upto-768:py-[6px] upto-768:text-[15px]">
+                <Download sx={{ width: "auto", "@media (max-width: 767px)": { width: "18%" } }} />
                 View PDF
               </button>
             </a>

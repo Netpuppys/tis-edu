@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Header from "@/components/common/PageHeader";
 import Image from "@/components/common/Image";
 import SectionHeading from "@/components/common/SectionHeading";
-import { useMobile } from "@/context/MobileContext";
 import FormPopup from "@/components/forms/EnquiryPopup";
 import { useUtmParams } from "@/context/UtmContext";
 
@@ -22,7 +21,6 @@ const Apply = () => {
       block: "start",
     });
   };
-  const { isMobile } = useMobile();
   const steps = [
     {
       id: 1,
@@ -280,8 +278,8 @@ const Apply = () => {
                   </button>
                 </div>
               </div>
-              {index === currentStep && isMobile && (
-                <div className="w-[100%] mx-auto pt-8 md:pt-14">
+              {index === currentStep && (
+                <div className="md:hidden w-[100%] mx-auto pt-8 md:pt-14">
                   <Image
                     className="mx-auto w-[25%]"
                     src={steps[currentStep].icon}
@@ -308,27 +306,25 @@ const Apply = () => {
             </div>
           ))}
         </div>
-        {!isMobile && (
-          <div className="w-[80%] mx-auto pt-8 md:pt-14">
-            <Image
-              className="mx-auto w-fit"
-              src={steps[currentStep].icon}
-              alt=""
-            />
-            <h2 className="text-[clamp(10px,7vw,50px)] w-fit mx-auto md:text-[clamp(10px,2.5vw,50px)] mt-4 text-center font-bold font-[Mirador800]">
-              {steps[currentStep].title}
-              <Image className="ml-auto w-fit" src={DOODLES_IMG + "line-img.webp"} alt="" />
-            </h2>
-            <h2
-              style={{
-                fontFamily: "TT Chocolates",
-              }}
-              className="text-[clamp(10px,4.5vw,30px)] md:text-[clamp(10px,1.3vw,45px)] leading-tight pt-8 md:pt-14"
-            >
-              {steps[currentStep].description}
-            </h2>
-          </div>
-        )}
+        <div className="max-md:hidden w-[80%] mx-auto pt-8 md:pt-14">
+          <Image
+            className="mx-auto w-fit"
+            src={steps[currentStep].icon}
+            alt=""
+          />
+          <h2 className="text-[clamp(10px,7vw,50px)] w-fit mx-auto md:text-[clamp(10px,2.5vw,50px)] mt-4 text-center font-bold font-[Mirador800]">
+            {steps[currentStep].title}
+            <Image className="ml-auto w-fit" src={DOODLES_IMG + "line-img.webp"} alt="" />
+          </h2>
+          <h2
+            style={{
+              fontFamily: "TT Chocolates",
+            }}
+            className="text-[clamp(10px,4.5vw,30px)] md:text-[clamp(10px,1.3vw,45px)] leading-tight pt-8 md:pt-14"
+          >
+            {steps[currentStep].description}
+          </h2>
+        </div>
       </div>
       <div className="py-8 md:py-14">
         <SectionHeading>

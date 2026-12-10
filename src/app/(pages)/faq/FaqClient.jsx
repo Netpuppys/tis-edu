@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Header from "@/components/common/PageHeader";
-import "@/styles/footer-pages/faq.css";
+import { POLICY_HEADING } from "@/components/common/policyStyles";
 import { FaLongArrowAltDown } from "react-icons/fa";
 import Image from "@/components/common/Image";
 export default function FAQ() {
@@ -303,30 +303,30 @@ export default function FAQ() {
         headerImg="/common/headers/withdrawal-header.webp"
         headerImgMobile="/common/headers/withdrawal-header.webp"
       />
-      <h1 className="faq-heading">
+      <h1 className={POLICY_HEADING}>
         Frequently Asked{" "}
         <span>
           Questions
           <Image src="/common/doodles/line-img.webp" alt="" />
         </span>
       </h1>
-      <div className="question-box">
+      <div className="mx-auto mb-12 w-[70%] cursor-pointer rounded-[22px] border-3 border-[#b90124] p-12 upto-768:w-[85%] upto-768:p-4">
         {questions.map((item, index) => (
-          <div key={index} className="questionAndAnswerBox">
+          <div key={index} className="group/qa [box-shadow:0px_4px_20.6px_0px_rgba(0,0,0,0.25)]">
             <div
               onClick={() => toggleExpand(index)}
-              className={`question ${expanded === index ? "expanded" : ""}`}
+              className={`mt-4 flex w-[96%] justify-between pt-[20px] pr-[30px] pb-0 pl-[30px] font-['PF_din_Display'] font-extralight tracking-[0.03em] text-[30px] leading-[35px] group-hover/qa:text-[rgb(0,158,158)] upto-1550:text-[27px] upto-768:w-[95%] upto-768:pt-[10px] upto-768:pr-[10px] upto-768:pl-[10px] upto-768:text-[15px] upto-768:leading-[20px] ${expanded === index ? "text-[#b90124]" : "text-black"}`}
             >
               {item}
-              <div className="icon-to-expand">
+              <div className="group-hover/qa:animate-faq-bounce">
                 <div
-                  className={`arrow-icon ${expanded === index ? "up" : "down"}`}
+                  className={`animate-none self-center [transition:transform_0.3s_ease] ${expanded === index ? "text-[#b90124] [transform:rotate(180deg)]" : "text-[rgb(0,158,158)]"}`}
                 >
                   <FaLongArrowAltDown />
                 </div>
               </div>
             </div>
-            <div className={`answer ${expanded === index ? "expanded" : ""}`}>
+            <div className={`overflow-hidden px-[30px] py-[10px] font-['PF_din_Display'] font-extralight tracking-[0.03em] text-[27px] leading-[35px] text-black [transition:max-height_0.6s_ease,opacity_0.6s_ease] upto-1550:text-[24px] upto-768:px-[10px] upto-768:pt-0 upto-768:pb-[10px] upto-768:text-[12px] upto-768:leading-[17px] [&_ul]:my-[0.3em] [&_ul]:pr-[40px] upto-768:[&_ul]:pl-[20px] ${expanded === index ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
               {answers[index]}
             </div>
           </div>

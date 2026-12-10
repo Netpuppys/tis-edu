@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import Header from "@/components/common/PageHeader";
-import "@/styles/mandatory-disclosure/mandatory-disclosure.css";
 import { Download } from "@mui/icons-material";
 import Image from "@/components/common/Image";
 export default function MandatoryDisclosureClient() {
@@ -31,16 +30,16 @@ export default function MandatoryDisclosureClient() {
         headerImg="/pages/cbse-documents/mandatory-disclosure.webp"
         headerImgMobile="/pages/cbse-documents/mandatory-disclosure-mobile.webp"
       />
-      <div className="container-mandatory">
-        <div className="grid">
+      <div className="mx-32 my-20 upto-768:mt-12 upto-768:mr-[0.7rem] upto-768:mb-8 upto-768:ml-[0.8rem]">
+        <div className="grid grid-cols-[repeat(3,minmax(250px,1fr))] gap-[20px] upto-768:grid-cols-[repeat(1,minmax(auto,1fr))]">
           {documents.map((document) => (
-            <div className="card-mandatory " key={document.name}>
-              <div className="card-content">
+            <div className="rounded-[20px] p-[30px] text-center [box-shadow:0px_4px_20.6px_0px_rgba(0,0,0,0.25)]" key={document.name}>
+              <div className="flex h-full flex-col items-center justify-around">
                 <Image src="/pages/cbse-documents/pd-ficon.webp" alt="PDF icon" />
-                <h3>{document.name}</h3>
+                <h3 className="px-0 py-4 text-center font-[Mirador800] text-[clamp(20px,1.7vw,50px)] leading-[normal] font-black text-black upto-768:text-[clamp(15px,6.5vw,60px)]">{document.name}</h3>
                 <button
                   onClick={() => window.open(document.link, "_blank")}
-                  className="download-button"
+                  className="flex cursor-pointer items-center justify-center gap-[10px] rounded-[29px] border-none bg-[#b90124] px-5 py-2.5 font-['TT_Chocolates'] text-[clamp(16px,1vw,50px)] leading-[normal] font-medium not-italic text-white hover:bg-[#830018] upto-768:px-3 upto-768:py-2 upto-768:font-['PF_din_Display'] upto-768:text-[clamp(12px,4.5vw,50px)] upto-768:leading-[20px] upto-768:font-extralight"
                 >
                   <Download />
                   Download PDF

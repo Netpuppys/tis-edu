@@ -3,13 +3,10 @@ import React from "react";
 import Image from "@/components/common/Image";
 import SectionHeading from "@/components/common/SectionHeading";
 import Header from "@/components/common/PageHeader";
-import { useMobile } from "@/context/MobileContext";
-import "@/styles/about-tis/awards-achievements.css";
 
 const IMAGE_URL = "/pages/about-tis/awards-achievements/";
 
 export default function AcademicArchievements() {
-  const { isMobile } = useMobile();
   const subTitle =
     "We have won various awards for excellence in education and leadership";
   const data = [

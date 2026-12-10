@@ -1,7 +1,7 @@
 import React from "react";
 import Header from "@/components/common/PageHeader";
 import Image from "@/components/common/Image";
-import "@/styles/footer-pages/privacy.css";
+import { POLICY_HEADING, POLICY_BOX, POLICY_TEXT } from "@/components/common/policyStyles";
 export default function Terms() {
   return (
     <>
@@ -13,15 +13,15 @@ export default function Terms() {
         headerImg="/common/headers/withdrawal-header.webp"
         headerImgMobile="/common/headers/withdrawal-header.webp"
       />
-      <h1 className="faq-heading">
+      <h1 className={POLICY_HEADING}>
         Terms &{" "}
         <span>
           Conditions
           <Image src="/common/doodles/line-img.webp" alt="" />
         </span>
       </h1>
-      <div className="redbox-Privacy">
-        <div className="text-privacy">
+      <div className={POLICY_BOX}>
+        <div className={POLICY_TEXT}>
           We respect the privacy of those who visit our web site. In accordance
           with this, we have created this policy in order to demonstrate our
           privacy commitment to our users:

@@ -2,10 +2,7 @@
 import React from "react";
 import SectionHeading from "@/components/common/SectionHeading";
 import Header from "@/components/common/PageHeader";
-import "@/styles/academics/pedagogy.css";
-import { useMobile } from "@/context/MobileContext";
 const Table = () => {
-  const { isMobile } = useMobile();
   const data = [
     {
       name: "Schools Focus",

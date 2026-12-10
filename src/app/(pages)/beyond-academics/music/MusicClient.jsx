@@ -2,7 +2,6 @@
 import React from "react";
 import Image from "@/components/common/Image";
 import Header from "@/components/common/PageHeader";
-import "@/styles/about-tis/our-history.css";
 
 const IMAGE_URL = "/pages/beyond-academics/music/";
 

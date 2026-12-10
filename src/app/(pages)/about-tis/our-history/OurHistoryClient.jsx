@@ -4,15 +4,12 @@ import React from "react";
 import Image from "@/components/common/Image";
 import SectionHeading from "@/components/common/SectionHeading";
 import Header from "@/components/common/PageHeader";
-import "@/styles/about-tis/our-history.css";
-import { useMobile } from "@/context/MobileContext";
 
 const IMAGE_URL = "/pages/about-tis/our-history/";
 
 export default function OurHistoryClient() {
   const subTitle =
     "TIS sparks intellectual journeys that connect to the wider world";
-  const { isMobile } = useMobile();
 
   return (
     <>

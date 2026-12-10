@@ -1,20 +1,18 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import "@/styles/home/parents-reviews.css";
+import ReviewArrow from "@/components/pages/home/ReviewArrow";
 import Image from "@/components/common/Image";
 import { HiOutlineChevronRight, HiOutlineChevronLeft } from "react-icons/hi2";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-import { useMobile } from "@/context/MobileContext";
 import dynamic from "next/dynamic";
 
 const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
 
 function ParentsReviewsLanding() {
-  const { isMobile } = useMobile();
   const [activeIndex, setActiveIndex] = useState(1); // Set default index to 1
 
   const testimonials = [
@@ -77,10 +75,7 @@ function ParentsReviewsLanding() {
             className="w-[10%] h-full flex md:hidden bg-transparent z-50 relative left-4"
           /> */}
           <div className="w-[10%] h-full flex bg-transparent z-50 relative left-4 rotate-180">
-            <div onClick={handlePrevClick} className="arrow ">
-              <div className="arrow-top"></div>
-              <div className="arrow-bottom"></div>
-            </div>
+            <ReviewArrow onClick={handlePrevClick} />
           </div>
 
           <div className="w-[70%] md:w-[80%] h-full flex items-center justify-center px-8 md:px-0 relative">
@@ -92,7 +87,8 @@ function ParentsReviewsLanding() {
   loop={true}
   spaceBetween={30}
   freeMode={false}
-  slidesPerView={isMobile ? 1 : 3}
+  slidesPerView={1}
+  breakpoints={{ 768: { slidesPerView: 3 } }}
   onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
 >
   {testimonials.map((testimonial, index) => (
@@ -108,10 +104,7 @@ function ParentsReviewsLanding() {
 
           </div>
           <div className="w-[10%] h-full flex bg-transparent z-50 relative right-4">
-            <div onClick={handleNextClick} className="arrow">
-              <div className="arrow-top"></div>
-              <div className="arrow-bottom"></div>
-            </div>
+            <ReviewArrow onClick={handleNextClick} />
           </div>
           {/* <Image
             src={nextIcon}

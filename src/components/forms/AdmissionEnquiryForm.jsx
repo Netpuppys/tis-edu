@@ -4,7 +4,6 @@ import { useState } from "react";
 import { IoCall, IoLocation, IoMail } from "react-icons/io5";
 import { TbDeviceLandlinePhone } from "react-icons/tb";
 import Image from "@/components/common/Image";
-import { useMobile } from "@/context/MobileContext";
 import { useUtmParams } from "@/context/UtmContext";
 import { useOtpVerification } from "@/hooks/useOtpVerification";
 import { LEAD_BASE, SUBMIT_ERROR, saveLead, utmLeadFields } from "@/lib/api/leads";
@@ -21,7 +20,6 @@ const [LANDLINE_1, LANDLINE_2] = CONTACT.landlines;
 /** "Contact Us / Enquire Now" card used on the home page, admission procedure and contact page. */
 export default function AdmissionEnquiryForm() {
   const utmParams = useUtmParams();
-  const { isMobile } = useMobile();
   const otp = useOtpVerification({
     smsMessage: "Hello, ##OTP## is your One Time Password(OTP) for TIS This OTP is valid till 3mins.",
   });
@@ -53,38 +51,36 @@ export default function AdmissionEnquiryForm() {
           style={{ fontFamily: "TT Chocolates" }}
           className="flex pointer-events-auto bg-[#90CCD0] shadow-2xl shadow-black w-full  max-w-[1200px] rounded-3xl mx-auto z-30"
         >
-          {!isMobile && (
-            <div className="bg-white flex flex-col justify-between rounded-3xl px-7 py-7 pb-4 w-[50%] max-w-[410px]">
-              <div className="w-full h-fit flex flex-col">
-                <h3 className="text-[clamp(10px,4.5vw,30px)] md:text-[clamp(10px,1.3vw,45px)] leading-tight font-[TTChocolatesBold] text-black">
-                  Contact Us.
-                </h3>
-                <a href={`tel:${CONTACT.admissionPhone}`} className={contactRow}>
-                  <IoCall color="#007A83" className={contactIcon} />
-                  Admission Helpline No. +91-98379 83791
-                </a>
-                <a href={`mailto:${CONTACT.email}`} className={contactRow}>
-                  <IoMail color="#007A83" className={contactIcon} />
-                  {CONTACT.email}
-                </a>
-                <a href="https://maps.app.goo.gl/maBF8syXueQkw31E6" target="_blank" className={contactRow}>
-                  <IoLocation color="#007A83" className={contactIcon} />
-                  Tulas International School Dhoolkot, P.O – Selaqui, Chakrata Road, Dehradun-248011 (Uttarakhand)
-                </a>
-                <p className={contactRow}>
-                  <TbDeviceLandlinePhone color="#007A83" className={contactIcon} />
-                  <span>
-                    <a href={`tel:${LANDLINE_1}`}>Landline No. {LANDLINE_1}</a>
-                    {", "}
-                    <a href={`tel:${LANDLINE_2}`}>{LANDLINE_2}</a>
-                  </span>
-                </p>
-              </div>
-              <div className="w-full flex justify-end">
-                <Image src="/common/logos/school-logo.webp" alt="" className="mt-4 max-w-[114px]" />
-              </div>
+          <div className="max-md:hidden bg-white flex flex-col justify-between rounded-3xl px-7 py-7 pb-4 w-[50%] max-w-[410px]">
+            <div className="w-full h-fit flex flex-col">
+              <h3 className="text-[clamp(10px,4.5vw,30px)] md:text-[clamp(10px,1.3vw,45px)] leading-tight font-[TTChocolatesBold] text-black">
+                Contact Us.
+              </h3>
+              <a href={`tel:${CONTACT.admissionPhone}`} className={contactRow}>
+                <IoCall color="#007A83" className={contactIcon} />
+                Admission Helpline No. +91-98379 83791
+              </a>
+              <a href={`mailto:${CONTACT.email}`} className={contactRow}>
+                <IoMail color="#007A83" className={contactIcon} />
+                {CONTACT.email}
+              </a>
+              <a href="https://maps.app.goo.gl/maBF8syXueQkw31E6" target="_blank" className={contactRow}>
+                <IoLocation color="#007A83" className={contactIcon} />
+                Tulas International School Dhoolkot, P.O – Selaqui, Chakrata Road, Dehradun-248011 (Uttarakhand)
+              </a>
+              <p className={contactRow}>
+                <TbDeviceLandlinePhone color="#007A83" className={contactIcon} />
+                <span>
+                  <a href={`tel:${LANDLINE_1}`}>Landline No. {LANDLINE_1}</a>
+                  {", "}
+                  <a href={`tel:${LANDLINE_2}`}>{LANDLINE_2}</a>
+                </span>
+              </p>
             </div>
-          )}
+            <div className="w-full flex justify-end">
+              <Image src="/common/logos/school-logo.webp" alt="" className="mt-4 max-w-[114px]" />
+            </div>
+          </div>
           <form
             style={{ fontFamily: "TT Chocolates" }}
             onSubmit={handleSubmit}

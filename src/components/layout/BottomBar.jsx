@@ -1,10 +1,13 @@
 import CompanySocials from "@/components/layout/CompanySocials";
 import Copyright from "@/components/layout/Copyright";
-import "@/styles/layout/bottom-bar.css";
+
+// Shared with the mobile footer (src/app/footer.jsx).
+export const BOTTOM_BAR =
+  "box-border -mt-[4%] flex w-full flex-col items-center justify-end upto-768:mt-0 upto-768:px-10";
 
 export default function BottomBar() {
   return (
-    <div className="bottom-bar">
+    <div className={BOTTOM_BAR}>
       <Copyright />
       <CompanySocials />
     </div>

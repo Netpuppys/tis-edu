@@ -5,7 +5,6 @@ import Image from "@/components/common/Image";
 import Ranking from "@/components/pages/home/Ranking";
 import TisByNumbers from "@/components/pages/home/TisByNumbers";
 import ParentsReviewsLanding from "@/components/pages/home/ParentsReviewsLanding";
-import { useMobile } from "@/context/MobileContext";
 import { CONTACT, EXTERNAL_LINKS, SITE_NAME } from "@/lib/config";
 import Banner from "./Banner";
 import ImageBanner from "./ImageBanner";
@@ -16,16 +15,14 @@ import AboutSpeaker from "./AboutSpeaker";
 import LandingFaq from "./LandingFaq";
 import StressFreeParenting from "./StressFreeParenting";
 import { RegisterLink, useWebinar } from "./WebinarContext";
-import "@/styles/home/home-layout.css";
 
 export default function WebinarLayout() {
-  const { isMobile } = useMobile();
   const { speakerImage } = useWebinar();
 
   return (
-    <div className="home-layout-container">
+    <div className="z-1 scroll-smooth">
       <div>
-        <div className="home-layout-allSection flex flex-col gap-12 md:gap-10">
+        <div className="z-2 overflow-hidden flex flex-col gap-12 md:gap-10">
           <div className="z-50 ">
             <Banner />
           </div>
@@ -55,21 +52,19 @@ export default function WebinarLayout() {
         </div>
       </div>
 
-      {isMobile && (
-        <div
-          className="fixed bottom-0 z-50 w-full bg-[#60BAB1] flex items-center"
-          style={{
-            paddingBottom: "env(safe-area-inset-bottom)",
-            height: "calc(3rem + env(safe-area-inset-bottom))",
-          }}
-        >
-          <RegisterLink className="w-full">
-            <button className="w-full h-12 text-white flex items-center justify-center font-[TTChocolatesBold]">
-              Register For Free Webinar
-            </button>
-          </RegisterLink>
-        </div>
-      )}
+      <div
+        className="md:hidden fixed bottom-0 z-50 w-full bg-[#60BAB1] flex items-center"
+        style={{
+          paddingBottom: "env(safe-area-inset-bottom)",
+          height: "calc(3rem + env(safe-area-inset-bottom))",
+        }}
+      >
+        <RegisterLink className="w-full">
+          <button className="w-full h-12 text-white flex items-center justify-center font-[TTChocolatesBold]">
+            Register For Free Webinar
+          </button>
+        </RegisterLink>
+      </div>
 
       <a
         href={CONTACT.whatsappUrl}

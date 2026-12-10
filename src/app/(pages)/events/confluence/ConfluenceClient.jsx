@@ -3,14 +3,11 @@ import React from "react";
 import Image from "@/components/common/Image";
 import SectionHeading from "@/components/common/SectionHeading";
 import Header from "@/components/common/PageHeader";
-import "@/styles/events/confluence.css";
-import { useMobile } from "@/context/MobileContext";
 
 const CONFLUENCE_IMG = "/pages/events/confluence/";
 const CLUBS_IMG = "/common/clubs/";
 
 export default function EventConfluence() {
-  const { isMobile } = useMobile();
   const data = [
     {
       title: "Cresendo (War Of Bands)",

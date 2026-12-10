@@ -2,12 +2,10 @@
 import React from "react";
 import Image from "@/components/common/Image";
 import Header from "@/components/common/PageHeader";
-import { useMobile } from "@/context/MobileContext";
 
 const IMAGE_URL = "/pages/boarding-life/facilities/";
 
 function Facility() {
-  const { isMobile } = useMobile();
   const BannerText =
     "At TIS, students find safety, support, and the perfect space to excel";
   const cards = [

@@ -1,8 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { useMobile } from "@/context/MobileContext";
 import Image from "@/components/common/Image";
-import "@/styles/home/activity-grid.css";
 import { useInView } from "react-intersection-observer";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { IoChevronBackOutline, IoChevronForwardOutline } from "react-icons/io5";
@@ -21,16 +19,16 @@ function FourthSection() {
       <br />
       <span
         ref={ref}
-        className="circled-text-sports relative text-[clamp(10px,7vw,100px)] md:text-[clamp(10px,2.5vw,100px)]"
+        className="relative text-[clamp(10px,7vw,100px)] md:text-[clamp(10px,2.5vw,100px)]"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="4.58 2.97 61.39 54.41">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="4.58 2.97 61.39 54.41" className="absolute top-1/2 left-1/2 h-fit w-full [transform:translate(-50%,-50%)]">
           <path
             d="M49.723 17.074C28.65-5.127 2.833 3.604 6.413 30.787S51.984 68.54 62.944 34.34s-40.681-21.04-40.681-21.04"
             fill="none"
             stroke="#c09d59"
             stroke-linecap="round"
             stroke-width="3"
-            className={`svg-circle ${inView ? "active" : ""}`}
+            className={`[stroke-dasharray:206.1999053955078px] [transition:stroke-dashoffset_1.5s_cubic-bezier(0.47,0,0.745,0.715)_0s] ${inView ? "[stroke-dashoffset:0]" : "[stroke-dashoffset:206.1999053955078px]"}`}
           ></path>
         </svg>
         16+{" "}

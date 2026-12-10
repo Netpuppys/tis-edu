@@ -6,7 +6,6 @@ import { useInView } from "react-intersection-observer";
 import { SwiperSlide, Swiper } from "swiper/react";
 import StarRatings from "react-star-ratings";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import { useMobile } from "@/context/MobileContext";
 
 const IMAGE_URL = "/common/testimonials/";
 
@@ -16,7 +15,6 @@ function GoogleReviews() {
     threshold: 0.1,
   });
 
-  const { isMobile } = useMobile();
 
   // const features = [
   //   {
@@ -221,9 +219,10 @@ function GoogleReviews() {
             <Swiper
               onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
               ref={swiperRef}
-              slidesPerView={isMobile ? 1.2 : 3.5}
+              slidesPerView={1.2}
               spaceBetween={30}
-              centeredSlides={isMobile ? true : false}
+              centeredSlides={true}
+              breakpoints={{ 768: { slidesPerView: 3.5, centeredSlides: false } }}
             >
               {features.map((feature, index) => (
                 <SwiperSlide key={index}>

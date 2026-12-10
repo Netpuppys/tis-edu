@@ -1,19 +1,16 @@
 "use client";
 import React from "react";
 import SectionHeading from "@/components/common/SectionHeading";
-import "@/styles/about-tis/headmaster.css";
 import Header from "@/components/common/PageHeader";
-import { useMobile } from "@/context/MobileContext";
 const CarouselCard = ({ title, description }) => {
   return (
-    <div className="carousel-items">
-      <h3>{title}</h3>
+    <div className="mx-auto flex h-[300px] w-[300px] flex-col items-center justify-center rounded-[10px] bg-[#b90124] text-center text-white shadow-[0_4px_8px_rgba(0,0,0,0.1)] upto-1550:h-[250px] upto-1550:w-[250px] upto-768:mr-0 upto-768:ml-4 upto-768:h-[100px] upto-768:w-[100px] upto-768:flex-[0_0_auto]">
+      <h3 className="m-0 text-center font-[Miltonian] text-[55px] font-normal upto-768:text-[20px] upto-768:font-thin">{title}</h3>
       <div>{description}</div>
     </div>
   );
 };
 function HeadmasterClient() {
-  const { isMobile } = useMobile();
   return (
     <>
       <Header

@@ -3,13 +3,10 @@ import React from "react";
 import Image from "@/components/common/Image";
 import SectionHeading from "@/components/common/SectionHeading";
 import Header from "@/components/common/PageHeader";
-import "@/styles/boarding-life/our-house-system.css";
-import { useMobile } from "@/context/MobileContext";
 
 const IMAGE_URL = "/pages/boarding-life/our-house-system/";
 
 export default function OurHousesystem() {
-  const { isMobile } = useMobile();
   return (
     <>
       <Header

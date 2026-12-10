@@ -1,6 +1,5 @@
 import React from "react";
 
-import "@/styles/common/page-header.css";
 import Image from "@/components/common/Image";
 
 export default function Header({

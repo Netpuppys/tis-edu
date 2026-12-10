@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { useMobile } from "@/context/MobileContext";
 import dynamic from "next/dynamic";
 import Image from "@/components/common/Image";
-import "@/styles/home/home-layout.css";
 import ThirdSection from "@/components/pages/home/ThirdSection";
 
 // Note: these were previously forced client-only (`ssr: false`), which meant
@@ -32,7 +30,6 @@ const Famous = dynamic(() => import("@/components/pages/home/Famous"));
 const maxSections = 13;
 
 const BackupHomeLayout = () => {
-  const { isMobile } = useMobile();
   const bubbleRef = useRef(null);
   const [scrollToSection, setScrollToSection] = useState(1);
   const handleScrollArrow = () => {
@@ -44,14 +41,12 @@ const BackupHomeLayout = () => {
   };
 
   return (
-    <div className="home-layout-container">
-      {!isMobile && (
-        <div className="scroll-arrow-div">
-          <button onClick={handleScrollArrow}>
-            <Image src="/common/icons/down-arrow-doodle.svg" className="scroll-arrow-icon" alt="scroll" />
-          </button>
-        </div>
-      )}
+    <div className="z-1 scroll-smooth">
+      <div className="max-md:hidden pointer-events-none fixed z-222 box-border flex h-screen w-fit items-end justify-center bg-transparent pb-4 pl-6">
+        <button className="border-none bg-transparent p-0" onClick={handleScrollArrow}>
+          <Image src="/common/icons/down-arrow-doodle.svg" className="animate-scrollAnimation cursor-pointer [pointer-events:all]" alt="scroll" />
+        </button>
+      </div>
 
       <div>
         <>
@@ -59,7 +54,7 @@ const BackupHomeLayout = () => {
           <div ref={bubbleRef}>
             <div className="w-full bg-[#b90124] md:h-60"></div>
             <SecondSection />
-            <div className="home-layout-allSection flex flex-col gap-6 md:gap-[2%]">
+            <div className="z-2 overflow-hidden flex flex-col gap-6 md:gap-[2%]">
               <ThirdSection/>
               <ActivityGrid />
               <Video />

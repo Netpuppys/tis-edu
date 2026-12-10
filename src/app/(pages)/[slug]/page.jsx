@@ -2,8 +2,6 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import { BLOG_API_URL, SITE_NAME, SITE_URL } from "@/lib/config";
 import { DEFAULT_OG_IMAGE, JsonLd } from "@/lib/seo";
-import "@/styles/quick-links/blog.css";
-import "@/styles/common/page-header.css";
 
 // Blog posts live at the site root (/<slug>/), as on the old WordPress site.
 // Pages are cached and refreshed in the background every 60s (ISR).
@@ -59,6 +57,21 @@ export async function generateMetadata({ params }) {
   };
 }
 
+// Styles for the post body, which is HTML from the blog CMS (no classes of its own).
+const BLOG_CONTENT = [
+  "[&_h1]:mt-0 [&_h1]:mb-[0.8em] [&_h1]:font-['TT_Chocolates'] [&_h1]:text-[50px] [&_h1]:leading-[normal] [&_h1]:font-semibold [&_h1]:tracking-[0.03em] upto-1550:[&_h1]:text-[45px] upto-768:[&_h1]:mb-[0.6em] upto-768:[&_h1]:text-[28px]",
+  "[&_h2]:mt-0 [&_h2]:mb-[0.6em] [&_h2]:font-['TT_Chocolates'] [&_h2]:text-[40px] [&_h2]:leading-[normal] [&_h2]:font-normal [&_h2]:tracking-[0.03em] upto-1550:[&_h2]:text-[30px] upto-768:[&_h2]:mb-[0.4em] upto-768:[&_h2]:text-[22px]",
+  "[&_h3]:mx-auto [&_h3]:mt-0 [&_h3]:mb-[0.6em] [&_h3]:w-full [&_h3]:font-['TT_Chocolates'] [&_h3]:text-[30px] [&_h3]:leading-[normal] [&_h3]:font-normal [&_h3]:tracking-[0.03em] upto-1550:[&_h3]:text-[27px] upto-768:[&_h3]:mb-[0.4em] upto-768:[&_h3]:text-[20px]",
+  "[&_h4]:mt-0 [&_h4]:mb-[0.6em] [&_h4]:font-['TT_Chocolates'] [&_h4]:text-[27px] [&_h4]:leading-[normal] upto-1550:[&_h4]:text-[24px] upto-768:[&_h4]:mb-[0.4em] upto-768:[&_h4]:text-[15px]",
+  "[&_p]:mt-0 [&_p]:mb-[0.6em] [&_p]:font-['TT_Chocolates'] [&_p]:text-[27px] [&_p]:leading-[normal] upto-1550:[&_p]:text-[24px] upto-768:[&_p]:mb-[0.4em] upto-768:[&_p]:text-[15px]",
+  "[&_ol]:my-0 [&_ol]:list-decimal [&_ol]:pl-[40px] [&_ol]:font-['TT_Chocolates'] [&_ol]:text-[27px] [&_ol]:leading-[normal] upto-1550:[&_ol]:text-[24px] upto-768:[&_ol]:mb-[0.4em] upto-768:[&_ol]:pl-[20px] upto-768:[&_ol]:text-[15px]",
+  "[&_a]:text-[#b90124]",
+  "[&_img]:mx-auto [&_img]:my-4 [&_img]:flex [&_img]:h-auto [&_img]:w-[60%] [&_img]:items-center [&_img]:justify-center",
+].join(" ");
+// Post body wrapper; tables inside the HTML get light grey cell borders.
+const BLOG_PAGE_CONTENT =
+  "mx-auto my-20 w-[80%] upto-768:my-8 upto-768:w-[90%] [&_table]:border-separate [&_table]:border-spacing-0 [&_:is(th,td)]:border-2 [&_:is(th,td)]:border-[#ddd] [&_:is(th,td)]:p-[10px] upto-768:[&_:is(th,td)]:border upto-768:[&_:is(th,td)]:p-2";
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const blog = await getPost(slug);
@@ -100,29 +113,29 @@ export default async function BlogPostPage({ params }) {
       <JsonLd data={blogSchema} />
       {faqSchema && <JsonLd data={faqSchema} />}
 
-      <div className="blog-page-container">
-        <div className="header">
+      <div className="m-0 w-full">
+        <div>
           <div
-            className="heading-outer"
+            className="flex h-[75vh] upto-768:h-fit"
             style={{
               backgroundImage: `url(${blog.banner_img})`,
               backgroundSize: "cover",
               backgroundRepeat: "no-repeat",
             }}
           ></div>
-          <div className="middle">
-            <div className="top">
-              <h1 className="top-heading">{blog.title}</h1>
+          <div>
+            <div className="relative flex min-h-[25vh] items-center justify-center bg-[#b90124] px-0 py-4 upto-768:min-h-[15vh]">
+              <h1 className="mx-auto w-[70%] text-center font-[Helvetica] text-[clamp(15px,1.9vw,60px)] leading-[normal] font-light text-white upto-768:w-[85%] upto-768:text-[clamp(15px,4.5vw,60px)]">{blog.title}</h1>
             </div>
           </div>
         </div>
 
-        <div className="blog-page-content" style={{ fontFamily: "TT Chocolates" }}>
-          {/* h6 (not p): .blog-page-content p has its own styles */}
+        <div className={BLOG_PAGE_CONTENT} style={{ fontFamily: "TT Chocolates" }}>
+          {/* h6 (not p): paragraphs in the post body have their own styles */}
           <h6 className="text-[18px] md:text-[25px]">
             Published on {formatDate(blog.created_at)} by {blog.author_name}
           </h6>
-          <div className="content-div-blog" dangerouslySetInnerHTML={{ __html: cleanContent(blog.content) }} />
+          <div className={BLOG_CONTENT} dangerouslySetInnerHTML={{ __html: cleanContent(blog.content) }} />
         </div>
       </div>
     </>

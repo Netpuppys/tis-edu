@@ -14,14 +14,9 @@
   --color-secondary: #60bab1; /* TIS teal */
   --color-navy: #202833;
   --color-navy-deep: #1c1c1c;
-  --color-ivory: #f8f5f0;
-  --color-ink-soft: #4b4b4b;
 
   --color-white: white;
   --color-white1: #f4f4f4;
-  --color-gray1: #565656;
-  --color-gray2: #9a9a9a;
-  --color-gray3: #e8e8e8;
   --color-light_orange: #ffe4e4;
   --color-black1: #212121;
 
@@ -58,40 +53,15 @@
   --color-gray-600: #4b5563;
   --color-gray-700: #374151;
   --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
-  --color-gray-950: #030712;
-  --color-red-50: #fef2f2;
-  --color-red-100: #fee2e2;
-  --color-red-200: #fecaca;
-  --color-red-300: #fca5a5;
-  --color-red-400: #f87171;
   --color-red-500: #ef4444;
   --color-red-600: #dc2626;
-  --color-red-700: #b91c1c;
-  --color-red-800: #991b1b;
-  --color-red-900: #7f1d1d;
-  --color-blue-50: #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-200: #bfdbfe;
-  --color-blue-300: #93c5fd;
-  --color-blue-400: #60a5fa;
   --color-blue-500: #3b82f6;
-  --color-blue-600: #2563eb;
   --color-blue-700: #1d4ed8;
-  --color-blue-800: #1e40af;
-  --color-blue-900: #1e3a8a;
   --color-yellow-50: #fefce8;
-  --color-yellow-100: #fef9c3;
   --color-yellow-200: #fef08a;
-  --color-yellow-300: #fde047;
-  --color-yellow-400: #facc15;
   --color-yellow-500: #eab308;
-  --color-yellow-600: #ca8a04;
-  --color-yellow-700: #a16207;
   --color-yellow-800: #854d0e;
-  --color-yellow-900: #713f12;
   --color-green-500: #22c55e;
-  --color-green-600: #16a34a;
 }
 
 /* v3 applied hover styles on touch devices too. */
@@ -106,11 +76,17 @@
 /* Header breakpoints, inclusive like the original navbar CSS (max-width).
    Tailwind's own max-* variants are exclusive (width < N), which would move
    the switch by one pixel, e.g. at 768px (iPad portrait). Later ones win. */
+@custom-variant upto-1700 (@media (max-width: 1700px));
 @custom-variant upto-1600 (@media (max-width: 1600px));
+@custom-variant upto-1550 (@media (max-width: 1550px));
 @custom-variant upto-1500 (@media (max-width: 1500px));
 @custom-variant upto-1400 (@media (max-width: 1400px));
+@custom-variant upto-1250 (@media (max-width: 1250px));
 @custom-variant upto-1000 (@media (max-width: 1000px));
+@custom-variant upto-769 (@media (max-width: 769px));
 @custom-variant upto-768 (@media (max-width: 768px));
+@custom-variant upto-600 (@media (max-width: 600px));
+@custom-variant upto-500 (@media (max-width: 500px));
 
 @layer base {
   /* v3 borders defaulted to gray-200; v4 uses the text colour. */
@@ -156,6 +132,45 @@
   --animate-nav-menu-label: nav-menu-label 300ms ease-out;
   --animate-nav-close-spin: nav-close-spin 800ms ease-in-out;
   --animate-nav-expand-spin: nav-expand-spin 150ms ease;
+
+  /* Page animations moved from the old src/styles CSS files */
+  --animate-faq-bounce: faq-bounce 0.6s infinite alternate;
+  --animate-bubble-title: bubble-title 0.5s ease;
+  --animate-award-enlarge: award-enlarge 400ms ease;
+  --animate-award-rotate: award-rotate 400ms ease;
+  --animate-loading-top: loading-top 1.2s 400ms;
+  --animate-loading-mid: loading-top 1.2s 700ms;
+  --animate-loading-bottom: loading-bottom 1.2s ease;
+  --animate-thank-you-marquee: thank-you-marquee 20s linear infinite;
+
+  @keyframes loading-top {
+    from { opacity: 0; transform: translateY(4rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes loading-bottom {
+    from { transform: translateY(-4rem); }
+    to { transform: translateY(0); }
+  }
+  @keyframes award-enlarge {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to { transform: translate(-50%, -50%) scale(1.1); }
+  }
+  @keyframes award-rotate {
+    from { transform: rotate(0deg) scale(0.8); opacity: 1; }
+    to { transform: rotate(-28deg) scale(0.9); opacity: 1; }
+  }
+  @keyframes bubble-title {
+    from { opacity: 0; transform: translateY(6rem); }
+    to { opacity: 1; transform: translateY(0rem); }
+  }
+  @keyframes faq-bounce {
+    from { transform: translateY(0px); }
+    to { transform: translateY(10px); }
+  }
+  @keyframes thank-you-marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
 
   @keyframes nav-underline {
     from { transform: translateY(0); }
@@ -305,10 +320,6 @@
 @font-face {
   font-family: "PFDinTextPro";
   src: url("../assets/fonts/pf-din-text-pro-bold.ttf");
-}
-@font-face {
-  font-family: "URW Din Arabic";
-  src: url("../assets/fonts/urw-din-arabic.ttf");
 }
 @font-face {
   font-family: "PF din Display";
@@ -507,3 +518,48 @@
 }
 
 
+
+/* ----- /home-new hero animations ----- */
+@theme {
+  --animate-hn-cue: hn-cue 2s ease-in-out 2;
+  --animate-hn-kicker: hn-kicker 0.52s cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  --animate-hn-title: hn-title 0.9s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  --animate-hn-line: hn-line 0.52s cubic-bezier(0.22, 1, 0.36, 1) 560ms both;
+
+  --animate-hn-marquee: hn-marquee 24s linear infinite;
+  --animate-hn-blob: hn-blob 20s ease-in-out infinite alternate;
+  @keyframes hn-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes hn-blob {
+    0% {
+      transform: translate(-53%, -1%) scale(0.98);
+    }
+    55% {
+      transform: translate(-47%, 2%) scale(1.035);
+    }
+    100% {
+      transform: translate(-51%, 4%) scale(1.01);
+    }
+  }
+  @keyframes hn-cue {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(9px); }
+  }
+  @keyframes hn-kicker {
+    from { opacity: 0; filter: blur(3px); transform: translateY(12px); }
+    to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+  @keyframes hn-title {
+    0% { opacity: 0.25; filter: blur(5px); clip-path: inset(-0.2em 100% -0.2em 0); transform: translateY(14px); }
+    65% { opacity: 1; filter: blur(0.5px); }
+    100% { opacity: 1; filter: blur(0); clip-path: inset(-0.2em 0 -0.2em 0); transform: translateY(0); }
+  }
+  @keyframes hn-line {
+    0% { opacity: 0; transform: scaleX(0.15); }
+    45% { opacity: 0.85; }
+    100% { opacity: 0.72; transform: scaleX(1); }
+  }
+}

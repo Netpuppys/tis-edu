@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import "@/styles/home/features-section.css";
 import Image from "@/components/common/Image";
 import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";

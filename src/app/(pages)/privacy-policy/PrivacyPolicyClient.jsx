@@ -1,6 +1,6 @@
 import React from "react";
 import Header from "@/components/common/PageHeader";
-import "@/styles/footer-pages/privacy.css";
+import { POLICY_HEADING, POLICY_BOX, POLICY_TEXT } from "@/components/common/policyStyles";
 import Image from "@/components/common/Image";
 export default function PrivacyPolicyClient() {
   return (
@@ -11,15 +11,15 @@ export default function PrivacyPolicyClient() {
         headerImg="/common/headers/withdrawal-header.webp"
         headerImgMobile="/common/headers/withdrawal-header.webp"
       />
-      <h1 className="faq-heading">
+      <h1 className={POLICY_HEADING}>
         Privacy{" "}
         <span>
           Policy
           <Image src="/common/doodles/line-img.webp" alt="" />
         </span>
       </h1>
-      <div className="redbox-Privacy">
-        <div className="text-privacy">
+      <div className={POLICY_BOX}>
+        <div className={POLICY_TEXT}>
           <span> What this Privacy Policy Covers</span>
           <br />
           <br />

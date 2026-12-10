@@ -2,13 +2,10 @@
 import React from "react";
 import Image from "@/components/common/Image";
 import Header from "@/components/common/PageHeader";
-import { useMobile } from "@/context/MobileContext";
-import "@/styles/academics/streams-offered.css";
 
 const IMAGE_URL = "/pages/academics/streams-offered/";
 
 export default function StreamOffered() {
-  const { isMobile } = useMobile();
   const bannerText =
     "Explore your interests and build a fulfilling career";
 
@@ -21,7 +18,7 @@ export default function StreamOffered() {
         headerImgMobile={IMAGE_URL + "streams-offered-mobile.webp"}
       />
       <div className="main-streams">
-        <div className="text-stream">
+        <div className="mx-auto w-[60%] px-0 py-20 font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black upto-1550:text-[24px] upto-768:w-[80%] upto-768:py-8 upto-768:text-[15px] upto-768:leading-[20px]">
           At TIS, we empower students to explore their passions and shape their
           future by offering three streams of study in Grade XI. Each stream is
           designed to cater to diverse interests and career aspirations. <br />
@@ -44,8 +41,8 @@ export default function StreamOffered() {
           </ul>
         </div>
 
-        {!isMobile && <Image src={IMAGE_URL + "streams.webp"} alt="" className="streams" />}
-        {isMobile && <Image src={IMAGE_URL + "streams-mobile.webp"} alt="" className="streams" />}
+        <Image src={IMAGE_URL + "streams.webp"} alt="" className="max-md:hidden mb-12 block h-auto w-full" />
+        <Image src={IMAGE_URL + "streams-mobile.webp"} alt="" className="md:hidden mb-12 block h-auto w-full" />
       </div>
     </>
   );

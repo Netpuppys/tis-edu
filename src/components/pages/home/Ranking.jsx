@@ -1,12 +1,9 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { useMobile } from "@/context/MobileContext";
-import "@/styles/home/ranking.css";
 import Image from "@/components/common/Image";
 export default function Ranking() {
   const [isInViewport, setIsInViewport] = useState(false);
-  const { isMobile } = useMobile();
   const [counters, setCounters] = useState({
     Dehradun: 1,
     Uttrakhand: 2,
@@ -14,6 +11,7 @@ export default function Ranking() {
   });
 
   const countersRef = useRef(null);
+  const mobileCountersRef = useRef(null);
   const rankData = [
     {
       id: 1,
@@ -49,6 +47,8 @@ export default function Ranking() {
 
   const handleIntersection = (entries) => {
     entries.forEach((entry) => {
+      // Only one of the two layouts is displayed; the hidden one has no size.
+      if (!entry.boundingClientRect.width) return;
       if (entry.isIntersecting) {
         setIsInViewport(true);
       } else {
@@ -62,6 +62,7 @@ export default function Ranking() {
       threshold: 0.1, // Trigger when at least 10% of the component is visible
     });
     observer.observe(countersRef.current);
+    observer.observe(mobileCountersRef.current);
 
     return () => observer.disconnect();
   }, []);
@@ -90,128 +91,124 @@ export default function Ranking() {
 
   return (
     <div id="8">
-      {!isMobile && (
-        <div className="bg-[#f8f5f0] px-[2%] py-8">
-          <div
-            ref={countersRef}
-            className="flex justify-center items-center gap-10"
-          >
-            <div className="flex justify-center items-center gap-6 w-[25%]">
-              <Image className="w-[80%]" src="/common/icons/ranking.webp" alt="" />
-              <Image className="w-[20%]" src="/common/icons/see-all-activities.webp" alt="" />
-            </div>
+      <div className="max-md:hidden bg-[#f8f5f0] px-[2%] py-8">
+        <div
+          ref={countersRef}
+          className="flex justify-center items-center gap-10"
+        >
+          <div className="flex justify-center items-center gap-6 w-[25%]">
+            <Image className="w-[80%]" src="/common/icons/ranking.webp" alt="" />
+            <Image className="w-[20%]" src="/common/icons/see-all-activities.webp" alt="" />
+          </div>
 
-            {rankData.map((rank) => (
-              <div
-                className="rounded-md bg-[#b90124] flex flex-col items-center justify-center aspect-square w-[15%] p-2"
-                key={rank.id}
-              >
-                {isInViewport ? (
-                  <div
-                    className="text-white text-center font-[Miltonian]"
-                    style={{
-                      fontSize: "clamp(30px, 3.2vw, 60px)",
-                    }}
-                  >
-                    #{counters[rank.rankKey]}
-                  </div>
-                ) : (
-                  <div
-                    className="text-white text-center font-[Miltonian]"
-                    style={{
-                      fontSize: "clamp(30px, 3.2vw, 60px)",
-                    }}
-                  >
-                    {rank.defaultRank}
-                  </div>
-                )}
-
-                <h2
-                  className="text-white text-center font-bold font-[Mirador800]"
-                  style={{
-              
-                    fontSize: "clamp(15px, 1.7vw, 35px)",
-                  }}
-                >
-                  In {rank.location}
-                </h2>
+          {rankData.map((rank) => (
+            <div
+              className="rounded-md bg-[#b90124] flex flex-col items-center justify-center aspect-square w-[15%] p-2"
+              key={rank.id}
+            >
+              {isInViewport ? (
                 <div
-                  className="text-white text-center"
+                  className="text-white text-center font-[Miltonian]"
                   style={{
-                    fontSize: "clamp(12px, 1.2vw, 20px)",
-                    fontFamily: "TT Chocolates",
+                    fontSize: "clamp(30px, 3.2vw, 60px)",
                   }}
                 >
-                  {rank.description}
+                  #{counters[rank.rankKey]}
                 </div>
+              ) : (
+                <div
+                  className="text-white text-center font-[Miltonian]"
+                  style={{
+                    fontSize: "clamp(30px, 3.2vw, 60px)",
+                  }}
+                >
+                  {rank.defaultRank}
+                </div>
+              )}
+
+              <h2
+                className="text-white text-center font-bold font-[Mirador800]"
+                style={{
+            
+                  fontSize: "clamp(15px, 1.7vw, 35px)",
+                }}
+              >
+                In {rank.location}
+              </h2>
+              <div
+                className="text-white text-center"
+                style={{
+                  fontSize: "clamp(12px, 1.2vw, 20px)",
+                  fontFamily: "TT Chocolates",
+                }}
+              >
+                {rank.description}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-      )}
-      {isMobile && (
-        <div className="rankings">
-          <div ref={countersRef} className="ranks">
-            <Image className="ranking" src="/common/icons/ranking.webp" alt="" />
-            <div className="rank-mobile">
-              <div className="rank1">
-                {isInViewport && (
-                  <div className="counter-number">#{counters.Dehradun}</div>
-                )}
-                {!isInViewport && <div className="counter-number">#1</div>}
+      </div>
+      <div className="md:hidden bg-[#f8f5f0] p-4 pb-12">
+        <div ref={mobileCountersRef} className="block justify-evenly gap-[1.2rem]">
+          <Image className="mx-auto block h-auto w-[60%] items-center justify-items-center" src="/common/icons/ranking.webp" alt="" />
+          <div className="mt-6 grid grid-cols-[repeat(2,minmax(0,2fr))] gap-4">
+            <div className="flex aspect-square w-full flex-col items-center justify-evenly rounded-[6.205px] bg-[#b90124] p-[0.8rem]">
+              {isInViewport && (
+                <div className="text-center font-[Miltonian] text-[40px] leading-[normal] font-normal not-italic tracking-[0.6px] text-white">#{counters.Dehradun}</div>
+              )}
+              {!isInViewport && <div className="text-center font-[Miltonian] text-[40px] leading-[normal] font-normal not-italic tracking-[0.6px] text-white">#1</div>}
 
-                <h2 className="counter-number-span">In Dehradun</h2>
-                <h2 className="counter-title-rank">
-                  Co-Educational Boarding School in Dehradun by Education Today
-                </h2>
-              </div>
-              <div className="rank1">
-                {isInViewport && (
-                  <div className="counter-number">#{counters.Uttrakhand} </div>
-                )}
-                {!isInViewport && <div className="counter-number">#2</div>}
+              <h2 className="text-center font-[Mirador800] text-[14px] leading-[normal] font-black tracking-[0.3px] text-white">In Dehradun</h2>
+              <h2 className="text-center font-['TT_Chocolates'] text-[12px] leading-[normal] font-normal not-italic tracking-[0.2px] text-white [text-wrap:wrap]">
+                Co-Educational Boarding School in Dehradun by Education Today
+              </h2>
+            </div>
+            <div className="flex aspect-square w-full flex-col items-center justify-evenly rounded-[6.205px] bg-[#b90124] p-[0.8rem]">
+              {isInViewport && (
+                <div className="text-center font-[Miltonian] text-[40px] leading-[normal] font-normal not-italic tracking-[0.6px] text-white">#{counters.Uttrakhand} </div>
+              )}
+              {!isInViewport && <div className="text-center font-[Miltonian] text-[40px] leading-[normal] font-normal not-italic tracking-[0.6px] text-white">#2</div>}
 
-                <h2 className="counter-number-span">
-                  In Uttrakhand
-                  <br />
-                </h2>
-                <h2 className="counter-title-rank">
-                  Co-Educational Boarding School in North India by Education
-                  Today
-                </h2>
-              </div>
-              <div className="rank1">
-                {isInViewport && (
-                  <div className="counter-number">#{counters.Dehradun}</div>
-                )}
-                {!isInViewport && <div className="counter-number">#1</div>}
+              <h2 className="text-center font-[Mirador800] text-[14px] leading-[normal] font-black tracking-[0.3px] text-white">
+                In Uttrakhand
+                <br />
+              </h2>
+              <h2 className="text-center font-['TT_Chocolates'] text-[12px] leading-[normal] font-normal not-italic tracking-[0.2px] text-white [text-wrap:wrap]">
+                Co-Educational Boarding School in North India by Education
+                Today
+              </h2>
+            </div>
+            <div className="flex aspect-square w-full flex-col items-center justify-evenly rounded-[6.205px] bg-[#b90124] p-[0.8rem]">
+              {isInViewport && (
+                <div className="text-center font-[Miltonian] text-[40px] leading-[normal] font-normal not-italic tracking-[0.6px] text-white">#{counters.Dehradun}</div>
+              )}
+              {!isInViewport && <div className="text-center font-[Miltonian] text-[40px] leading-[normal] font-normal not-italic tracking-[0.6px] text-white">#1</div>}
 
-                <h2 className="counter-number-span">
-                  In North India
-                  <br />
-                </h2>
-                <h2 className="counter-title-rank">
-                  Co-Educational Boarding School in North India by Outlook
-                </h2>
-              </div>
-              <div className="rank1">
-                {isInViewport && (
-                  <div className="counter-number">#{counters.India}</div>
-                )}
-                {!isInViewport && <div className="counter-number">#4</div>}
+              <h2 className="text-center font-[Mirador800] text-[14px] leading-[normal] font-black tracking-[0.3px] text-white">
+                In North India
+                <br />
+              </h2>
+              <h2 className="text-center font-['TT_Chocolates'] text-[12px] leading-[normal] font-normal not-italic tracking-[0.2px] text-white [text-wrap:wrap]">
+                Co-Educational Boarding School in North India by Outlook
+              </h2>
+            </div>
+            <div className="flex aspect-square w-full flex-col items-center justify-evenly rounded-[6.205px] bg-[#b90124] p-[0.8rem]">
+              {isInViewport && (
+                <div className="text-center font-[Miltonian] text-[40px] leading-[normal] font-normal not-italic tracking-[0.6px] text-white">#{counters.India}</div>
+              )}
+              {!isInViewport && <div className="text-center font-[Miltonian] text-[40px] leading-[normal] font-normal not-italic tracking-[0.6px] text-white">#4</div>}
 
-                <h2 className="counter-number-span">
-                  In India
-                  <br />
-                </h2>
-                <h2 className="counter-title-rank">
-                  Co-Educational Boarding School in India by Education Today
-                </h2>
-              </div>
+              <h2 className="text-center font-[Mirador800] text-[14px] leading-[normal] font-black tracking-[0.3px] text-white">
+                In India
+                <br />
+              </h2>
+              <h2 className="text-center font-['TT_Chocolates'] text-[12px] leading-[normal] font-normal not-italic tracking-[0.2px] text-white [text-wrap:wrap]">
+                Co-Educational Boarding School in India by Education Today
+              </h2>
             </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

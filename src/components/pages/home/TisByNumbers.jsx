@@ -1,6 +1,5 @@
 "use client"
 
-import "@/styles/home/tis-by-numbers.css";
 import Image from "@/components/common/Image";
 import Stats from "@/components/pages/home/TisByNumbersStats";
 import { useUtmParams } from "@/context/UtmContext";

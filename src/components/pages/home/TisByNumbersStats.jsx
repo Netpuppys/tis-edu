@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import "@/styles/home/tis-by-numbers.css";
 function Stats() {
   const [isInViewport, setIsInViewport] = useState(false);
   const [counters, setCounters] = useState({
@@ -56,35 +55,35 @@ function Stats() {
   }, [isInViewport]);
 
   return (
-    <div ref={countersRef} className="stats">
-      <div className="college">
+    <div ref={countersRef} className="relative mx-auto mb-16 flex h-[230px] w-[70%] rounded-[15px] bg-[#b90124] [filter:drop-shadow(10px_14px_28.7px_rgba(0,0,0,0.25))] upto-768:mb-0 upto-768:h-[80px] upto-768:w-[90%]">
+      <div className="mx-auto my-auto px-[1.2rem] py-0 upto-768:px-[0.4rem]">
         {isInViewport && (
-          <h2 className="counter">{counters.collegeAcceptance}%</h2>
+          <h2 className="text-center font-['TT_Chocolates'] text-[50px] font-black text-white upto-768:font-[Miltonian] upto-768:text-[15px]">{counters.collegeAcceptance}%</h2>
         )}
-        {!isInViewport && <h2 className="counter">100%</h2>}
-        <h2 className="title-counter">College Acceptance</h2>
+        {!isInViewport && <h2 className="text-center font-['TT_Chocolates'] text-[50px] font-black text-white upto-768:font-[Miltonian] upto-768:text-[15px]">100%</h2>}
+        <h2 className="text-center font-['TT_Chocolates'] text-[clamp(12px,1.2vw,27px)] text-white upto-768:mx-auto upto-768:text-[10px] upto-768:leading-[normal] upto-768:font-extralight">College Acceptance</h2>
       </div>
-      <div className="line-stats"></div>
-      <div className="college">
+      <div className="mx-auto my-auto h-[150px] w-[2px] bg-white upto-768:h-[50px] upto-768:w-px"></div>
+      <div className="mx-auto my-auto px-[1.2rem] py-0 upto-768:px-[0.4rem]">
         {isInViewport && (
-          <h2 className="counter">{counters.yearsOfEducation}</h2>
+          <h2 className="text-center font-['TT_Chocolates'] text-[50px] font-black text-white upto-768:font-[Miltonian] upto-768:text-[15px]">{counters.yearsOfEducation}</h2>
         )}
-        {!isInViewport && <h2 className="counter">20</h2>}
-        <h2 className="title-counter">Years of Educational Excellence</h2>
+        {!isInViewport && <h2 className="text-center font-['TT_Chocolates'] text-[50px] font-black text-white upto-768:font-[Miltonian] upto-768:text-[15px]">20</h2>}
+        <h2 className="text-center font-['TT_Chocolates'] text-[clamp(12px,1.2vw,27px)] text-white upto-768:mx-auto upto-768:text-[10px] upto-768:leading-[normal] upto-768:font-extralight">Years of Educational Excellence</h2>
       </div>
-      <div className="line-stats"></div>
-      <div className="college">
-        {isInViewport && <h2 className="counter">{counters.stemProgram}%</h2>}
-        {!isInViewport && <h2 className="counter">60%</h2>}
-        <h2 className="title-counter">STEM Program Participation</h2>
+      <div className="mx-auto my-auto h-[150px] w-[2px] bg-white upto-768:h-[50px] upto-768:w-px"></div>
+      <div className="mx-auto my-auto px-[1.2rem] py-0 upto-768:px-[0.4rem]">
+        {isInViewport && <h2 className="text-center font-['TT_Chocolates'] text-[50px] font-black text-white upto-768:font-[Miltonian] upto-768:text-[15px]">{counters.stemProgram}%</h2>}
+        {!isInViewport && <h2 className="text-center font-['TT_Chocolates'] text-[50px] font-black text-white upto-768:font-[Miltonian] upto-768:text-[15px]">60%</h2>}
+        <h2 className="text-center font-['TT_Chocolates'] text-[clamp(12px,1.2vw,27px)] text-white upto-768:mx-auto upto-768:text-[10px] upto-768:leading-[normal] upto-768:font-extralight">STEM Program Participation</h2>
       </div>
-      <div className="line-stats"></div>
-      <div className="college">
+      <div className="mx-auto my-auto h-[150px] w-[2px] bg-white upto-768:h-[50px] upto-768:w-px"></div>
+      <div className="mx-auto my-auto px-[1.2rem] py-0 upto-768:px-[0.4rem]">
         {isInViewport && (
-          <h2 className="counter">{counters.extracurricularActivities}+</h2>
+          <h2 className="text-center font-['TT_Chocolates'] text-[50px] font-black text-white upto-768:font-[Miltonian] upto-768:text-[15px]">{counters.extracurricularActivities}+</h2>
         )}
-        {!isInViewport && <h2 className="counter">15+</h2>}
-        <h2 className="title-counter">Extracurricular Activities</h2>
+        {!isInViewport && <h2 className="text-center font-['TT_Chocolates'] text-[50px] font-black text-white upto-768:font-[Miltonian] upto-768:text-[15px]">15+</h2>}
+        <h2 className="text-center font-['TT_Chocolates'] text-[clamp(12px,1.2vw,27px)] text-white upto-768:mx-auto upto-768:text-[10px] upto-768:leading-[normal] upto-768:font-extralight">Extracurricular Activities</h2>
       </div>
     </div>
   );

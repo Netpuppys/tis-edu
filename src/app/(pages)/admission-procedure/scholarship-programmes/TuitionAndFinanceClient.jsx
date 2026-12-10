@@ -1,9 +1,7 @@
 "use client";
 import React from "react";
 import Header from "@/components/common/PageHeader";
-import "@/styles/admission/tuition.css";
 import Image from "@/components/common/Image";
-import { useMobile } from "@/context/MobileContext";
 
 const IMAGE_URL = "/pages/admission-procedure/scholarship-programmes/";
 
@@ -147,7 +145,7 @@ function TutionAndFianance() {
               Sports
             </li>
           </ol>
-          <table className="scholarship-table">
+          <table className="m-auto w-fit border-separate border-spacing-0 [&_th]:w-1/2 [&_:is(th,td)]:border-r [&_:is(th,td)]:border-b [&_:is(th,td)]:border-r-black [&_:is(th,td)]:border-b-black [&_:is(th,td)]:p-2 [&_:is(th,td)]:text-left">
             <thead>
               <tr>
                 <th>Scholarship</th>
@@ -187,7 +185,7 @@ function TutionAndFianance() {
           }}
           className="w-[90%] md:w-[60%] mx-auto border-2 rounded-3xl mt-4 md:mt-8 p-8 md:p-14  border-[#b90124] text-[clamp(10px,4.5vw,30px)] md:text-[clamp(10px,1.3vw,45px)] leading-tight"
         >
-          <table className="scholarship-table">
+          <table className="m-auto w-fit border-separate border-spacing-0 [&_th]:w-1/2 [&_:is(th,td)]:border-r [&_:is(th,td)]:border-b [&_:is(th,td)]:border-r-black [&_:is(th,td)]:border-b-black [&_:is(th,td)]:p-2 [&_:is(th,td)]:text-left">
             <thead>
               <tr>
                 <th>Concession</th>
