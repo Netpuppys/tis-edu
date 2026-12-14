@@ -121,6 +121,57 @@ export default function OurManagement() {
           creating a balanced persona. Compromising at no point, Tulas provides
           world-class amenities for your child, whether in education, athletics,
           the arts, or entertainment. We were guided through expert advice.
+          <p className="pt-6 pb-2 font-semibold text-[#b90124]">
+            Message from the Senior Vice President &amp; Co-Founder
+          </p>
+          A school should do more than teach a child what to know. It should
+          give them the time, space and experiences to discover who they are.
+          <p className="py-1"></p>
+          When we established Tulas International School in 2013, our
+          aspiration was to create a school that nurtures individuality,
+          character and a lifelong love of learning. Before we ask children
+          what they want to become, we must help them understand their
+          strengths, their values and the kind of people they want to be.
+          <p className="py-1"></p>
+          Childhood is not simply a preparation for adulthood; it is an
+          important part of life in itself. Our responsibility is to create an
+          environment where children can explore, build friendships, take
+          responsibility, experience success and learn from failure.
+          <p className="py-1"></p>
+          My exposure to different educational environments and cultures beyond
+          India has strengthened my belief that children should be ready for
+          the world without losing touch with their roots. This is the essence
+          of our Modern Gurukul philosophy: bringing together the richness of
+          Indian values and traditions with the openness, technology and
+          opportunities of a changing world.
+          <p className="py-1"></p>
+          Our school motto, <span lang="sa">ज्ञानं परमं बलम्</span> -{" "}
+          <strong>Knowledge is Supreme Power</strong> - reminds us that
+          knowledge is more than remembering information or achieving good
+          marks. It is the ability to question, think independently and use
+          what we learn wisely.
+          <p className="py-1"></p>
+          As a fully residential school, Tulas offers learning that extends far
+          beyond the classroom. On the sports field, children learn teamwork
+          and perseverance. Through the arts, they discover creativity and
+          self-expression. Through residential life and everyday
+          responsibilities, they develop independence, empathy and respect for
+          others.
+          <p className="py-1"></p>
+          I want our students to have the freedom to explore their interests
+          and the courage to form their own views. Not every child will follow
+          the same path, and education should never impose a single definition
+          of success.
+          <p className="py-1"></p>
+          My greatest aspiration is that every child who leaves Tulas does so
+          with strong roots, an open mind, a compassionate heart and the
+          courage to shape their own future.
+          <p className="py-1"></p>
+          <strong>Jai Tulas!</strong>
+          <br />
+          <strong>Raunak Jain</strong>
+          <br />
+          Senior Vice President &amp; Co-Founder, Tulas Group
         </>
       ),
     },
