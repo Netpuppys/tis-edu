@@ -18,22 +18,30 @@ const getPost = cache(async (slug) => {
     next: { revalidate },
   });
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`Blog API responded ${res.status} for "${slug}"`);
+  if (!res.ok)
+    throw new Error(`Blog API responded ${res.status} for "${slug}"`);
   const { data } = await res.json();
   return data || null;
 });
 
 // Strip script tags and turn empty paragraphs into spacing.
 const cleanContent = (content = "") =>
-  content.replace(/<p><\/p>/g, "<br /><br />").replace(/<script[^>]*>([\s\S]*?)<\/script>/gi, "");
+  content
+    .replace(/<p><\/p>/g, "<br /><br />")
+    .replace(/<script[^>]*>([\s\S]*?)<\/script>/gi, "");
 
 const formatDate = (date) =>
-  new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  new Date(date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const blog = await getPost(slug);
-  if (!blog) return { title: "Page Not Found", robots: { index: false, follow: true } };
+  if (!blog)
+    return { title: "Page Not Found", robots: { index: false, follow: true } };
 
   const url = `${SITE_URL}/${blog.slug}/`;
   const title = blog.meta_title || blog.title;
@@ -125,17 +133,25 @@ export default async function BlogPostPage({ params }) {
           ></div>
           <div>
             <div className="relative flex min-h-[25vh] items-center justify-center bg-[#b90124] px-0 py-4 upto-768:min-h-[15vh]">
-              <h1 className="mx-auto w-[70%] text-center font-[Helvetica] text-[clamp(15px,1.9vw,60px)] leading-[normal] font-light text-white upto-768:w-[85%] upto-768:text-[clamp(15px,4.5vw,60px)]">{blog.title}</h1>
+              <h1 className="mx-auto w-[70%] text-center font-[Helvetica] text-[clamp(15px,1.9vw,60px)] leading-[normal] font-light text-white upto-768:w-[85%] upto-768:text-[clamp(15px,4.5vw,60px)]">
+                {blog.title}
+              </h1>
             </div>
           </div>
         </div>
 
-        <div className={BLOG_PAGE_CONTENT} style={{ fontFamily: "TT Chocolates" }}>
+        <div
+          className={BLOG_PAGE_CONTENT}
+          style={{ fontFamily: "TT Chocolates" }}
+        >
           {/* h6 (not p): paragraphs in the post body have their own styles */}
           <h6 className="text-[18px] md:text-[25px]">
             Published on {formatDate(blog.created_at)} by {blog.author_name}
           </h6>
-          <div className={BLOG_CONTENT} dangerouslySetInnerHTML={{ __html: cleanContent(blog.content) }} />
+          <div
+            className={BLOG_CONTENT}
+            dangerouslySetInnerHTML={{ __html: cleanContent(blog.content) }}
+          />
         </div>
       </div>
     </>

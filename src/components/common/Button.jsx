@@ -1,9 +1,6 @@
 import { FaArrowRightLong, FaArrowLeftLong } from "react-icons/fa6";
 import ButtonLoader from "./loader/Loader";
 
-// Shared button styles (from tulas_rev). The variant names are kept so the
-// guide's examples work as written: "orange" means the brand colour, which
-// for TIS is `primary` (#b90124).
 const baseClass = `text-center focus:outline-hidden transition
  duration-300 hover:opacity-70 disabled:opacity-60 disabled:cursor-not-allowed inline-flex
   items-center justify-center gap-2 `;
