@@ -111,7 +111,7 @@ const LandingLayout = () => {
                   </h2>
                   <div className="w-16 md:w-24 h-[3px] bg-[#60BAB1] rounded-full" />
                   <p className="font-[TTChocolates] text-white/90 max-w-2xl text-[clamp(10px,4.2vw,24px)] md:text-[clamp(10px,1.4vw,30px)]">
-                    Admissions for Classes IV–XII are now open for 2027.
+                    Admissions for Classes IV–XII are now open for 2027 - 28.
                   </p>
                   <button
                     onClick={handleScrollArrow}
