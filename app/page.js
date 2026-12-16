@@ -151,7 +151,7 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "VideoObject",
             "name": "Tulas International School",
-            "description": "Discover the Best Boarding School in Uttarakhand, India - Tulas International School for a World-class Education. Join Our Top-ranked CBSE Boarding School With a Co-ed, Residential Campus in Dehradun. Boarding Schools Admission Open 2026-2027",
+            "description": "Discover the Best Boarding School in Uttarakhand, India - Tulas International School for a World-class Education. Join Our Top-ranked CBSE Boarding School With a Co-ed, Residential Campus in Dehradun. Boarding Schools Admission Open 2027-2028",
             "thumbnailUrl": "https://tis.edu.in",
             "uploadDate": "2024-03-25T09:00:00+05:30",
             "contentUrl": "https://tis.edu.in/virtual-tour/",

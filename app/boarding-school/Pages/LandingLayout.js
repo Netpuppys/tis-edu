@@ -104,7 +104,7 @@ const LandingLayout = () => {
                 <div className="relative z-10 flex flex-col items-center text-center gap-5 md:gap-7 px-6 py-14 md:py-24">
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 backdrop-blur-sm px-4 py-1.5 text-white font-[TTChocolatesBold] tracking-[0.2em] text-[clamp(9px,2.8vw,13px)] md:text-[clamp(10px,0.8vw,15px)]">
                     <span className="w-2 h-2 rounded-full bg-[#60BAB1] animate-pulse" />
-                    ADMISSIONS OPEN 2027
+                    ADMISSIONS OPEN 2027 - 2028
                   </span>
                   <h2 className="font-[Mirador800] text-white leading-tight text-[clamp(10px,8vw,64px)] md:text-[clamp(10px,3.5vw,110px)]">
                     Ready To Explore TIS?

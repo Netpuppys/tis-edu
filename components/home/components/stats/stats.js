@@ -19,7 +19,7 @@ import image6 from "../../../../public/statsNew/image6.png";
 
 function NewStats() {
   const stats = [
-    { number: "22", title: "ACRE POLUTION FREE CAMPUS", icon: campus, aspect: "1-1" },
+    { number: "22", title: "ACRE POLLUTION FREE CAMPUS", icon: campus, aspect: "1-1" },
     { number: "16+", title: "OLYMPIC SPORTS", icon: sports, aspect: "1-1" },
     { img: image3, aspect: "1-1" },
     {

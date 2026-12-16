@@ -85,7 +85,7 @@ function Facility() {
       icon: library,
       title: "Library",
       description:
-        "A spacious library with 20,000+ books and seating for over 100 students.",
+        "A spacious library with 25,000+ books and seating for over 100 students.",
     },
     {
       icon: hostel,

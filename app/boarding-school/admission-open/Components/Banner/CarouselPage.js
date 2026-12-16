@@ -118,7 +118,7 @@ function CarouselPage() {
       >
         <Image src={ranked} alt="Top Boarding School in Dehradun" className="w-[40%] mx-auto -mb-14" />
         <div className="bg-white md:bg-white/70 pt-14 mb-4 shadow-2xl rounded-2xl ring-1 ring-black/5">
-          <FormEnquire heading="Admissions Open 2027" formPopup={false} />
+          <FormEnquire heading="Admissions Open 2027-2028" formPopup={false} />
         </div>
       </div>
 
