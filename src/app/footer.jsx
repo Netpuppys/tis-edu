@@ -5,6 +5,7 @@ import Image from "@/components/common/Image";
 import FooterLinks from "@/components/layout/FooterLinks";
 import BottomBar, { BOTTOM_BAR } from "@/components/layout/BottomBar";
 import Copyright from "@/components/layout/Copyright";
+import { usePathname } from "next/navigation";
 import { useUtmParams } from "@/context/UtmContext";
 import { CONTACT, EXTERNAL_LINKS, SITE_NAME, SOCIAL_LINKS } from "@/lib/config";
 import { FOOTER_LINKS, isPdfLink } from "@/lib/data/navigation";
@@ -177,6 +178,9 @@ function MobileFooter({ utmParams }) {
 
 export default function Footer() {
   const utmParams = useUtmParams();
+
+  // The homepage has its own footer (see (pages)/home.jsx).
+  if (usePathname() === "/") return null;
 
   return (
     <footer className="z-999 box-border flex h-full w-full flex-row flex-wrap items-center justify-center gap-16 p-12 [background:linear-gradient(0deg,rgba(185,0,36,0.56)_0%,rgba(185,0,36,0.56)_100%),linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),url(/common/backgrounds/school-top-view.webp)_lightgray_50%_/_cover_no-repeat] max-[769px]:h-fit max-[769px]:flex-col max-[769px]:gap-[0.6rem] max-[769px]:border-t max-[769px]:border-b-12 max-[769px]:border-t-[#a41e34] max-[769px]:border-b-[#a41e34] max-[769px]:px-5 max-[769px]:py-12">

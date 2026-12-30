@@ -1,4 +1,4 @@
-import HomePage from "@/components/pages/home/HomePage";
+import HomePage from "./home";
 import { JsonLd } from "@/lib/seo";
 import { HOME_SCHEMA, HOME_VIDEO_SCHEMA } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/config";

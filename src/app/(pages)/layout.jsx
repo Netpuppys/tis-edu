@@ -1,4 +1,4 @@
-import Header from "@/app/header";
+import Header from "@/components/layout/header";
 import Footer from "@/app/footer";
 
 // Shared chrome for every regular site page. Landing pages and the payment /

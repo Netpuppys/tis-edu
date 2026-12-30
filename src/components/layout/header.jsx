@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 import { Button } from "@/components/common/Button";
 import { Text } from "@/components/common/Text";
+import { useUtmParams } from "@/context/UtmContext";
 
 /* ---------------------------------- data ---------------------------------- */
 
@@ -97,11 +99,26 @@ const CARDS = [{ label: "Home", href: "#top" }, ...NAV];
 const LOGO = "/home-new/logos/tis-logo-white.webp";
 const LOGO_ON_LIGHT = "/home-new/logos/tis-logo-on-light.webp";
 
+/* Pages with no banner behind the header: it uses its light style there */
+const LIGHT_PAGES = /^\/(disclaimer|admission-thank-you)\/?$/;
+
+/* "#section" links point at the homepage; internal links keep the visitor's UTM query */
+const useHref = () => {
+  const isHome = usePathname() === "/";
+  const utm = useUtmParams();
+  return (href) => {
+    if (href.startsWith("#")) return isHome ? href : `/${utm}${href}`;
+    if (!href.startsWith("/") || !utm) return href;
+    return href + (href.includes("?") ? utm.replace("?", "&") : utm);
+  };
+};
+
 /* ------------------------------- menu ribbon ------------------------------ */
 
 const Menu = ({ open, setOpen }) => {
   const [scrolled, setScrolled] = useState(false);
   const [section, setSection] = useState("About TIS");
+  const toHref = useHref();
   const ribbon = useRef(null);
   const panel = useRef(null);
   const current = CARDS.find((card) => card.label === section);
@@ -259,7 +276,7 @@ const Menu = ({ open, setOpen }) => {
                         "aria-controls": "mobSecondaryLinks",
                         onClick: () => setSection(card.label),
                       }
-                    : { href: card.href })}
+                    : { href: toHref(card.href) })}
                   className={`group relative isolate flex aspect-[1.72/1] w-full min-w-0 cursor-pointer items-end justify-between gap-2.5 overflow-hidden border px-3.5 py-3.75 text-left text-[15.5px] font-semibold uppercase leading-[1.35] tracking-[.055em] text-paper transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-gold focus-visible:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary motion-reduce:transition-none max-xl:aspect-[1.55/1] max-lg:aspect-[1.45/1] max-lg:p-3 max-md:aspect-[2.2/1] max-md:min-h-17.5 max-md:px-2.25 max-md:py-2 max-md:text-[13.5px] max-md:tracking-[.035em] ${
                     active
                       ? "-translate-y-0.5 border-gold bg-dark-red shadow-[0_13px_30px_rgba(112,5,30,.16),inset_0_0_0_1px_var(--color-gold)]"
@@ -309,7 +326,7 @@ const Menu = ({ open, setOpen }) => {
                   className="relative min-w-0 border-b border-[rgba(32,33,30,.085)] pl-4.75 before:absolute before:left-px before:top-1/2 before:-translate-y-1/2 before:text-[15px] before:leading-none before:text-primary before:content-['•'] max-md:pl-4.25"
                 >
                   <a
-                    href={href}
+                    href={toHref(href)}
                     className="inline-flex min-h-12.25 w-fit max-w-full flex-wrap items-baseline py-3.25 text-[15.5px] font-semibold leading-[1.45] transition-colors hover:text-primary focus-visible:text-primary max-md:min-h-11 max-md:py-2.5 max-md:text-[13.5px]"
                   >
                     {label}
@@ -347,6 +364,10 @@ const TopBar = () => (
 
 const NavBar = ({ openMenu }) => {
   const [stuck, setStuck] = useState(false);
+  const toHref = useHref();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const onLight = LIGHT_PAGES.test(pathname);
 
   /* On desktop the header turns white and stays on top once the page scrolls */
   useEffect(() => {
@@ -358,26 +379,35 @@ const NavBar = ({ openMenu }) => {
 
   return (
     <header
-      className={`absolute inset-x-0 top-10.5 z-50 text-white max-md:top-13 ${
+      className={`absolute inset-x-0 top-10.5 z-50 max-md:top-13 ${onLight ? "bg-paper text-ink" : "text-white"} ${
         stuck
           ? "lg:fixed lg:top-0 lg:bg-paper/97 lg:text-ink lg:shadow-[0_9px_30px_rgba(32,33,30,.11)]"
           : ""
+      } ${
+        /* Banner photos can be light, so shade the bar behind the white text */
+        isHome || onLight
+          ? ""
+          : `bg-linear-to-b from-black/70 via-black/50 to-transparent ${stuck ? "lg:bg-none" : ""}`
       }`}
     >
       <div
-        className={`relative mx-auto flex w-[94%] items-center justify-end gap-9 max-xl:gap-5 ${stuck ? "h-23.5" : "h-31.5"}`}
+        className={`relative mx-auto flex w-[94%] items-center justify-end gap-9 max-xl:gap-5 ${stuck || onLight ? "h-23.5" : "h-31.5"}`}
       >
         <a
-          href="#top"
+          href={toHref("#top")}
           aria-label="Tulas International School, home"
           className="absolute left-0 top-3.5 max-md:top-1.5"
         >
           <img
-            src={LOGO}
+            src={onLight ? LOGO_ON_LIGHT : LOGO}
             alt="Tulas International School logo"
-            className={`h-43 w-auto max-xl:h-37.5 max-lg:h-31 ${stuck ? "lg:hidden" : ""}`}
+            className={
+              onLight
+                ? "-mt-2 size-20.5 max-md:mt-0"
+                : `h-43 w-auto max-xl:h-37.5 max-lg:h-31 ${stuck ? "lg:hidden" : ""}`
+            }
           />
-          {stuck && (
+          {stuck && !onLight && (
             <img
               src={LOGO_ON_LIGHT}
               alt=""
@@ -393,7 +423,7 @@ const NavBar = ({ openMenu }) => {
           {NAV.map((item, index) => (
             <div key={item.label} className="group relative">
               <a
-                href={item.href}
+                href={toHref(item.href)}
                 className="relative inline-block py-1.25 pr-1.5 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-gold after:transition-[width] after:duration-300 hover:text-gold hover:after:w-full"
               >
                 {item.label}
@@ -410,7 +440,7 @@ const NavBar = ({ openMenu }) => {
                 {item.links.map(([label, href]) => (
                   <li key={label}>
                     <a
-                      href={href}
+                      href={toHref(href)}
                       className="block px-4 py-2.25 font-sans text-xs tracking-normal hover:bg-cream hover:text-primary"
                     >
                       {label}
@@ -422,7 +452,7 @@ const NavBar = ({ openMenu }) => {
           ))}
         </nav>
         <a
-          href="#enquire"
+          href={toHref("#enquire")}
           className="bg-primary px-5 py-3.5 text-[11px] font-semibold uppercase leading-none tracking-wider text-paper transition-colors hover:bg-dark-red max-lg:hidden"
         >
           Enquire Now

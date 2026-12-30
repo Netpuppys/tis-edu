@@ -11,7 +11,7 @@ export default function DisclaimerClient() {
         headerImg={HeaderFAQImg}
         headerImgMobile={HeaderFAQImg}
       /> */}
-      <h1 className={`${POLICY_HEADING} mt-20`}>
+      <h1 className={`${POLICY_HEADING} mt-40`}>
         Disclaimer
       </h1>
       <div className={POLICY_BOX}>

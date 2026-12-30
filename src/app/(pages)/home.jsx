@@ -32,7 +32,6 @@ import {
   FormLoadingOverlay,
   StateOptions,
 } from "@/components/forms/FormFields";
-import Header from "@/components/layout/header";
 import { useUtmParams } from "@/context/UtmContext";
 import { useOtpVerification } from "@/hooks/useOtpVerification";
 import {
@@ -65,7 +64,7 @@ const HERO_PARAMS = "&muted=1&loop=1&controls=0";
 const VIMEO_ALLOW =
   "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
 
-export default function HomeNew() {
+export default function Home() {
   /* Smooth anchor scrolling that clears the sticky header */
   useEffect(() => {
     const { style } = document.documentElement;
@@ -90,8 +89,7 @@ export default function HomeNew() {
       >
         Skip to content
       </a>
-      <Header />
-      <main id="main">
+      <div id="main">
         <Hero />
         <FactsStrip />
         <HeroEnquiry />
@@ -109,7 +107,7 @@ export default function HomeNew() {
         <Tour />
         <Faq />
         <Enquire />
-      </main>
+      </div>
       <Footer />
       <FloatingCta />
     </div>
