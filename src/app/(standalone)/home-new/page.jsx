@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { MoveDown } from "lucide-react";
 import {
@@ -19,7 +26,21 @@ import { Container } from "@/components/common/container";
 import FadeUp from "@/components/common/FadeUp";
 import Image from "@/components/common/Image";
 import { Text } from "@/components/common/Text";
+import {
+  ClassOptions,
+  CountryCodeOptions,
+  FormLoadingOverlay,
+  StateOptions,
+} from "@/components/forms/FormFields";
 import Header from "@/components/layout/header";
+import { useUtmParams } from "@/context/UtmContext";
+import { useOtpVerification } from "@/hooks/useOtpVerification";
+import {
+  LEAD_BASE,
+  SUBMIT_ERROR,
+  saveLead,
+  utmLeadFields,
+} from "@/lib/api/leads";
 
 import {
   Carousel,
@@ -35,8 +56,14 @@ const WHATSAPP = "https://wa.me/919837983791";
 const ADDRESS =
   "Dhoolkot, P.O. Selaqui, Chakrata Road, Dehradun – 248011, Uttarakhand";
 
-const VIDEO = "/home-new/videos/hero-desktop.mp4";
-const VIDEO_MOBILE = "/home-new/videos/hero-mobile.mp4";
+const VIMEO = "https://player.vimeo.com";
+const VIMEO_PARAMS =
+  "autopause=0&player_id=0&app_id=58479&playsinline=1&title=0&byline=0&portrait=0";
+const VIDEO = `${VIMEO}/video/1258742310?${VIMEO_PARAMS}`; // 16:9
+const VIDEO_MOBILE = `${VIMEO}/video/1258741686?${VIMEO_PARAMS}`; // 9:16
+const HERO_PARAMS = "&muted=1&loop=1&controls=0";
+const VIMEO_ALLOW =
+  "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
 
 export default function HomeNew() {
   /* Smooth anchor scrolling that clears the sticky header */
@@ -94,53 +121,123 @@ export default function HomeNew() {
 const VIDEO_BUTTON =
   "size-10.5 rounded-full border border-white/75 bg-black/20 text-white max-md:size-11";
 
+const MOBILE_QUERY = "(width < 48rem)";
+const watchMobile = (onChange) => {
+  const query = window.matchMedia(MOBILE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
 const Hero = () => {
-  const video = useRef(null);
+  const section = useRef(null);
+  const vimeo = useRef(null);
+  /* null until hydrated, so a phone never loads the desktop embed first */
+  const mobile = useSyncExternalStore(
+    watchMobile,
+    () => window.matchMedia(MOBILE_QUERY).matches,
+    () => null,
+  );
   const wanted = useRef(true); // false once the visitor pauses the video
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(true);
+  const mutedNow = useRef(true); // lets a newly loaded embed match the button
+
+  const sendVimeo = (method, value) =>
+    vimeo.current?.contentWindow?.postMessage(
+      JSON.stringify({ method, value }),
+      VIMEO,
+    );
 
   /* Play only while the hero is on screen, and never start by itself with reduced motion */
   useEffect(() => {
-    const el = video.current;
+    let visible = false;
+    let ready = false; // the embed takes commands only after its "ready" event
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       wanted.current = false;
     }
+
+    const sync = () => {
+      if (!ready) return;
+      sendVimeo(visible && wanted.current ? "play" : "pause");
+    };
+
+    const onMessage = ({ origin, source, data }) => {
+      if (origin !== VIMEO || source !== vimeo.current?.contentWindow) return;
+      let event;
+      try {
+        ({ event } = typeof data === "string" ? JSON.parse(data) : data);
+      } catch {
+        return;
+      }
+      if (event === "ready") {
+        ready = true;
+        sendVimeo("addEventListener", "play");
+        sendVimeo("addEventListener", "pause");
+        sendVimeo("setMuted", mutedNow.current);
+        sync();
+      } else if (event === "play") setPaused(false);
+      else if (event === "pause") setPaused(true);
+    };
+    window.addEventListener("message", onMessage);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && wanted.current) el.play().catch(() => {});
-        else el.pause();
+        visible = entry.isIntersecting;
+        sync();
       },
       { threshold: 0.15 },
     );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    observer.observe(section.current);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("message", onMessage);
+    };
+  }, [mobile]);
 
   const togglePlay = () => {
     wanted.current = paused;
-    if (paused) video.current.play().catch(() => {});
-    else video.current.pause();
+    sendVimeo(paused ? "play" : "pause");
+  };
+
+  const toggleMuted = () => {
+    mutedNow.current = !muted;
+    sendVimeo("setMuted", !muted);
+    setMuted(!muted);
   };
 
   return (
-    <section className="relative flex h-svh max-h-310 min-h-155 items-end justify-center overflow-hidden bg-charcoal pb-16 text-center text-white max-md:min-h-140 max-md:pb-16">
-      <video
-        ref={video}
-        muted={muted}
-        loop
-        playsInline
-        preload="metadata"
-        poster="/home-new/hero-poster.webp"
-        aria-hidden="true"
-        tabIndex={-1}
-        onPlay={() => setPaused(false)}
-        onPause={() => setPaused(true)}
-        className="absolute inset-0 size-full object-cover"
-      >
-        <source media="(width < 48rem)" src={VIDEO_MOBILE} type="video/mp4" />
-        <source src={VIDEO} type="video/mp4" />
-      </video>
+    <section
+      ref={section}
+      className="relative flex h-svh max-h-310 min-h-155 items-end justify-center overflow-hidden bg-charcoal pb-16 text-center text-white max-md:min-h-140 max-md:pb-16"
+    >
+      <Image
+        src="/home-new/hero-poster.webp"
+        alt=""
+        fill
+        sizes="100vw"
+        loading="eager"
+        className="object-cover"
+      />
+      {/* Sized to cover the hero; the poster shows until it loads */}
+      {mobile !== null && (
+        <div className="[container-type:size] pointer-events-none absolute inset-0 overflow-hidden">
+          <iframe
+            key={mobile ? "mobile" : "desktop"}
+            ref={vimeo}
+            src={(mobile ? VIDEO_MOBILE : VIDEO) + HERO_PARAMS}
+            title="Tula's International School video"
+            aria-hidden="true"
+            tabIndex={-1}
+            allow={VIMEO_ALLOW}
+            referrerPolicy="strict-origin-when-cross-origin"
+            className={`absolute left-1/2 top-1/2 max-w-none -translate-1/2 border-0 ${
+              mobile
+                ? "h-[max(100cqh,177.78cqw)] w-[max(100cqw,56.25cqh)]"
+                : "h-[max(100cqh,56.25cqw)] w-[max(100cqw,177.78cqh)]"
+            }`}
+          />
+        </div>
+      )}
       <span
         aria-hidden="true"
         className="absolute inset-0 bg-black/15 bg-linear-to-b from-black/40 via-transparent via-40% to-black/55"
@@ -158,7 +255,7 @@ const Hero = () => {
         <Button
           type="button"
           aria-label={muted ? "Unmute video" : "Mute video"}
-          onClick={() => setMuted(!muted)}
+          onClick={toggleMuted}
           className={VIDEO_BUTTON}
         >
           {muted ? <FiVolumeX /> : <FiVolume2 />}
@@ -270,103 +367,185 @@ const FactsStrip = () => (
 
 /* ------------------------------ enquiry forms ----------------------------- */
 
-const FIELDS = [
-  {
-    name: "parent",
-    label: "Parent’s name",
-    placeholder: "Full name",
-    autoComplete: "name",
-  },
-  {
-    name: "mobile",
-    label: "Mobile",
-    type: "tel",
-    placeholder: "+91",
-    autoComplete: "tel",
-  },
-  {
-    name: "email",
-    label: "Email",
-    type: "email",
-    placeholder: "name@email.com",
-    autoComplete: "email",
-  },
-  {
-    name: "class",
-    label: "Seeking admission to",
-    prompt: "Select class",
-    options: [
-      "Class IV–V",
-      "Class VI–VIII",
-      "Class IX",
-      "Class X",
-      "Class XI",
-      "Class XII",
-    ],
-  },
-  {
-    name: "state",
-    label: "Where are you based?",
-    prompt: "Select location",
-    options: [
-      "Uttarakhand",
-      "Delhi NCR",
-      "Uttar Pradesh",
-      "Other state in India",
-      "Outside India",
-    ],
-  },
-];
-
-/* `changeColor` is the light-on-red version used in the first form */
+/* Same OTP check, CRM lead and thank-you redirect as the homepage's
+   AdmissionEnquiryForm. `changeColor` is the light-on-red version used in the
+   first form */
 const EnquiryForm = ({ changeColor = false, className = "" }) => {
-  const [status, setStatus] = useState("");
+  const id = useId();
+  const utmParams = useUtmParams();
+  const otp = useOtpVerification({
+    smsMessage:
+      "Hello, ##OTP## is your One Time Password(OTP) for TIS This OTP is valid till 3mins.",
+  });
+  const [form, setForm] = useState({
+    FirstName: "",
+    Email: "",
+    Course: "",
+    State: "",
+  });
+  const update = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
 
-  /* No form endpoint exists yet, so never report a submission as sent */
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
-    setStatus(
-      "This enquiry form is not connected yet. Please contact admissions using WhatsApp.",
-    );
+    if (!otp.verified) return alert("Please Verify your Mobile Number");
+    otp.setLoading(true);
+    try {
+      await saveLead({
+        ...LEAD_BASE,
+        ...form,
+        MobileNumber: otp.mobileNumber,
+        ...utmLeadFields(utmParams, {
+          organicSource: 78,
+          campaign: "Home Page Form",
+        }),
+      });
+      window.location.href = `/boarding-school/admission-open/thank-you${utmParams}`;
+    } catch {
+      otp.setLoading(false);
+      alert(SUBMIT_ERROR);
+    }
   };
 
-  const input = `mt-1.5 w-full min-w-0 appearance-auto border px-3.5 py-3 text-sm font-normal normal-case tracking-normal max-md:text-base ${
+  const label = `block ${
+    changeColor
+      ? "text-[13px] font-medium"
+      : "text-xs uppercase tracking-widest text-primary"
+  }`;
+  const input = `mt-1.5 w-full min-w-0 appearance-auto border px-3.5 py-3 text-sm font-normal normal-case tracking-normal max-md:text-base [&_option]:text-ink ${
     changeColor
       ? "rounded border-white/35 bg-white/10! text-white placeholder:text-white/75"
       : "border-ink/15 bg-white text-ink"
   }`;
+  const otpButton =
+    "shrink-0 cursor-pointer text-xs font-semibold normal-case tracking-normal underline underline-offset-3 disabled:cursor-not-allowed disabled:no-underline";
 
   return (
     <form
       onSubmit={onSubmit}
       className={`grid grid-cols-2 gap-x-3 gap-y-4 max-md:grid-cols-1 ${className}`}
     >
-      {FIELDS.map(({ name, label, prompt, options, ...rest }) => (
-        <label
-          key={name}
-          className={`block ${name === "email" ? "md:col-span-2" : ""} ${
-            changeColor
-              ? "text-[13px] font-medium"
-              : "text-xs uppercase tracking-widest text-primary"
-          }`}
+      <label className={label}>
+        Parent’s name
+        <input
+          name="parent"
+          required
+          autoComplete="name"
+          placeholder="Full name"
+          value={form.FirstName}
+          onChange={(e) => update("FirstName", e.target.value)}
+          className={input}
+        />
+      </label>
+
+      <div className={label}>
+        <div className="flex justify-between gap-2">
+          <label htmlFor={`${id}-mobile`}>Mobile</label>
+          <button
+            type="button"
+            disabled={!otp.canSendOtp}
+            onClick={otp.sendOtp}
+            className={otpButton}
+          >
+            {otp.verified ? "Verified" : "Send OTP"}
+          </button>
+        </div>
+        <div className="flex gap-2">
+          <select
+            aria-label="Country code"
+            disabled={otp.verified}
+            value={otp.countryCode}
+            onChange={(e) => otp.setCountryCode(e.target.value)}
+            className={`${input} w-20! shrink-0 px-2!`}
+          >
+            <CountryCodeOptions />
+          </select>
+          <input
+            id={`${id}-mobile`}
+            name="mobile"
+            type="tel"
+            required
+            maxLength={10}
+            autoComplete="tel-national"
+            placeholder="Mobile number"
+            disabled={otp.verified}
+            value={otp.phoneNumber}
+            onChange={(e) => otp.setPhoneNumber(e.target.value)}
+            className={input}
+          />
+        </div>
+      </div>
+
+      {otp.isOtpSent && !otp.verified && (
+        <div className={`${label} md:col-span-2`}>
+          <div className="flex justify-between gap-2">
+            <label htmlFor={`${id}-otp`}>Enter OTP</label>
+            <span className="flex gap-4">
+              <button
+                type="button"
+                onClick={otp.resendOtp}
+                className={otpButton}
+              >
+                Resend OTP
+              </button>
+              <button
+                type="button"
+                onClick={otp.verifyOtp}
+                className={otpButton}
+              >
+                Verify OTP
+              </button>
+            </span>
+          </div>
+          <input
+            id={`${id}-otp`}
+            name="otp"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            placeholder="Enter OTP"
+            value={otp.otp}
+            onChange={(e) => otp.setOtp(e.target.value)}
+            className={input}
+          />
+        </div>
+      )}
+
+      <label className={`${label} md:col-span-2`}>
+        Email
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="name@email.com (optional)"
+          value={form.Email}
+          onChange={(e) => update("Email", e.target.value)}
+          className={input}
+        />
+      </label>
+
+      <label className={label}>
+        Seeking admission to
+        <select
+          name="class"
+          required
+          value={form.Course}
+          onChange={(e) => update("Course", Number(e.target.value) || "")}
+          className={input}
         >
-          {label}
-          {options ? (
-            <select name={name} required defaultValue="" className={input}>
-              <option value="" disabled className="text-ink">
-                {prompt}
-              </option>
-              {options.map((option) => (
-                <option key={option} className="text-ink">
-                  {option}
-                </option>
-              ))}
-            </select>
-          ) : (
-            <input name={name} required className={input} {...rest} />
-          )}
-        </label>
-      ))}
+          <ClassOptions />
+        </select>
+      </label>
+      <label className={label}>
+        Where are you based?
+        <select
+          name="state"
+          required
+          value={form.State}
+          onChange={(e) => update("State", Number(e.target.value) || "")}
+          className={input}
+        >
+          <StateOptions placeholder="Select location" />
+        </select>
+      </label>
       <label
         className={`flex items-start gap-2.5 text-xs md:col-span-2 ${changeColor ? "" : "text-primary"}`}
       >
@@ -388,13 +567,6 @@ const EnquiryForm = ({ changeColor = false, className = "" }) => {
         Request a call back
       </Button>
       <Text
-        role="status"
-        variant="S14_20"
-        className="text-inherit! empty:hidden md:col-span-2"
-      >
-        {status}
-      </Text>
-      <Text
         variant="R12_16"
         className={`md:col-span-2 max-md:text-center ${changeColor ? "text-white!" : "text-primary!"}`}
       >
@@ -404,6 +576,8 @@ const EnquiryForm = ({ changeColor = false, className = "" }) => {
         </a>{" "}
         at +91-9837983791
       </Text>
+      {/* In <body>, because Reveal's transform would trap a fixed overlay */}
+      {otp.loading && createPortal(<FormLoadingOverlay />, document.body)}
     </form>
   );
 };
@@ -976,13 +1150,13 @@ const Film = () => {
         />
         <Reveal className="relative mx-auto aspect-video max-w-330 bg-charcoal shadow-shadow1">
           {playing ? (
-            <video
-              src={VIDEO}
-              controls
-              autoPlay
-              playsInline
-              aria-label="TIS school film"
-              className="size-full"
+            <iframe
+              src={`${VIDEO}&autoplay=1`}
+              title="TIS school film"
+              allow={VIMEO_ALLOW}
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="size-full border-0"
             />
           ) : (
             <button
