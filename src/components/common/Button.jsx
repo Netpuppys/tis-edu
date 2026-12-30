@@ -7,22 +7,8 @@ const baseClass = `text-center focus:outline-hidden transition
 
 const buttonConfig = {
   base: "",
-  orange: "bg-primary text-white p-2 md:py-3 md:px-4 text-sm md:text-base font-bold rounded-md md:rounded-xl",
-  orange_b:
-    "border-2 p-2 md:px-6 md:py-4 border-primary text-primary rounded-xl hover:-translate-y-0.5 hover:text-white hover:shadow-[0_10px_28px_rgba(185,1,36,0.4)] hover:bg-primary",
-  orange_anim:
-    "bg-primary text-white px-3 py-2 sm:py-4 sm:px-6 text-sm sm:text-base font-bold rounded-md md:rounded-xl hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(185,1,36,0.4)]",
-  white: "bg-white text-black p-2 md:py-3 md:px-4 font-bold rounded-md md:rounded-xl",
-  white_outline: "border  border-white p-2 md:py-3 md:px-6 rounded-md md:rounded-xl text-white",
-  white_outline_b2:
-    "border-2 border-white/50  hover:border-white text-white px-3 py-1 md:py-2.5 md:px-6 rounded-xl ",
-  white_outline_anim:
-    "border-2 border-white/50 hover:border-white text-white px-3 py-1 md:py-2.5 md:px-6 rounded-md md:rounded-xl hover:-translate-y-0.5 text-xs md:text-base",
-  black_anim:
-    "border-2 border-black1 bg-black1 text-white py-4 px-6 rounded-xl hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(0,0,0,0.3)]",
-  borderPillLightOrange: `border border-primary/10
-       gap-2.5 rounded-full px-3 py-1 font-bold text-[10px] text-primary uppercase bg-primary/5`,
-  text_link: "text-primary font-bold text-sm hover:underline",
+  red:'py-2.5 pl-5.5 pr-8 text-xs text-white bg-primary hover:bg-dark-red font-semibold uppercase tracking-widest [clip-path:polygon(0_0,100%_0,calc(100%-14px)_50%,100%_100%,0_100%)]',
+  white:'py-2.5 pl-5.5 pr-8 text-xs text-primary bg-paper hover:bg-white font-semibold uppercase tracking-widest [clip-path:polygon(0_0,100%_0,calc(100%-14px)_50%,100%_100%,0_100%)]',
 };
 
 export const Button = ({

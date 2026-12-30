@@ -18,7 +18,7 @@ export default function StreamOffered() {
         headerImgMobile={IMAGE_URL + "streams-offered-mobile.webp"}
       />
       <div className="main-streams">
-        <div className="mx-auto w-[60%] px-0 py-20 font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black upto-1550:text-[24px] upto-768:w-[80%] upto-768:py-8 upto-768:text-[15px] upto-768:leading-[20px]">
+        <div className="mx-auto w-[60%] px-0 py-20 font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black max-[1551px]:text-[24px] max-[769px]:w-[80%] max-[769px]:py-8 max-[769px]:text-[15px] max-[769px]:leading-[20px]">
           At TIS, we empower students to explore their passions and shape their
           future by offering three streams of study in Grade XI. Each stream is
           designed to cater to diverse interests and career aspirations. <br />

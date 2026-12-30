@@ -2,13 +2,13 @@ import React from "react";
 
 // Filled text is white; the outlined copy (layered on top) is a thin white stroke.
 const OUTLINE = "text-transparent [text-shadow:none] [-webkit-text-stroke-width:0.3px] [-webkit-text-stroke-color:white]";
-const MOBILE_SIZE = "upto-768:text-[12vw] upto-768:leading-[12vw] upto-768:tracking-[0.5vw]";
+const MOBILE_SIZE = "max-[769px]:text-[12vw] max-[769px]:leading-[12vw] max-[769px]:tracking-[0.5vw]";
 function HeroText(props) {
   const isFilledText = props.isFilledText;
 
   return (
     <div className="relative flex h-screen w-screen items-center justify-center">
-      <div className="relative flex w-[70%] flex-col items-center justify-center text-center upto-768:box-border upto-768:w-full upto-768:gap-[1vh] upto-768:px-[10%] upto-768:text-left">
+      <div className="relative flex w-[70%] flex-col items-center justify-center text-center max-[769px]:box-border max-[769px]:w-full max-[769px]:gap-[1vh] max-[769px]:px-[10%] max-[769px]:text-left">
         <p className={`m-0 text-center font-[PFDinTextPro] text-[7vw] leading-[7vw] font-black not-italic tracking-normal ${MOBILE_SIZE} ${isFilledText ? "text-white" : OUTLINE}`}>
           LET&apos;S DO{" "}
           <span className={`m-0 text-center font-[Mirador800] text-[7vw] leading-[7vw] font-black normal-case ${MOBILE_SIZE} ${isFilledText ? `text-white [text-shadow:0px_15px_15px_rgba(0,0,0,0.16)]` : OUTLINE}`}>it</span>

@@ -44,6 +44,8 @@ export const config = {
     "/MandatoryPDF/:file(Brochure|Calendar|Nov2024|Tattoo|TheVoice|theVoice2|Wisdom|PDFicon).png",
     "/:file(facebook|instagram|linkedin|loader|twitter|youtube).svg",
     "/phone_ringing.gif",
+    "/logo.png",
+    "/school_logo.png",
     "/thank-you.webp",
   ],
 };

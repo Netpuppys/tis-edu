@@ -262,7 +262,7 @@ function GoogleReviews() {
               ))}
             </Swiper>
           </div>
-          <div className="flex siblings:ml-4 siblings:mr-0 md:siblings:ml-10 pt-8 justify-center">
+          <div className="flex gap-4 md:gap-10 pt-8 justify-center">
             <button
               onClick={handlePrevClick}
               className={`pointer-events-auto shadow-2xl p-3 md:p-[0.5%] text-black h-fit w-fit bg-[#60bab1] flex items-center justify-center text-[clamp(10px,5vw,45px)] md:text-[clamp(10px,1.6vw,45px)] leading-none ${

@@ -5,8 +5,8 @@
 // contact bar and the ExtraaEdge chatbot.
 //
 // Styled with Tailwind only. The animations live in globals.css
-// (`--animate-nav-*`) and the header breakpoints are the `upto-*` variants
-// (inclusive max-width, matching the original design). A few class names
+// (`--animate-nav-*`) and the breakpoints are `max-[769px]:` style
+// variants (one pixel up, so 768px itself is included). A few class names
 // (`navbar-global`, `enquire`, `phone-number`, `options-btn`,
 // `form-open-btn`, `chat-btn`) carry no styles; they are kept as stable
 // hooks for analytics click triggers and tests.
@@ -34,7 +34,7 @@ const MENU_SCROLLBAR =
   "[&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb]:bg-[#888] [&::-webkit-scrollbar-track]:bg-[#f1f1f1]";
 
 // Shared by the menu's link lists.
-const MENU_LIST = `m-0 box-border flex w-full flex-col items-center overflow-y-hidden scroll-smooth hover:overflow-y-scroll upto-768:overflow-y-scroll ${MENU_SCROLLBAR}`;
+const MENU_LIST = `m-0 box-border flex w-full flex-col items-center overflow-y-hidden scroll-smooth hover:overflow-y-scroll max-[769px]:overflow-y-scroll ${MENU_SCROLLBAR}`;
 
 /* ------------------------------------------------------------------ */
 /* Top bar                                                             */
@@ -42,7 +42,7 @@ const MENU_LIST = `m-0 box-border flex w-full flex-col items-center overflow-y-h
 
 function TopBar({ onEnquire }) {
   return (
-    <div className="fixed top-0 z-111 box-border flex h-8 w-full items-center justify-center gap-[30px] bg-secondary upto-768:hidden">
+    <div className="fixed top-0 z-111 box-border flex h-8 w-full items-center justify-center gap-[30px] bg-secondary max-[769px]:hidden">
       <a
         className="phone-number flex gap-[15px] font-['TT_Chocolates'] text-[1.3rem]/[1.5rem] text-black no-underline"
         href={`tel:${CONTACT.admissionPhone}`}
@@ -70,17 +70,17 @@ function DropdownLinks({ links, utmParams }) {
     <div className="flex h-full w-48 flex-col items-start justify-self-center">
       {links.map((link) => (
         <div
-          className="group/item relative box-border w-full px-4 py-[0.7rem] text-left hover:bg-primary hover:text-white upto-1400:px-[0.8rem] upto-1400:py-2 upto-1000:px-2 upto-1000:py-[0.3rem]"
+          className="group/item relative box-border w-full px-4 py-[0.7rem] text-left hover:bg-primary hover:text-white max-[1401px]:px-[0.8rem] max-[1401px]:py-2 max-[1001px]:px-2 max-[1001px]:py-[0.3rem]"
           key={link.linkTo}
         >
           <a href={`${link.linkTo}${utmParams}`} className="text-white">
-            <div className="flex items-center gap-10 font-['PF_din_Display100'] text-[1.2rem] upto-1600:text-[1.1rem] upto-1400:text-[0.9rem]">
+            <div className="flex items-center gap-10 font-['PF_din_Display100'] text-[1.2rem] max-[1601px]:text-[1.1rem] max-[1401px]:text-[0.9rem]">
               <p>{link.title}</p>
               {link.nestedLinks?.length > 1 && <IoIosArrowForward className="ml-auto w-fit text-white" />}
             </div>
           </a>
           {link.nestedLinks?.length > 0 && (
-            <div className="absolute top-0 left-48 hidden bg-[rgba(0,0,0,0.32)] shadow-[0_4px_30px_rgba(0,0,0,0.2)] group-hover/item:block">
+            <div className="absolute top-0 left-48 hidden bg-[rgba(0,0,0,0.32)] shadow-[0_4px_30px_rgba(0,0,0,0.2)] group-[:hover]/item:block">
               <DropdownLinks links={link.nestedLinks} utmParams={utmParams} />
             </div>
           )}
@@ -93,7 +93,7 @@ function DropdownLinks({ links, utmParams }) {
 function DesktopNav({ utmParams }) {
   const [activeMenu, setActiveMenu] = useState(null);
   return (
-    <div className="relative box-border flex h-full w-full items-center justify-center gap-10 upto-1400:gap-8 upto-1000:gap-6 upto-768:hidden upto-768:gap-0">
+    <div className="relative box-border flex h-full w-full items-center justify-center gap-10 max-[1401px]:gap-8 max-[1001px]:gap-6 max-[769px]:hidden max-[769px]:gap-0">
       {NAV_MENU.map((item, index) => (
         <div
           className="group/nav relative flex h-[4.5rem] w-fit cursor-default items-center justify-center"
@@ -101,7 +101,7 @@ function DesktopNav({ utmParams }) {
           onMouseEnter={() => setActiveMenu(index)}
           onMouseLeave={() => setActiveMenu(null)}
         >
-          <p className="m-0 cursor-pointer p-0 text-center font-['PF_din_Display100'] text-[1.1rem]/[1.58125rem] font-semibold tracking-[0.055rem] text-white uppercase not-italic upto-1600:text-[1rem] upto-1500:text-[0.9rem] upto-1400:text-[0.8rem] upto-1400:font-thin upto-1000:text-[0.6rem] upto-768:hidden">
+          <p className="m-0 cursor-pointer p-0 text-center font-['PF_din_Display100'] text-[1.1rem]/[1.58125rem] font-semibold tracking-[0.055rem] text-white uppercase not-italic max-[1601px]:text-[1rem] max-[1501px]:text-[0.9rem] max-[1401px]:text-[0.8rem] max-[1401px]:font-thin max-[1001px]:text-[0.6rem] max-[769px]:hidden">
             {item.title}
           </p>
           <Image
@@ -110,7 +110,7 @@ function DesktopNav({ utmParams }) {
             alt=""
           />
 
-          <div className="absolute top-[4.5rem] left-0 m-0 bg-[rgba(0,0,0,0.32)] p-0 shadow-[0_4px_30px_rgba(0,0,0,0.2)] backdrop-blur-[10.5px] upto-1600:top-16 upto-1400:top-14">
+          <div className="absolute top-[4.5rem] left-0 m-0 bg-[rgba(0,0,0,0.32)] p-0 shadow-[0_4px_30px_rgba(0,0,0,0.2)] backdrop-blur-[10.5px] max-[1601px]:top-16 max-[1401px]:top-14">
             {activeMenu === index && item.nestedLinks?.length > 0 && (
               <DropdownLinks links={item.nestedLinks} utmParams={utmParams} />
             )}
@@ -129,16 +129,16 @@ function DesktopNav({ utmParams }) {
 function MenuSectionLinks({ navlinks, onClose, utmParams }) {
   const [expanded, setExpanded] = useState(false);
   return (
-    <div className="absolute top-0 -right-[60%] z-5 flex h-full w-[60%] flex-col items-center justify-center scroll-smooth bg-[#f8f5f0] upto-768:right-0 upto-768:h-fit upto-768:w-full upto-768:overflow-y-scroll">
+    <div className="absolute top-0 -right-[60%] z-5 flex h-full w-[60%] flex-col items-center justify-center scroll-smooth bg-[#f8f5f0] max-[769px]:right-0 max-[769px]:h-fit max-[769px]:w-full max-[769px]:overflow-y-scroll">
       <div className="flex h-full w-full flex-col items-center justify-center">
         <button
-          className="group/close absolute top-10 right-8 flex aspect-square w-12 cursor-pointer items-center justify-center rounded-full border-none bg-white upto-768:top-16"
+          className="group/close absolute top-10 right-8 flex aspect-square w-12 cursor-pointer items-center justify-center rounded-full border-none bg-white max-[769px]:top-16"
           onClick={onClose}
           aria-label="Close"
         >
           <Image src="/common/icons/close.svg" className="max-h-full max-w-full group-hover/close:animate-nav-close-spin" alt="" />
         </button>
-        <ul className={`${MENU_LIST} h-full justify-center p-16 upto-768:justify-start upto-768:p-0`}>
+        <ul className={`${MENU_LIST} h-full justify-center p-16 max-[769px]:justify-start max-[769px]:p-0`}>
           {navlinks.map((item) => (
             <Fragment key={item.linkTo}>
               <div className="flex h-fit w-full flex-col text-left font-[Mirador800]" onClick={() => setExpanded((prev) => !prev)}>
@@ -181,14 +181,14 @@ function MobileMenuSectionLinks({ title, navlinks, onBack, utmParams }) {
           <FaLongArrowAltLeft className="ml-24 [transform:scale(3)]" />
           <p className="my-[0.8em] font-['PF_din_Display'] text-[1.1rem] font-medium uppercase">main menu</p>
         </button>
-        <p className="my-[0.8em] ml-4 cursor-pointer text-left font-[Mirador800] text-[2.2rem]/[3rem] font-black text-primary upto-768:text-[1.8rem]/[2.1125rem]">
+        <p className="my-[0.8em] ml-4 cursor-pointer text-left font-[Mirador800] text-[2.2rem]/[3rem] font-black text-primary max-[769px]:text-[1.8rem]/[2.1125rem]">
           {title}
         </p>
         <ul className={`${MENU_LIST} h-fit justify-start p-0`}>
           {navlinks.map((item) => (
             <li
               key={item.linkTo}
-              className="m-0 box-border flex h-fit w-full cursor-pointer list-none flex-col items-start justify-start px-8 py-0 text-left font-[Mirador800] text-[2.25rem]/[2.875rem] font-bold text-[#262626] hover:text-primary upto-1400:text-[1.8rem] upto-1000:text-[1.5rem] upto-768:text-[1.25rem]"
+              className="m-0 box-border flex h-fit w-full cursor-pointer list-none flex-col items-start justify-start px-8 py-0 text-left font-[Mirador800] text-[2.25rem]/[2.875rem] font-bold text-[#262626] hover:text-primary max-[1401px]:text-[1.8rem] max-[1001px]:text-[1.5rem] max-[769px]:text-[1.25rem]"
               onClick={() => setExpanded((prev) => !prev)}
             >
               <a
@@ -228,7 +228,7 @@ function PromoCard({ image, title, path, utmParams }) {
           className="absolute h-full w-full brightness-50 group-hover/promo:[transform:scale(1.1)] group-hover/promo:[transition:500ms_ease]"
           alt={title}
         />
-        <p className="absolute bottom-4 left-4 z-0 m-0 w-[80%] p-0 text-left font-['PF_din_Display'] text-[1.5rem] font-extralight text-wrap text-white capitalize upto-768:bottom-2 upto-768:left-2 upto-768:text-[0.8rem]">
+        <p className="absolute bottom-4 left-4 z-0 m-0 w-[80%] p-0 text-left font-['PF_din_Display'] text-[1.5rem] font-extralight text-wrap text-white capitalize max-[769px]:bottom-2 max-[769px]:left-2 max-[769px]:text-[0.8rem]">
           {title}
         </p>
       </a>
@@ -248,11 +248,11 @@ function SideMenu({ onNavigate, utmParams }) {
   };
 
   const ITEM =
-    "group/li m-0 box-border flex h-[4.4rem] w-full cursor-pointer list-none items-center justify-center px-[15%] py-4 text-left font-[Mirador800] text-[2.25rem]/[2.875rem] font-bold hover:text-primary upto-1400:text-[1.8rem] upto-1000:text-[1.5rem] upto-768:h-[3.4rem] upto-768:p-0 upto-768:text-[1.25rem]";
+    "group/li m-0 box-border flex h-[4.4rem] w-full cursor-pointer list-none items-center justify-center px-[15%] py-4 text-left font-[Mirador800] text-[2.25rem]/[2.875rem] font-bold hover:text-primary max-[1401px]:text-[1.8rem] max-[1001px]:text-[1.5rem] max-[769px]:h-[3.4rem] max-[769px]:p-0 max-[769px]:text-[1.25rem]";
 
   return (
-    <div className="fixed box-border flex h-screen w-screen flex-row items-center justify-center bg-[#fbfaf8] pt-[4.5rem] upto-768:relative upto-768:h-fit upto-768:flex-col">
-      <div className="relative h-full w-1/2 bg-white upto-768:h-fit upto-768:w-full">
+    <div className="fixed box-border flex h-screen w-screen flex-row items-center justify-center bg-[#fbfaf8] pt-[4.5rem] max-[769px]:relative max-[769px]:h-fit max-[769px]:flex-col">
+      <div className="relative h-full w-1/2 bg-white max-[769px]:h-fit max-[769px]:w-full">
         {sectionOpen && (
           <div className="contents md:hidden">
             <MobileMenuSectionLinks
@@ -263,7 +263,7 @@ function SideMenu({ onNavigate, utmParams }) {
             />
           </div>
         )}
-        <ul className={`${MENU_LIST} h-full justify-start p-0 pt-[4.5rem] upto-768:pt-0 ${sectionOpen ? "max-md:hidden" : ""}`}>
+        <ul className={`${MENU_LIST} h-full justify-start p-0 pt-[4.5rem] max-[769px]:pt-0 ${sectionOpen ? "max-md:hidden" : ""}`}>
           <li className={`${ITEM} text-[#262626]`}>
             <a
               href={`/${utmParams}`}
@@ -292,12 +292,12 @@ function SideMenu({ onNavigate, utmParams }) {
           </div>
         )}
       </div>
-      <div style={{ opacity: sectionOpen ? 0.3 : 1 }} className="h-full w-1/2 upto-768:w-full">
-        <div className="flex h-[calc(100%-4.5rem)] w-full items-center justify-center overflow-hidden upto-768:overflow-visible upto-768:px-0 upto-768:pt-8 upto-768:pb-16">
-          <div className="grid w-[65%] grid-cols-[1fr_1fr] grid-rows-[1fr_1fr] gap-[1.2rem] upto-768:w-full upto-768:overflow-hidden">
+      <div style={{ opacity: sectionOpen ? 0.3 : 1 }} className="h-full w-1/2 max-[769px]:w-full">
+        <div className="flex h-[calc(100%-4.5rem)] w-full items-center justify-center overflow-hidden max-[769px]:overflow-visible max-[769px]:px-0 max-[769px]:pt-8 max-[769px]:pb-16">
+          <div className="grid w-[65%] grid-cols-[1fr_1fr] grid-rows-[1fr_1fr] gap-[1.2rem] max-[769px]:w-full max-[769px]:overflow-hidden">
             {NAV_MENU_PROMOS.map((promo) => (
               <div
-                className="aspect-[4/3] w-full overflow-hidden rounded-[0.5rem] shadow-[0px_0px_80px_-35px_rgba(0,0,0,0.5)] upto-768:mx-4 upto-768:h-[150px] upto-768:w-[90%] upto-768:even:ml-auto"
+                className="aspect-[4/3] w-full overflow-hidden rounded-[0.5rem] shadow-[0px_0px_80px_-35px_rgba(0,0,0,0.5)] max-[769px]:mx-4 max-[769px]:h-[150px] max-[769px]:w-[90%] max-[769px]:even:ml-auto"
                 key={promo.path}
               >
                 <PromoCard image={promo.image} path={promo.path} title={promo.title} utmParams={utmParams} />
@@ -336,7 +336,7 @@ export default function Header() {
       <div className="navbar-global fixed top-0 z-999">
         <TopBar onEnquire={openForm} />
         <nav
-          className={`fixed top-8 z-111 box-border flex h-[4.5rem] w-full items-center justify-center upto-1600:h-16 upto-1400:h-14 upto-768:top-0 upto-768:h-[4.5rem] ${
+          className={`fixed top-8 z-111 box-border flex h-[4.5rem] w-full items-center justify-center max-[1601px]:h-16 max-[1401px]:h-14 max-[769px]:top-0 max-[769px]:h-[4.5rem] ${
             scrolled ? "bg-primary" : "md:bg-[rgba(19,19,19,0.22)]"
           }`}
         >
@@ -344,7 +344,7 @@ export default function Header() {
           <a href={`/${utmParams}`} className="contents" aria-label="Tulas International School home">
             <Image
               src="/common/logos/school-logo.webp"
-              className="relative top-[25px] left-[10px] h-auto w-[6.1rem] upto-768:top-[15px] upto-768:left-[5px] upto-768:w-20"
+              className="relative top-[25px] left-[10px] h-auto w-[6.1rem] max-[769px]:top-[15px] max-[769px]:left-[5px] max-[769px]:w-20"
               alt="Tulas International School logo"
             />
           </a>
@@ -352,16 +352,16 @@ export default function Header() {
           <DesktopNav utmParams={utmParams} />
 
           <button
-            className="options-btn group/menu relative top-[17px] right-[10px] z-5 mt-4 ml-auto flex aspect-square w-[6.1rem] cursor-pointer items-center justify-center overflow-hidden rounded-full border-none bg-transparent [transform:scale(1)] [transition:scale_300ms_ease-out] hover:[transform:scale(1.1)] hover:[transition:300ms_ease-out] upto-768:top-[5px] upto-768:right-[5px] upto-768:w-20"
+            className="options-btn group/menu relative top-[17px] right-[10px] z-5 mt-4 ml-auto flex aspect-square w-[6.1rem] cursor-pointer items-center justify-center overflow-hidden rounded-full border-none bg-transparent [transform:scale(1)] [transition:scale_300ms_ease-out] hover:[transform:scale(1.1)] hover:[transition:300ms_ease-out] max-[769px]:top-[5px] max-[769px]:right-[5px] max-[769px]:w-20"
             onClick={toggleMenu}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
             <Image
               src={ICONS + (isMenuOpen ? "button-close-menu.webp" : "button-open-menu.webp")}
-              className="upto-768:h-auto upto-768:w-full"
+              className="max-[769px]:h-auto max-[769px]:w-full"
               alt=""
             />
-            <div className="absolute z-2 flex h-auto w-10 items-center justify-center upto-768:w-6">
+            <div className="absolute z-2 flex h-auto w-10 items-center justify-center max-[769px]:w-6">
               <Image
                 src={ICONS + (isMenuOpen ? "menu-close-text.webp" : "menu-text.webp")}
                 className="hidden h-auto w-full group-hover/menu:block group-hover/menu:animate-nav-menu-label"
@@ -378,7 +378,7 @@ export default function Header() {
         <div>
           <a
             href={`${EXTERNAL_LINKS.admissionPortal}${utmParams}`}
-            className="form-open-btn fixed top-1/2 right-0 z-1000 -translate-y-1/2 cursor-pointer rounded-l-[10px] border-none bg-[#60bab1a4] pt-[50px] pr-[10px] pb-[50px] pl-[10px] text-center text-[18px] font-bold text-black no-underline [text-orientation:sideways-right] [transition:background-color_0.3s] [writing-mode:vertical-rl] upto-768:pt-10 upto-768:pr-2 upto-768:pb-10 upto-768:pl-2 upto-768:text-[14px]"
+            className="form-open-btn fixed top-1/2 right-0 z-1000 -translate-y-1/2 cursor-pointer rounded-l-[10px] border-none bg-[#60bab1a4] pt-[50px] pr-[10px] pb-[50px] pl-[10px] text-center text-[18px] font-bold text-black no-underline [text-orientation:sideways-right] [transition:background-color_0.3s] [writing-mode:vertical-rl] max-[769px]:pt-10 max-[769px]:pr-2 max-[769px]:pb-10 max-[769px]:pl-2 max-[769px]:text-[14px]"
           >
             APPLY NOW
           </a>
@@ -388,7 +388,7 @@ export default function Header() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with us on WhatsApp"
-          className="chat-btn fixed right-0 bottom-0 z-99 mx-[30px] my-[160px] flex h-[65px] w-[65px] translate-x-1/2 cursor-pointer rounded-full bg-[#25d366] text-center text-[40px] md:translate-x-0 upto-768:right-1/2 upto-768:z-999999 upto-768:m-0 upto-768:h-[55px] upto-768:w-[55px] upto-768:text-[35px]"
+          className="chat-btn fixed right-0 bottom-0 z-99 mx-[30px] my-[160px] flex h-[65px] w-[65px] translate-x-1/2 cursor-pointer rounded-full bg-[#25d366] text-center text-[40px] md:translate-x-0 max-[769px]:right-1/2 max-[769px]:z-999999 max-[769px]:m-0 max-[769px]:h-[55px] max-[769px]:w-[55px] max-[769px]:text-[35px]"
         >
           <FaWhatsapp className="m-auto self-center text-white" />
         </a>

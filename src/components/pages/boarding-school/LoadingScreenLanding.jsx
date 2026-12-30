@@ -17,12 +17,12 @@ function LoadingScreenLanding() {
   }, []);
   return (
     <div className="fixed z-999 flex h-screen w-screen items-center justify-center bg-[#b90124]">
-      <div className="relative flex w-1/2 flex-col items-center justify-center gap-[2vh] text-center upto-768:box-border upto-768:w-full upto-768:gap-[1vh] upto-768:px-[15%] upto-768:text-left">
-        <p className="animate-loading-top text-[11vh] m-0 font-['PF_din_Display'] leading-[2.875rem] font-semibold not-italic tracking-[0.125rem] text-white uppercase opacity-0 upto-768:text-[2.5rem]">
-          LET&apos;S DO <span className="text-[13vh] leading-[15vh] normal-case m-0 font-['Mirador',sans-serif] font-black italic text-white [text-shadow:0px_15px_15px_rgba(0,0,0,0.16)] upto-768:text-[3.75rem] upto-768:leading-[3.75rem]">it</span>
+      <div className="relative flex w-1/2 flex-col items-center justify-center gap-[2vh] text-center max-[769px]:box-border max-[769px]:w-full max-[769px]:gap-[1vh] max-[769px]:px-[15%] max-[769px]:text-left">
+        <p className="animate-loading-top text-[11vh] m-0 font-['PF_din_Display'] leading-[2.875rem] font-semibold not-italic tracking-[0.125rem] text-white uppercase opacity-0 max-[769px]:text-[2.5rem]">
+          LET&apos;S DO <span className="text-[13vh] leading-[15vh] normal-case m-0 font-['Mirador',sans-serif] font-black italic text-white [text-shadow:0px_15px_15px_rgba(0,0,0,0.16)] max-[769px]:text-[3.75rem] max-[769px]:leading-[3.75rem]">it</span>
         </p>
-        <p className="animate-loading-mid text-[9vh] m-0 font-['PF_din_Display'] leading-[2.875rem] font-semibold not-italic tracking-[0.125rem] text-white uppercase opacity-0 upto-768:text-[2.5rem]">with</p>
-        <p className="animate-loading-bottom pt-[1vh] text-[13vh] leading-[13vh] capitalize m-0 font-['Mirador',sans-serif] font-black italic text-white [text-shadow:0px_15px_15px_rgba(0,0,0,0.16)] upto-768:text-[3.75rem] upto-768:leading-[3.75rem]">
+        <p className="animate-loading-mid text-[9vh] m-0 font-['PF_din_Display'] leading-[2.875rem] font-semibold not-italic tracking-[0.125rem] text-white uppercase opacity-0 max-[769px]:text-[2.5rem]">with</p>
+        <p className="animate-loading-bottom pt-[1vh] text-[13vh] leading-[13vh] capitalize m-0 font-['Mirador',sans-serif] font-black italic text-white [text-shadow:0px_15px_15px_rgba(0,0,0,0.16)] max-[769px]:text-[3.75rem] max-[769px]:leading-[3.75rem]">
           Tulas{" "}
           <svg
             xmlns="http://www.w3.org/2000/svg"

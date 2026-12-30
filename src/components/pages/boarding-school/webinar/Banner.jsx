@@ -60,13 +60,13 @@ export default function Banner() {
           </div>
 
           {/* Details Section */}
-          <div className="siblings:mt-6 siblings:mb-0">
+          <div className="flex flex-col gap-6">
             <h3 className="text-3xl text-center font-semibold flex items-center justify-center gap-3">
               <MonitorStop className="text-[#b90124] w-8 h-8" />
               Webinar Details
             </h3>
 
-            <div className="h-[2px] bg-[#b90124] rounded-full mx-auto" style={{ width: "40%", marginTop: '-1px' }}></div>
+            <div className="h-[2px] bg-[#b90124] rounded-full mx-auto" style={{ width: "40%", marginTop: '-25px' }}></div>
 
             <div className="grid grid-cols-2 gap-5 md:gap-6 text-lg">
               <DetailCard icon={<Calendar />} label="Date" value={banner.details.date} />
@@ -78,7 +78,7 @@ export default function Banner() {
             {/* New Button to Open Popup */}
             <button
               onClick={() => setPopupOpen(true)}
-              className="w-full bg-[#b90124] text-white font-semibold py-4 rounded-md hover:bg-[#b90124] transition text-xl mt-4"
+              className="w-full bg-[#b90124] text-white font-semibold py-4 rounded-md hover:bg-[#b90124] transition text-xl"
             >
               {banner.registerLabel}
             </button>

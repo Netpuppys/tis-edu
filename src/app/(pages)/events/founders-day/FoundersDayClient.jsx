@@ -232,13 +232,13 @@ export default function EventConfluencePage() {
                   alt={cards.title}
                   className="w-full h-full object-cover absolute"
                 />
-                <div className="absolute z-10 bg-[#b90124]/70 w-full h-full transition-all ease-in duration-700 translate-y-full group-hover:translate-y-0"></div>
+                <div className="absolute z-10 bg-[#b90124]/70 w-full h-full transition-all ease-in duration-700 translate-y-full group-[:hover]:translate-y-0"></div>
                 <div className="absolute z-20">
                   <h3 className="font-[TTChocolatesBold] w-fit mx-auto text-[clamp(10px,5vw,50px)] md:text-[clamp(10px,1.5vw,50px)] leading-tight text-white text-center">
                     {cards.title}
                   </h3>
                   <div
-                    className="hidden group-hover:flex translate-y-full group-hover:translate-y-0 max-w-[70%] px-4 mx-auto text-[clamp(10px,3.5vw,50px)] md:text-[clamp(10px,1vw,50px)] leading-tight text-white text-center"
+                    className="hidden group-[:hover]:flex translate-y-full group-[:hover]:translate-y-0 max-w-[70%] px-4 mx-auto text-[clamp(10px,3.5vw,50px)] md:text-[clamp(10px,1vw,50px)] leading-tight text-white text-center"
                     style={{
                       fontFamily: "TT Chocolates",
                     }}
@@ -310,13 +310,13 @@ export default function EventConfluencePage() {
                         alt={cards.title}
                         className="w-full h-full object-cover absolute"
                       />
-                      <div className="absolute z-10 bg-[#b90124]/70 w-full h-full transition-all ease-in duration-700 translate-y-full group-hover:translate-y-0"></div>
+                      <div className="absolute z-10 bg-[#b90124]/70 w-full h-full transition-all ease-in duration-700 translate-y-full group-[:hover]:translate-y-0"></div>
                       <div className="absolute z-20">
                         <h3 className="font-[TTChocolatesBold] w-fit mx-auto text-[clamp(10px,4.5vw,50px)] md:text-[clamp(10px,1.2vw,50px)] leading-tight text-white text-center">
                           {cards.title}
                         </h3>
                         <div
-                          className="hidden group-hover:flex translate-y-full group-hover:translate-y-0 max-w-[70%] px-4 mx-auto text-[clamp(10px,3vw,50px)] md:text-[clamp(10px,0.8vw,50px)] leading-tight text-white text-center"
+                          className="hidden group-[:hover]:flex translate-y-full group-[:hover]:translate-y-0 max-w-[70%] px-4 mx-auto text-[clamp(10px,3vw,50px)] md:text-[clamp(10px,0.8vw,50px)] leading-tight text-white text-center"
                           style={{
                             fontFamily: "TT Chocolates",
                           }}

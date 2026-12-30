@@ -2,9 +2,9 @@ import React from "react";
 import Header from "@/components/common/PageHeader";
 
 // Body text, headings and the two "apply" links.
-const P = "mx-auto w-[60%] font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black upto-1550:text-[24px] upto-768:w-[80%] upto-768:text-[15px] upto-768:leading-[20px]";
-const H2 = "mx-auto my-8 text-center font-[Mirador800] text-[45px] leading-[normal] font-black text-black upto-1550:text-[40px] upto-768:my-4 upto-768:text-[20px]";
-const LINK = "mx-auto mb-4 flex w-1/2 cursor-pointer justify-center border-2 border-[#b90124] bg-white p-[20px] font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black no-underline upto-1550:text-[24px] upto-768:w-[70%] upto-768:text-[15px] upto-768:leading-[20px]";
+const P = "mx-auto w-[60%] font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black max-[1551px]:text-[24px] max-[769px]:w-[80%] max-[769px]:text-[15px] max-[769px]:leading-[20px]";
+const H2 = "mx-auto my-8 text-center font-[Mirador800] text-[45px] leading-[normal] font-black text-black max-[1551px]:text-[40px] max-[769px]:my-4 max-[769px]:text-[20px]";
+const LINK = "mx-auto mb-4 flex w-1/2 cursor-pointer justify-center border-2 border-[#b90124] bg-white p-[20px] font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black no-underline max-[1551px]:text-[24px] max-[769px]:w-[70%] max-[769px]:text-[15px] max-[769px]:leading-[20px]";
 
 export default function CareersClient() {
   return (
@@ -52,7 +52,7 @@ export default function CareersClient() {
           Tulas International School Dhoolkot, P.O – Selaqui, Chakrata Road,
           Dehradun-248011 (Uttarakhand)
         </p>
-        <div className="mx-auto w-1/2 text-center upto-768:mx-auto upto-768:my-4 upto-768:w-auto">
+        <div className="mx-auto w-1/2 text-center max-[769px]:mx-auto max-[769px]:my-4 max-[769px]:w-auto">
           <h2 className={H2}>
             Current <span className="text-[#b90124]">Openings</span>
           </h2>

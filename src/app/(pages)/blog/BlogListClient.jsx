@@ -6,7 +6,7 @@ import { BLOG_API_URL } from "@/lib/config";
 
 // "Load more" button under the blog cards.
 const LOAD_MORE =
-  "mx-auto my-[20px] flex cursor-pointer list-none items-center justify-center rounded-[8px] border-2 border-[#b90124] bg-white px-[30px] py-[5px] text-center align-baseline font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] whitespace-nowrap text-black select-none touch-manipulation [transition:all_200ms] hover:bg-[#b90124] hover:text-white upto-1550:text-[24px] upto-768:text-[24px] upto-768:leading-[20px]";
+  "mx-auto my-[20px] flex cursor-pointer list-none items-center justify-center rounded-[8px] border-2 border-[#b90124] bg-white px-[30px] py-[5px] text-center align-baseline font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] whitespace-nowrap text-black select-none touch-manipulation [transition:all_200ms] hover:bg-[#b90124] hover:text-white max-[1551px]:text-[24px] max-[769px]:text-[24px] max-[769px]:leading-[20px]";
 
 const Blog = () => {
   const [blogs, setBlogs] = useState([]); // Initialize as an empty array
@@ -72,8 +72,8 @@ const Blog = () => {
 
   return (
     <>
-      <div className="relative mx-auto my-20 w-[65%] font-['TT_Chocolates'] upto-1400:my-12 upto-1400:w-3/4 upto-768:my-4 upto-768:w-[90%]">
-        <div className="grid grid-cols-[repeat(3,minmax(250px,1fr))] gap-8 upto-768:grid-cols-[repeat(1,minmax(250px,1fr))] upto-768:gap-4">
+      <div className="relative mx-auto my-20 w-[65%] font-['TT_Chocolates'] max-[1401px]:my-12 max-[1401px]:w-3/4 max-[769px]:my-4 max-[769px]:w-[90%]">
+        <div className="grid grid-cols-[repeat(3,minmax(250px,1fr))] gap-8 max-[769px]:grid-cols-[repeat(1,minmax(250px,1fr))] max-[769px]:gap-4">
           {blogs.map((blog) => {
             const formattedDate = formatDate(blog.created_at);
 
@@ -93,8 +93,8 @@ const Blog = () => {
                       className="h-[200px] w-full object-cover"
                       alt="Blog Image"
                     />
-                    <div className="p-[10px] font-['TT_Chocolates'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] upto-1550:text-[24px] upto-768:text-[15px] upto-768:leading-[20px]">
-                      <p className="font-['TT_Chocolates'] text-[15px] leading-[15px] font-medium upto-768:text-[12px] upto-768:leading-[10px]">{formattedDate}</p>
+                    <div className="p-[10px] font-['TT_Chocolates'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] max-[1551px]:text-[24px] max-[769px]:text-[15px] max-[769px]:leading-[20px]">
+                      <p className="font-['TT_Chocolates'] text-[15px] leading-[15px] font-medium max-[769px]:text-[12px] max-[769px]:leading-[10px]">{formattedDate}</p>
                       <h5 className="my-0 text-left">{formattedTitle}</h5>
                     </div>
                   </div>

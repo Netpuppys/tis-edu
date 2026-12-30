@@ -27,7 +27,7 @@ export default function AboutSpeaker() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
           
           {/* Left Text Block */}
-          <div className="md:col-span-8 text-white font-sans font-semibold text-2xl leading-relaxed siblings:mt-6 siblings:mb-0 pb-5">
+          <div className="md:col-span-8 text-white font-sans font-semibold text-2xl leading-relaxed space-y-6 pb-5">
             <p>
               Nikhil Raj Sharma, associated with Tulas International School for more than 10 years. He’s leading the Himalayan Geographic Research Foundation and will be joining the session. His work spans education, youth development and community upliftment across the Himalayan belt. He has spent years building learning ecosystems in regions where resources are limited but determination runs deep.
             </p>

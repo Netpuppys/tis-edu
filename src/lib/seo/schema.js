@@ -10,7 +10,7 @@ export const SITE_SCHEMA = {
       "@id": "https://tis.edu.in/#school",
       name: "Tulas International School",
       url: "https://tis.edu.in/",
-      logo: "https://tis.edu.in/logo.png",
+      logo: "https://tis.edu.in/logo.webp",
       image:
         "https://tis.edu.in/images/tis-campus-og.jpg",
       description:
@@ -41,7 +41,7 @@ export const SITE_SCHEMA = {
       "@type": "LocalBusiness",
       "@id": "https://tis.edu.in/#localbusiness",
       name: "Tulas International School",
-      image: "https://tis.edu.in/logo.png",
+      image: "https://tis.edu.in/logo.webp",
       url: "https://tis.edu.in/",
       telephone: "+91-135-2699444",
       address: {
@@ -253,7 +253,7 @@ export const BLOG_LIST_SCHEMA = {
     "name": "Tulas International School",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://tis.edu.in/logo.png"
+      "url": "https://tis.edu.in/logo.webp"
     }
   },
   "datePublished": "2025-04-01T14:30:00Z",

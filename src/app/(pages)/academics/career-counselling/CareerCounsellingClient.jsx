@@ -3,12 +3,12 @@ import SectionHeading from "@/components/common/SectionHeading";
 import Header from "@/components/common/PageHeader";
 // Body text, the red "personal counselling" bands and the section headings.
 const TEXT =
-  "relative mx-auto w-[60%] px-0 py-12 text-left font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black upto-1550:text-[24px] upto-768:w-[80%] upto-768:py-4 upto-768:text-[15px] upto-768:leading-[20px]";
-const BAND = "flex w-full bg-[rgba(185,1,36,1)] upto-768:block upto-768:px-0 upto-768:py-4";
+  "relative mx-auto w-[60%] px-0 py-12 text-left font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black max-[1551px]:text-[24px] max-[769px]:w-[80%] max-[769px]:py-4 max-[769px]:text-[15px] max-[769px]:leading-[20px]";
+const BAND = "flex w-full bg-[rgba(185,1,36,1)] max-[769px]:block max-[769px]:px-0 max-[769px]:py-4";
 const BAND_TITLE =
-  "mx-[5%] my-auto w-[30%] text-center font-[Mirador800] text-[45px] leading-[54px] font-black text-white upto-1550:text-[40px] upto-1400:text-[35px] upto-768:w-[80%] upto-768:text-[20px]";
+  "mx-[5%] my-auto w-[30%] text-center font-[Mirador800] text-[45px] leading-[54px] font-black text-white max-[1551px]:text-[40px] max-[1401px]:text-[35px] max-[769px]:w-[80%] max-[769px]:text-[20px]";
 const BAND_TEXT =
-  "mx-[5%] my-8 w-[60%] text-left font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-white upto-1550:text-[24px] upto-1400:text-[20px] upto-768:mx-auto upto-768:mt-0 upto-768:w-[80%] upto-768:text-[15px] upto-768:leading-[20px]";
+  "mx-[5%] my-8 w-[60%] text-left font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-white max-[1551px]:text-[24px] max-[1401px]:text-[20px] max-[769px]:mx-auto max-[769px]:mt-0 max-[769px]:w-[80%] max-[769px]:text-[15px] max-[769px]:leading-[20px]";
 
 export default function CareerCounsellingClient() {
   return (
@@ -49,7 +49,7 @@ export default function CareerCounsellingClient() {
             </div>
           </div>
         </div>
-        <div className="mt-8 items-center text-center font-[Mirador800] text-[45px] leading-[normal] font-black text-black upto-1550:text-[40px] upto-768:mt-4 upto-768:text-[20px]">Career Counselling</div>
+        <div className="mt-8 items-center text-center font-[Mirador800] text-[45px] leading-[normal] font-black text-black max-[1551px]:text-[40px] max-[769px]:mt-4 max-[769px]:text-[20px]">Career Counselling</div>
         <div className={TEXT}>
           The career counselling programme at Tulas International School is dedicated
           to helping students build fulfilling and successful careers. The
@@ -173,11 +173,11 @@ export default function CareerCounsellingClient() {
         </div>
 
         <div className="preparation">
-          <SectionHeading as="h1" className="mx-auto mt-[30px] mb-0 text-center font-[Mirador800] text-[45px] leading-[normal] font-medium text-black upto-1550:text-[40px] upto-768:pt-2 upto-768:text-[20px]" lineClassName="mr-auto ml-[50%] block h-auto w-1/5 upto-768:w-[30%]">
+          <SectionHeading as="h1" className="mx-auto mt-[30px] mb-0 text-center font-[Mirador800] text-[45px] leading-[normal] font-medium text-black max-[1551px]:text-[40px] max-[769px]:pt-2 max-[769px]:text-[20px]" lineClassName="mr-auto ml-[50%] block h-auto w-1/5 max-[769px]:w-[30%]">
             Preparation for Competitive Exams
           </SectionHeading>
 
-          <h3 className="mx-auto w-[60%] font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black upto-1550:text-[24px] upto-768:w-[80%] upto-768:text-[15px] upto-768:leading-[20px]">
+          <h3 className="mx-auto w-[60%] font-['PF_din_Display100'] text-[27px] leading-[35px] font-extralight tracking-[0.03em] text-black max-[1551px]:text-[24px] max-[769px]:w-[80%] max-[769px]:text-[15px] max-[769px]:leading-[20px]">
             With increasing competition, entrance examinations have become the benchmark
             for identifying top talent. Preparing for these exams requires a
             different approach than regular theory papers.

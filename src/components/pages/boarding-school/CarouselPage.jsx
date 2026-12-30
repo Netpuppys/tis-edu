@@ -90,7 +90,7 @@ function CarouselPage() {
           className="relative top-6 w-16 md:w-20 bg-[#60BAB1]
                      p-4 md:p-5 rounded-full z-50 shadow-lg"
         >
-          <Image src="/pages/boarding-school/admission-open/phone-ringing.gif" alt="Call Now" />
+          <Image src="/pages/boarding-school/admission-open/phone-ringing.webp" alt="Call Now" />
         </a>
       </div>
 

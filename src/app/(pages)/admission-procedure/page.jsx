@@ -19,7 +19,7 @@ export default function AdmissionPage() {
     "description":
       "CBSE boarding school admissions open Classes 4 to 12. Modern Gurukul campus, Dehradun. Visit or apply March 1 - September 30, 2026. +91-9837983791",
     "image":
-      "https://tis.edu.in/_next/static/media/schoolLogo.95f6e121.png",
+      "https://tis.edu.in/logo.webp",
     "startDate": "2026-03-01T09:00:00+05:30",
     "endDate": "2026-09-30T18:00:00+05:30",
     "eventStatus": "https://schema.org/EventScheduled",

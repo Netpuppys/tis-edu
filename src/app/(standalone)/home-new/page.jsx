@@ -1,30 +1,52 @@
-'use client';
+"use client";
 
-import { Forum, Raleway } from 'next/font/google';
-import { useEffect, useImperativeHandle, useId, useRef, useState, useSyncExternalStore } from 'react';
-import { FaWhatsapp } from 'react-icons/fa';
-import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { MoveDown } from "lucide-react";
+import {
+  FiMail,
+  FiMapPin,
+  FiPause,
+  FiPhone,
+  FiPlay,
+  FiVolume2,
+  FiVolumeX,
+} from "react-icons/fi";
 
-import { Button, LinkButton } from '@/components/common/Button';
-import Image from '@/components/common/Image';
-import Text from '@/components/common/Text';
+import { Button, LinkButton } from "@/components/common/Button";
+import Reveal from "@/components/common/animation/Reveal";
+import { Container } from "@/components/common/container";
+import FadeUp from "@/components/common/FadeUp";
+import Image from "@/components/common/Image";
+import { Text } from "@/components/common/Text";
+import Header from "@/components/layout/header";
 
-const forum = Forum({ subsets: ['latin'], weight: '400', variable: '--hn-serif' });
-const raleway = Raleway({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--hn-sans' });
+import {
+  Carousel,
+  DayCard,
+  PhotoCard,
+  SecHeader,
+  ThingFeature,
+} from "./component";
 
-const THEME =
-  '[--red:#a9082d] [--dark:#70051e] [--paper:#fffdf8] [--cream:#f5f1e8] [--ink:#20211e] [--muted:#686a63] [--gold:#d7bd7c] [--teal:#8ed4ce] [--font-heading:var(--hn-serif)]';
+const PHONE = "tel:+919837983791";
+const MAIL = "mailto:info@tis.edu.in";
+const WHATSAPP = "https://wa.me/919837983791";
+const ADDRESS =
+  "Dhoolkot, P.O. Selaqui, Chakrata Road, Dehradun – 248011, Uttarakhand";
+
+const VIDEO = "/home-new/videos/hero-desktop.mp4";
+const VIDEO_MOBILE = "/home-new/videos/hero-mobile.mp4";
 
 export default function HomeNew() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  useReveal();
-
   /* Smooth anchor scrolling that clears the sticky header */
   useEffect(() => {
     const { style } = document.documentElement;
     const previous = [style.scrollBehavior, style.scrollPaddingTop];
-    style.scrollBehavior = 'smooth';
-    style.scrollPaddingTop = window.innerWidth <= 800 ? '72px' : '84px';
+    style.scrollBehavior = "smooth";
+    style.scrollPaddingTop = window.matchMedia("(width < 64rem)").matches
+      ? "0px"
+      : "90px";
     return () => {
       [style.scrollBehavior, style.scrollPaddingTop] = previous;
     };
@@ -33,17 +55,15 @@ export default function HomeNew() {
   return (
     <div
       id="top"
-      className={`${forum.variable} ${raleway.variable} ${THEME} relative min-h-screen overflow-x-clip bg-[#fffdf8] max-[761px]:pb-[54px] font-[family-name:var(--hn-sans)] leading-[1.55] text-[#20211e] lining-nums`}
+      className="relative min-h-screen overflow-x-clip bg-paper leading-[1.55] text-ink"
     >
       <a
         href="#main"
-        className="fixed left-3 top-3 z-[200] -translate-y-[220%] bg-[#20211e] px-4 py-2.5 text-white transition-transform focus:translate-y-0"
+        className="fixed left-3 top-3 z-200 translate-y-[-220%] bg-ink px-4 py-2.5 text-white transition-transform focus:translate-y-0"
       >
         Skip to content
       </a>
-      <Menu open={menuOpen} setOpen={setMenuOpen} />
-      <TopBar />
-      <Header openMenu={() => setMenuOpen(true)} />
+      <Header />
       <main id="main">
         <Hero />
         <FactsStrip />
@@ -51,16 +71,15 @@ export default function HomeNew() {
         <Welcome />
         <Rankings />
         <Difference />
-        <Film />
         <DayAtTis />
+        <Film />
         <Sports />
-        <Events />
-        <Awards />
         <Voices />
+        <Awards />
+        <Events />
         <Guests />
         <GlobalPathways />
         <Tour />
-        <WaStrip />
         <Faq />
         <Enquire />
       </main>
@@ -70,1685 +89,1984 @@ export default function HomeNew() {
   );
 }
 
-/* ---------------------------------- data ---------------------------------- */
-
-const SITE = 'https://tis.edu.in';
-
-const NAV = [
-  {
-    label: 'About TIS',
-    href: '#welcome',
-    links: [
-      ['Our History', `${SITE}/about-tis/our-history/`],
-      ['Why Choose Us?', `${SITE}/about-tis/why-choose-us/`],
-      ['Vision & Mission', `${SITE}/about-tis/vision-mission/`],
-      ['Awards & Achievements', `${SITE}/about-tis/awards-achievements/`],
-      ["Headmaster's Profile", `${SITE}/about-tis/about-management/`],
-      ['Our Management', `${SITE}/about-tis/about-management/`],
-      ['Virtual Tour', '#tour'],
-    ],
-  },
-  {
-    label: 'Academics',
-    href: '#difference',
-    links: [
-      ['Pedagogy', `${SITE}/academics/pedagogy/`],
-      ['Curriculum', `${SITE}/academics/affilation/`],
-      ['Streams Offered', `${SITE}/academics/affilation/`],
-      ['International Tie-Ups', '#global'],
-      ['Publications', `${SITE}/academics/publications/`],
-      ['Digital Workstations', `${SITE}/digital-workstations/`],
-      ['Awadh Tinkering Lab', `${SITE}/awadh-tinkering-lab/`],
-    ],
-  },
-  {
-    label: 'Boarding Life',
-    href: '#day',
-    links: [
-      ['Pastoral Care', `${SITE}/boarding-life/pastoral-care/`],
-      ['Food & Nutrition', `${SITE}/boarding-life/food-and-nutrition/`],
-      ['Facilities', `${SITE}/boarding-life/facilities/`],
-      ['Infirmary & Medical Facilities', `${SITE}/boarding-life/facilities/`],
-      ['Our House System', `${SITE}/boarding-life/our-house-system/`],
-      ['Teachers Profile', `${SITE}/teachers-profile/`],
-    ],
-  },
-  {
-    label: 'Beyond Academics',
-    href: '#sports',
-    links: [
-      ['Sports', `${SITE}/beyond-academics/sports/`],
-      ['Beyond The Curriculum', '#difference'],
-      ['Clubs & Societies', `${SITE}/beyond-academics/clubs-and-societies/`],
-      ['Celebrations', `${SITE}/events/celebrations/`],
-      ['Mentor & Mentee System', `${SITE}/boarding-life/our-house-system/`],
-      ['Career Counselling', `${SITE}/academics/career-counselling/`],
-      ['Rastaa Students Counselling', `${SITE}/academics/raasta-students-counselling/`],
-    ],
-  },
-  {
-    label: 'Events',
-    href: '#campus',
-    links: [
-      ['Sports Day', `${SITE}/events/`],
-      ['38th National Games', `${SITE}/events/`],
-      ['Founders Day', `${SITE}/events/founders-day/`],
-      ['Confluence', `${SITE}/events/confluence/`],
-      ['Prominent Personalities', '#guests'],
-      ['Sports Achievements', `${SITE}/about-tis/awards-achievements/`],
-    ],
-  },
-  {
-    label: 'Admission',
-    href: '#enquire',
-    links: [
-      ['Admission Procedure', `${SITE}/admission-procedure/?p=33804`],
-      ['Pay Fee Online', 'https://tis.fedena.com/'],
-      ['Fee Structure', `${SITE}/admission-procedure/fee-structure/`],
-      ['Scholarship Programs', 'https://admission.tis.edu.in/'],
-      ['Withdrawal Policy', `${SITE}/admission-procedure/withdrawal-policy/`],
-    ],
-  },
-  { label: 'Mandatory Disclosure', href: `${SITE}/cbse-documents/` },
-  { label: 'Alumni Network', href: 'https://alumni.tis.edu.in/' },
-  {
-    label: 'Quick Links',
-    href: '#enquire',
-    links: [
-      ['Blogs', `${SITE}/blog/`],
-      ['Contact Us', `${SITE}/contact-us/`],
-      ['Newsletter', `${SITE}/newsletter/`],
-      ['Careers', `${SITE}/careers/`],
-      ['Transfer Certificate', `${SITE}/admission-procedure/withdrawal-policy/`],
-      ['Parent Testimonial', '#voices'],
-    ],
-  },
-];
-
-const UNSPLASH = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
-
-/* Order and artwork of the cards in the full-screen menu */
-const CARDS = [
-  { label: 'Home', href: '#top', image: '/home-new/feature-01-campus.webp' },
-  { from: 'About TIS', image: '/home-new/welcome-campus-watercolor.webp' },
-  { from: 'Admission', label: 'Admissions', image: '/home-new/feature-03-career-guidance.webp' },
-  { from: 'Academics', image: '/home-new/academics-lab.webp' },
-  { from: 'Boarding Life', image: '/home-new/boarding-life.webp' },
-  { from: 'Beyond Academics', image: UNSPLASH('photo-1551958219-acbc608c6377') },
-  { from: 'Events', image: UNSPLASH('photo-1501386761578-eac5c94b800a') },
-  { from: 'Mandatory Disclosure', image: '/home-new/feature-01-campus.webp' },
-  { from: 'Alumni Network', image: UNSPLASH('photo-1529390079861-591de354faf5') },
-  { from: 'Quick Links', image: '/home-new/feature-05-dining.webp' },
-].map((card) => {
-  const source = NAV.find((item) => item.label === card.from);
-  return { ...source, ...card, label: card.label || source.label };
-});
-
-/* ------------------------------- menu ribbon ------------------------------ */
-
-const Menu = ({ open, setOpen }) => {
-  const [scrolled, setScrolled] = useState(false);
-  const [section, setSection] = useState('About TIS');
-  const ribbon = useRef(null);
-  const panel = useRef(null);
-  const current = CARDS.find((card) => card.label === section);
-
-  /* Show the ribbon once the header has left the screen; on phones keep it under the red strip */
-  useEffect(() => {
-    const sync = () => {
-      const nav = document.querySelector('[data-hn-nav]');
-      const anchor = nav?.getClientRects().length ? nav : document.querySelector('[data-hn-menu-button]');
-      const bottom = anchor?.getClientRects().length ? window.scrollY + anchor.getBoundingClientRect().bottom : 120;
-      setScrolled(window.scrollY > Math.max(24, bottom + 2));
-
-      const el = ribbon.current;
-      if (!el) return;
-      if (window.matchMedia('(max-width: 760px)').matches) {
-        const notice = document.querySelector('[data-hn-top]')?.getBoundingClientRect().bottom || 0;
-        el.style.top = `${open ? 0 : Math.max(0, notice)}px`;
-      } else {
-        el.style.removeProperty('top');
-      }
-    };
-    sync();
-    window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', sync);
-      window.removeEventListener('resize', sync);
-    };
-  }, [open]);
-
-  /* Scroll lock, Escape and focus trap while the menu is open */
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const frame = requestAnimationFrame(() => panel.current?.querySelector('[data-hn-card]')?.focus({ preventScroll: true }));
-
-    const onKey = (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        setOpen(false);
-        ribbon.current?.focus({ preventScroll: true });
-        return;
-      }
-      if (event.key !== 'Tab') return;
-      const items = [...panel.current.querySelectorAll('a[href], button:not([disabled])')];
-      const first = items[0];
-      const last = items[items.length - 1];
-      const outside = !panel.current.contains(document.activeElement);
-      if (event.shiftKey && (outside || document.activeElement === first)) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (outside || document.activeElement === last)) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      cancelAnimationFrame(frame);
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = previous;
-    };
-  }, [open, setOpen]);
-
-  return (
-    <>
-      <Button
-        ref={ribbon}
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-label={open ? 'Close menu' : 'Open menu'}
-        aria-expanded={open}
-        aria-controls="mob"
-        className={`group fixed! right-[3.2%] top-0 z-[95] flex! justify-start! hover:opacity-100 h-[clamp(230px,16vw,250px)] w-[clamp(82px,5.8vw,96px)] cursor-pointer flex-col items-center gap-[15px]! bg-[#a9082d] pt-[66px] text-[#fffdf8] shadow-[0_16px_38px_rgba(112,5,30,0.35)] [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)] [transition:opacity_.22s_ease,translate_.46s_cubic-bezier(.22,1,.36,1),background-color_.25s_ease] hover:bg-[#70051e] motion-reduce:transition-none max-[1101px]:h-[178px] max-[1101px]:pt-11 max-[801px]:right-[3%] max-[801px]:h-[148px] max-[801px]:w-16 max-[801px]:gap-[13px]! max-[801px]:pt-[25px] max-[761px]:visible max-[761px]:pointer-events-auto max-[761px]:right-[9px] max-[761px]:top-[26px] max-[761px]:h-[150px] max-[761px]:w-[74px] max-[761px]:translate-y-0 max-[761px]:gap-[11px]! max-[761px]:pt-[22px] max-[761px]:opacity-100 max-[601px]:h-36 max-[601px]:w-[70px] max-[601px]:pt-5 max-[381px]:right-2 max-[381px]:h-[134px] max-[381px]:w-16 max-[381px]:pt-[18px] ${
-          open
-            ? 'min-[761px]:-translate-y-[34px] min-[761px]:hover:-translate-y-[29px]'
-            : scrolled
-              ? 'min-[761px]:hover:translate-y-1.5'
-              : 'min-[761px]:pointer-events-none min-[761px]:invisible min-[761px]:-translate-y-[105%] min-[761px]:opacity-0'
-        }`}
-      >
-        <span className="font-[family-name:var(--hn-serif)] text-lg leading-[1.1] tracking-[0.05em] max-[761px]:text-sm max-[381px]:text-[12.5px]">
-          {open ? 'Close' : 'Menu'}
-        </span>
-        <span className="grid w-[clamp(38px,3vw,46px)] gap-[9px] max-[801px]:w-[38px] max-[801px]:gap-1.5 max-[761px]:gap-[7px] max-[601px]:w-[35px] max-[601px]:gap-1.5 max-[381px]:w-8 max-[381px]:gap-[5.5px]" aria-hidden="true">
-          <i className="block h-[1.5px] bg-[#fffdf8]" />
-          <i className="block h-[1.5px] bg-[#fffdf8] transition-transform duration-300 group-hover:scale-x-[0.7]" />
-          <i className="block h-[1.5px] bg-[#fffdf8]" />
-        </span>
-      </Button>
-
-      <nav
-        id="mob"
-        ref={panel}
-        aria-label="Site menu"
-        aria-hidden={!open}
-        inert={!open}
-        onClick={(event) => event.target.closest('a') && setOpen(false)}
-        className={`fixed inset-0 z-[90] flex h-svh flex-col overflow-hidden overscroll-contain bg-[#fffdf8] bg-[radial-gradient(circle_at_8%_12%,rgba(215,189,124,.12),transparent_27%),radial-gradient(circle_at_92%_86%,rgba(169,8,45,.045),transparent_30%)] text-[#20211e] [transition:opacity_.4s_cubic-bezier(.22,1,.36,1),visibility_.4s] motion-reduce:transition-none ${
-          open ? 'visible opacity-100' : 'pointer-events-none invisible opacity-0'
-        }`}
-      >
-        <div className="mx-auto flex w-[min(1460px,91vw)] flex-none items-end justify-between gap-6 border-b border-[rgba(169,8,45,.18)] pb-5 pr-[135px] pt-[clamp(76px,9vh,112px)] max-[1201px]:pr-[118px] max-[761px]:w-[calc(100%-36px)] max-[761px]:max-w-[520px] max-[761px]:pb-2 max-[761px]:pr-[82px] max-[761px]:pt-5 max-[381px]:w-[calc(100%-28px)] max-[381px]:pb-[7px] max-[381px]:pt-4">
-          <div className="flex flex-none items-center gap-[clamp(12px,1.4vw,22px)] max-[901px]:min-[761px]:flex-col max-[901px]:min-[761px]:items-start max-[761px]:gap-[11px]">
-            <img src="/home-new/school-logo.png" alt="Tulas International School logo" className="aspect-square h-auto w-[clamp(68px,5.5vw,82px)] object-contain max-[761px]:w-12" />
-            <h2 className="font-[family-name:var(--hn-serif)] text-[clamp(28px,3.1vw,44px)] uppercase leading-none tracking-[.015em] text-[#a9082d] max-[761px]:text-[clamp(26px,6.4vw,32px)]">
-              Menu
-            </h2>
-          </div>
-        </div>
-
-        <div className="mx-auto flex min-h-0 w-[min(1460px,91vw)] flex-1 flex-col gap-[clamp(17px,2vw,26px)] overflow-y-auto overflow-x-hidden overscroll-contain pb-[30px] pt-[clamp(18px,2.2vw,30px)] [scrollbar-color:#d7bd7c_transparent] [scrollbar-width:thin] max-[761px]:w-[calc(100%-36px)] max-[761px]:max-w-[520px] max-[761px]:gap-[9px] max-[761px]:pb-[calc(76px+env(safe-area-inset-bottom,0px))] max-[761px]:pt-2 max-[381px]:w-[calc(100%-28px)]">
-          <div className="grid w-full flex-none grid-cols-5 gap-[13px] max-[1201px]:grid-cols-4 max-[901px]:grid-cols-3 max-[761px]:grid-cols-2 max-[761px]:gap-[7px]" role="group" aria-label="Main menu categories">
-            {CARDS.map((card) => {
-              const active = card.links && card.label === section;
-              const Card = card.links ? 'button' : 'a';
-              return (
-                <Card
-                  key={card.label}
-                  data-hn-card
-                  {...(card.links
-                    ? { type: 'button', 'aria-pressed': Boolean(active), 'aria-controls': 'mobSecondaryLinks', onClick: () => setSection(card.label) }
-                    : { href: card.href })}
-                  className={`group relative isolate flex aspect-[1.72/1] w-full min-w-0 cursor-pointer items-end justify-between gap-2.5 overflow-hidden border bg-[#e8e0d2] px-3.5 py-[15px] text-left text-[15.5px] font-semibold uppercase leading-[1.35] tracking-[.055em] text-[#fffdf8] transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-[#d7bd7c] focus-visible:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#a9082d] motion-reduce:transition-none max-[1201px]:aspect-[1.55/1] max-[901px]:aspect-[1.45/1] max-[901px]:p-3 max-[761px]:aspect-[2.2/1] max-[761px]:min-h-[70px] max-[761px]:px-[9px] max-[761px]:py-2 max-[761px]:text-[13.5px] max-[761px]:tracking-[.035em] max-[381px]:aspect-[2/1] max-[381px]:min-h-[68px] max-[381px]:text-[12.5px] ${
-                    active
-                      ? '-translate-y-0.5 border-[#d7bd7c] shadow-[0_13px_30px_rgba(112,5,30,.16),inset_0_0_0_1px_#d7bd7c]'
-                      : 'border-[rgba(169,8,45,.18)] shadow-[0_9px_24px_rgba(32,33,30,.075)]'
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{ backgroundImage: `url("${card.image}")` }}
-                    className={`pointer-events-none absolute inset-0 -z-20 bg-cover bg-center transition-[scale] duration-700 group-hover:scale-[1.065] ${active ? 'scale-[1.065]' : ''}`}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 -z-10 bg-linear-to-t ${
-                      active
-                        ? 'from-[rgba(112,5,30,.88)] via-[rgba(112,5,30,.26)] via-[74%] to-[rgba(32,33,30,.06)]'
-                        : 'from-[rgba(33,15,20,.82)] via-[rgba(33,15,20,.42)] via-40% to-[rgba(33,15,20,.08)]'
-                    }`}
-                  />
-                  <span className="min-w-0 max-w-[calc(100%-32px)] [text-shadow:0_1px_8px_rgba(0,0,0,.22)]">{card.label}</span>
-                  <span aria-hidden="true" className="relative z-[1] grid size-[27px] flex-none place-items-center rounded-full border border-[rgba(255,253,248,.65)] bg-[rgba(32,33,30,.13)] text-[15px] font-normal leading-none max-[761px]:size-[23px]">
-                    {card.links ? (
-                      <span className={`block size-[7px] border-b-[1.6px] border-r-[1.6px] border-current transition-[rotate] duration-200 ${active ? 'rotate-45' : '-rotate-45'}`} />
-                    ) : (
-                      '↗'
-                    )}
-                  </span>
-                </Card>
-              );
-            })}
-          </div>
-
-          <section className="min-w-0 flex-none pb-2 pt-[clamp(14px,1.8vw,26px)] max-[761px]:pb-1.5 max-[761px]:pt-3" aria-labelledby="mobSecondaryTitle" aria-live="polite">
-            <div className="border-b border-[rgba(32,33,30,.12)] pb-2 max-[761px]:pb-[5px]">
-              <h3 id="mobSecondaryTitle" className="font-[family-name:var(--hn-serif)] text-[clamp(22px,2.2vw,30px)] leading-[1.1] text-[#a9082d] max-[761px]:text-[clamp(20px,5.2vw,23px)]">
-                {current.label}
-              </h3>
-            </div>
-            <ul id="mobSecondaryLinks" className="mt-2 grid grid-cols-3 gap-x-[clamp(15px,2.2vw,32px)] max-[1201px]:grid-cols-2 max-[761px]:mt-[5px] max-[761px]:grid-cols-1">
-              {current.links.map(([label, href]) => (
-                <li key={label} className="relative min-w-0 border-b border-[rgba(32,33,30,.085)] pl-[19px] before:absolute before:left-px before:top-1/2 before:-translate-y-1/2 before:text-[15px] before:leading-none before:text-[#a9082d] before:content-['•'] max-[761px]:pl-[17px]">
-                  <a
-                    href={href}
-                    className="inline-flex min-h-[49px] w-fit max-w-full flex-wrap items-baseline py-[13px] text-[15.5px] font-semibold leading-[1.45] transition-colors after:ml-[.45em] after:text-[.78em] after:font-normal after:leading-none after:text-[#a9082d] after:content-['↗'] hover:text-[#a9082d] focus-visible:text-[#a9082d] max-[761px]:min-h-11 max-[761px]:py-2.5 max-[761px]:text-[13.5px] max-[381px]:text-[12.5px]"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-      </nav>
-    </>
-  );
-};
-
-/* --------------------------------- top bar -------------------------------- */
-
-const TopBar = () => {
-  return (
-    <div
-      data-hn-top
-      className="absolute inset-x-0 top-0 z-[60] bg-[#a9082d] px-[4.5%] py-2 text-[11px] tracking-[0.04em] text-white max-[761px]:py-[7px] max-[761px]:pl-3 max-[761px]:pr-[82px] max-[761px]:text-[9px] max-[761px]:leading-[1.28] max-[601px]:pr-[78px] max-[381px]:pl-2.5 max-[381px]:pr-[74px] max-[381px]:text-[8.5px]"
-    >
-      Admissions Helpline: <a href="tel:+919837983791">+91-9837983791</a>{' '}
-      <a href="tel:+919837983791" className="ml-2 underline underline-offset-3 max-[761px]:ml-1">
-        Speak to admissions ↗
-      </a>
-    </div>
-  );
-};
-
-/* --------------------------------- header --------------------------------- */
-
-const NAV_LINK =
-  "relative inline-block whitespace-nowrap pb-[5px] [text-shadow:0_1px_16px_rgba(0,0,0,0.35)] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#d7bd7c] after:transition-[width] after:duration-300 hover:text-[#d7bd7c] hover:after:w-full";
-
-const Header = ({ openMenu }) => {
-  return (
-    <header className="absolute inset-x-0 top-[33px] z-50 text-white max-[761px]:top-9">
-      <div className="relative z-[2] mx-auto w-[94%] max-[761px]:w-[calc(100%-24px)]">
-        <div className="relative flex h-[clamp(92px,9vw,150px)] items-start justify-between gap-[18px] max-[761px]:h-20 max-[761px]:gap-2">
-          <a href="#top" aria-label="Tulas International School, home" className="absolute left-0 top-[15px] z-[2] block leading-[0] max-[761px]:top-1.5">
-            <img
-              src="/home-new/tis-logo.png"
-              alt="Tulas International School logo"
-              className="block h-[clamp(158px,12vw,196px)] w-[clamp(132px,10.2vw,166px)] object-contain object-left-top max-[1301px]:h-[150px] max-[1301px]:w-[124px] max-[1101px]:h-[clamp(126px,15vw,162px)] max-[1101px]:w-[clamp(104px,13vw,138px)] max-[761px]:h-[114px] max-[761px]:w-24 max-[601px]:h-[110px] max-[601px]:w-[92px] max-[381px]:h-[100px] max-[381px]:w-[84px]"
-            />
-          </a>
-
-          <nav
-            data-hn-nav
-            aria-label="Primary"
-            className="ml-[calc(clamp(145px,11vw,175px)+16px)] flex min-w-0 flex-1 items-center justify-between gap-[clamp(8px,0.9vw,14px)] whitespace-nowrap pt-[clamp(22px,2.25vw,34px)] font-[family-name:var(--hn-serif)] text-[clamp(14px,1.15vw,19px)] leading-[1.2] tracking-[.03em] max-[1301px]:text-[clamp(12px,1.05vw,14px)] max-[1101px]:hidden"
-          >
-            {NAV.map((item, index) =>
-              item.links ? (
-                <div key={item.label} className="group relative">
-                  <a href={item.href} className={`${NAV_LINK} pr-0.5`}>
-                    {item.label}
-                    <i aria-hidden="true" className="absolute -right-1.5 top-1.5 border-[3px] border-transparent border-t-current" />
-                  </a>
-                  <ul
-                    className={`invisible absolute top-full z-[75] min-w-[236px] max-w-[min(300px,84vw)] translate-y-2 whitespace-normal border-t-2 border-[#a9082d] bg-[#fffdf8] py-[9px] text-[#20211e] opacity-0 shadow-[0_18px_40px_rgba(32,33,30,.18)] transition-all duration-250 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 ${
-                      index === NAV.length - 1 ? 'right-0' : '-left-4'
-                    }`}
-                  >
-                    {item.links.map(([label, href]) => (
-                      <li key={label}>
-                        <a href={href} className="block px-4 py-[9px] font-[family-name:var(--hn-sans)] text-xs leading-[1.35] tracking-normal hover:bg-[#f5f1e8] hover:text-[#a9082d]">
-                          {label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : (
-                <a key={item.label} href={item.href} className={NAV_LINK}>
-                  {item.label}
-                </a>
-              ),
-            )}
-          </nav>
-
-          <HeaderMenuButton onClick={openMenu} />
-        </div>
-      </div>
-    </header>
-  );
-};
-
-/* Tablet only: opens the same menu as the ribbon */
-const HeaderMenuButton = ({ onClick }) => {
-  return (
-    <button
-      data-hn-menu-button
-      type="button"
-      aria-label="Open menu"
-      aria-controls="mob"
-      onClick={onClick}
-      className="absolute right-2.5 top-[19px] z-[55] hidden min-w-[82px] cursor-pointer flex-col items-center justify-center gap-[9px] border border-white/70 bg-[rgba(112,5,30,.52)] px-3 py-2.5 font-[family-name:var(--hn-serif)] text-[13px] leading-[1.1] text-white max-[1101px]:min-[761px]:flex"
-    >
-      <span>Menu</span>
-      <span className="grid w-[27px] gap-[5px]" aria-hidden="true">
-        <i className="block h-[1.5px] bg-current" />
-        <i className="block h-[1.5px] bg-current" />
-        <i className="block h-[1.5px] bg-current" />
-      </span>
-    </button>
-  );
-};
-
 /* ---------------------------------- hero ---------------------------------- */
 
+const VIDEO_BUTTON =
+  "size-10.5 rounded-full border border-white/75 bg-black/20 text-white max-md:size-11";
+
 const Hero = () => {
+  const video = useRef(null);
+  const wanted = useRef(true); // false once the visitor pauses the video
+  const [paused, setPaused] = useState(false);
+  const [muted, setMuted] = useState(true);
+
+  /* Play only while the hero is on screen, and never start by itself with reduced motion */
+  useEffect(() => {
+    const el = video.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      wanted.current = false;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && wanted.current) el.play().catch(() => {});
+        else el.pause();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const togglePlay = () => {
+    wanted.current = paused;
+    if (paused) video.current.play().catch(() => {});
+    else video.current.pause();
+  };
+
   return (
-    <section className="relative flex h-svh max-h-[1240px] min-h-[620px] items-end justify-center overflow-hidden bg-[#70051e] pb-[clamp(40px,7vh,88px)] text-center text-white max-[761px]:max-h-[900px] max-[761px]:min-h-[min(560px,100svh)] max-[761px]:pb-[clamp(44px,7svh,62px)]">
-      {/* 2D placeholder art (stands in for the hero video) */}
-      <div className="pointer-events-none absolute inset-0 z-0 isolate overflow-hidden bg-linear-135 from-[#59071c] via-[#861331] to-[#4b0718]" aria-hidden="true">
-        <span className="absolute right-[8%] top-[7%] aspect-square w-[clamp(210px,30vw,470px)] rounded-full border border-[rgba(255,253,248,0.15)] bg-[rgba(215,189,124,0.13)]" />
-        <span className="absolute right-[16%] top-[15%] aspect-square w-[clamp(70px,9vw,130px)] rounded-full bg-[rgba(215,189,124,0.42)] shadow-[0_0_0_18px_rgba(215,189,124,0.045),0_0_0_40px_rgba(215,189,124,0.025)] max-[701px]:right-[9%] max-[701px]:top-[18%]" />
-        <span className="absolute bottom-[13%] left-[-8%] block h-[35%] w-[88%] bg-[rgba(255,253,248,0.075)] [clip-path:polygon(0_60%,14%_43%,28%_55%,46%_16%,63%_49%,78%_29%,100%_55%,100%_100%,0_100%)] max-[701px]:h-[30%] max-[701px]:w-[115%]" />
-        <span className="absolute bottom-[10%] right-[-8%] block h-[28%] w-[78%] bg-[rgba(32,3,12,0.19)] [clip-path:polygon(0_57%,18%_30%,36%_53%,55%_19%,74%_48%,100%_25%,100%_100%,0_100%)] max-[701px]:h-[25%] max-[701px]:w-[105%]" />
-        <div className="absolute bottom-[15%] left-1/2 z-[2] h-[clamp(100px,17vh,190px)] w-[min(62vw,780px)] -translate-x-1/2 opacity-[0.74] max-[701px]:h-[115px] max-[701px]:w-[94vw]">
-          <span className="absolute left-[12%] top-0 h-[34%] w-[76%] bg-[rgba(255,253,248,0.16)] [clip-path:polygon(0_100%,50%_0,100%_100%)]" />
-          <span className="absolute inset-x-[19%] bottom-0 h-[72%] border border-b-0 border-[rgba(255,253,248,0.19)] bg-[rgba(255,253,248,0.055)] bg-[image:repeating-linear-gradient(90deg,transparent_0,transparent_12.1%,rgba(255,253,248,0.18)_12.2%,rgba(255,253,248,0.18)_12.5%),repeating-linear-gradient(0deg,transparent_0,transparent_30%,rgba(255,253,248,0.13)_30.5%,rgba(255,253,248,0.13)_31.5%)]" />
-        </div>
-        <span className="absolute inset-x-0 bottom-0 h-[14%] border-t border-[rgba(255,253,248,0.10)] bg-[rgba(29,3,11,0.23)]" />
-        <span className="absolute inset-0 bg-linear-to-b from-[rgba(35,3,12,0.04)] via-transparent via-[42%] to-[rgba(35,3,12,0.20)]" />
+    <section className="relative flex h-svh max-h-310 min-h-155 items-end justify-center overflow-hidden bg-charcoal pb-16 text-center text-white max-md:min-h-140 max-md:pb-16">
+      <video
+        ref={video}
+        muted={muted}
+        loop
+        playsInline
+        preload="metadata"
+        poster="/home-new/hero-poster.webp"
+        aria-hidden="true"
+        tabIndex={-1}
+        onPlay={() => setPaused(false)}
+        onPause={() => setPaused(true)}
+        className="absolute inset-0 size-full object-cover"
+      >
+        <source media="(width < 48rem)" src={VIDEO_MOBILE} type="video/mp4" />
+        <source src={VIDEO} type="video/mp4" />
+      </video>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-black/15 bg-linear-to-b from-black/40 via-transparent via-40% to-black/55"
+      />
+
+      <div className="absolute right-[3.2%] top-1/2 z-3 flex -translate-y-1/2 flex-col gap-2.5 max-md:bottom-58 max-md:right-4 max-md:top-auto max-md:translate-y-0 max-md:flex-row">
+        <Button
+          type="button"
+          aria-label={paused ? "Play video" : "Pause video"}
+          onClick={togglePlay}
+          className={VIDEO_BUTTON}
+        >
+          {paused ? <FiPlay /> : <FiPause />}
+        </Button>
+        <Button
+          type="button"
+          aria-label={muted ? "Unmute video" : "Mute video"}
+          onClick={() => setMuted(!muted)}
+          className={VIDEO_BUTTON}
+        >
+          {muted ? <FiVolumeX /> : <FiVolume2 />}
+        </Button>
       </div>
 
-      <div className="relative z-[3] mx-auto flex w-[min(1180px,92%)] flex-col items-center text-center max-[761px]:w-[calc(100%-36px)] max-[761px]:max-w-[640px] max-[381px]:w-[calc(100%-28px)]">
-        <div className="text-center">
-          <div className="mb-[clamp(8px,1.3vw,18px)] font-[family-name:var(--hn-serif)] text-[clamp(15px,1.75vw,27px)] tracking-[0.03em] [text-shadow:0_2px_18px_rgba(0,0,0,0.4)] max-[761px]:mb-[clamp(10px,3vw,16px)] max-[761px]:text-[clamp(16px,4.2vw,20px)] max-[761px]:leading-[1.35]">
-            Rooted in values. Ready for tomorrow.
-          </div>
-          <h1 className="flex w-full flex-col items-center whitespace-nowrap font-[family-name:var(--hn-serif)] text-[calc(clamp(20.4px,3.18vw,52.8px)+5px)] uppercase leading-[1.04] tracking-[0.12em] [text-shadow:0_12px_34px_rgba(0,0,0,0.35)] max-[801px]:whitespace-normal max-[801px]:text-[clamp(34px,5.2vw,42px)] max-[761px]:text-[clamp(27px,8vw,35px)] max-[761px]:leading-[1.08] max-[381px]:text-[clamp(26px,8.1vw,30px)]">
-            <span className="mb-[0.16em] block animate-hn-kicker whitespace-nowrap indent-[0.18em] text-[0.54em] leading-[1.12] tracking-[0.18em] motion-reduce:animate-none max-[761px]:mb-[.28em] max-[761px]:whitespace-normal max-[761px]:indent-[.10em] max-[761px]:text-[clamp(16px,4.5vw,20px)] max-[761px]:leading-[1.2] max-[761px]:tracking-[.10em] max-[381px]:text-[clamp(15px,4.8vw,18px)]">
+      <div className="relative z-2 flex flex-col items-center px-4">
+        <Text
+          variant="B24_28"
+          weight="regular"
+          color="white"
+          className="mb-4 font-serif tracking-[0.03em]! max-md:mb-3 max-md:text-base! max-md:leading-snug!"
+        >
+          Rooted in values. Ready for tomorrow.
+        </Text>
+        <Text
+          as="h1"
+          variant="R56_64"
+          color="white"
+          className="flex flex-col items-center uppercase"
+        >
+          <FadeUp as="span" className="flex">
+            <Text
+              as="span"
+              variant="B32_40"
+              weight="normal"
+              color="white1"
+              className="tracking-[0.18em]! max-md:text-lg! max-md:leading-6!"
+            >
               Experience
-            </span>
-            <span className="relative block max-w-full animate-hn-title whitespace-nowrap indent-[0.11em] leading-[1.02] tracking-[0.11em] after:absolute after:inset-x-[12%] after:bottom-[-0.14em] after:h-px after:animate-hn-line after:bg-linear-to-r after:from-transparent after:via-[rgba(215,189,124,0.92)] after:to-transparent after:content-[''] motion-reduce:animate-none motion-reduce:after:animate-none max-[801px]:tracking-[0.06em] max-[761px]:indent-0 max-[761px]:tracking-[.018em] max-[381px]:text-[clamp(20px,6.5vw,23px)] max-[381px]:tracking-[.015em]">
+            </Text>
+          </FadeUp>
+          <FadeUp as="span" delay={0.15} className="flex">
+            <Text
+              as="span"
+              variant="B56_64"
+              weight="regular"
+              color="white1"
+              className="relative tracking-[0.11em]! after:absolute after:inset-x-[12%] after:-bottom-1 after:h-px after:bg-linear-to-r after:from-transparent after:via-gold after:to-transparent max-md:text-[30px]! max-md:leading-9! max-md:tracking-[.02em]!"
+            >
               The Modern Gurukul
-            </span>
-          </h1>
-          <p className="sr-only">
-            A co-ed CBSE boarding school where traditional values meet modern learning, preparing children for life beyond the classroom.
-          </p>
-        </div>
-        <a href="#welcome" aria-label="Scroll to the next section" className="mt-[clamp(12px,2vw,28px)] block animate-hn-cue opacity-95 motion-reduce:animate-none max-[761px]:mt-3.5">
-          <svg viewBox="0 0 26 68" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block h-auto w-[clamp(20px,1.8vw,28px)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
-            <path d="M13 2v62M5 54l8 10 8-10" />
-          </svg>
-        </a>
+            </Text>
+          </FadeUp>
+        </Text>
+        <p className="sr-only">
+          A CBSE-affiliated, co-educational boarding school in Dehradun, where
+          classroom learning and residential life go hand in hand.
+        </p>
+        <FadeUp delay={0.3}>
+          <a
+            href="#welcome"
+            aria-label="Scroll to the next section"
+            className="mt-6 block max-md:mt-3"
+          >
+            <MoveDown
+              strokeWidth={1}
+              className="h-17 w-auto max-md:h-13"
+              aria-hidden="true"
+            />
+          </a>
+        </FadeUp>
       </div>
     </section>
   );
 };
 
-/* ------------------------------ shared pieces ----------------------------- */
-
-const WRAP = 'mx-auto w-[min(1380px,91%)] max-[761px]:w-[calc(100%-32px)]';
-const NOTCH_IN = '[clip-path:polygon(0_0,100%_0,calc(100%-14px)_50%,100%_100%,0_100%)]';
-const SHADOW = 'shadow-[0_18px_44px_rgba(112,5,30,.14)]';
-const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const ease = (k) => k * k * (3 - 2 * k);
-const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* Runs `frame` once per animation frame on scroll/resize; return true to keep animating */
-const useScrollFrame = (frame) => {
-  const latest = useRef(frame);
-  useEffect(() => {
-    latest.current = frame;
-  });
-  useEffect(() => {
-    let id = 0;
-    const run = () => {
-      id = 0;
-      if (latest.current()) schedule();
-    };
-    const schedule = () => {
-      id ||= requestAnimationFrame(run);
-    };
-    const events = ['scroll', 'resize', 'load'];
-    events.forEach((name) => window.addEventListener(name, schedule, { passive: true }));
-    schedule();
-    return () => {
-      events.forEach((name) => window.removeEventListener(name, schedule));
-      cancelAnimationFrame(id);
-    };
-  }, []);
-};
-
-/* Fades in every [data-reveal] element the first time it is seen */
-const useReveal = () => {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.dataset.in = '';
-          observer.unobserve(entry.target);
-        }),
-      { threshold: 0.12 },
-    );
-    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-};
-const REVEAL = 'translate-y-[18px] opacity-0 transition-[opacity,translate,rotate] duration-500 data-in:translate-y-0 data-in:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100';
-
-const Cta = ({ tone = 'red', className = '', ...props }) => (
-  <LinkButton
-    {...props}
-    className={`min-h-[46px] py-2.5 pl-[22px] pr-8 text-[11px] font-semibold uppercase tracking-[.1em] ${NOTCH_IN} ${
-      tone === 'red' ? 'bg-(--red) text-white hover:bg-(--dark)' : 'bg-(--paper) text-(--red) hover:bg-white'
-    } ${className}`}
-  />
-);
-
-/* Image revealed through a growing, ragged-edged circle */
-const Splash = ({ ref, image, width, height, freq, seed, scale, radius, octaves = 3, fit = 'xMidYMid meet', className, imageClass }) => {
-  const id = useId().replace(/:/g, '');
-  const circle = useRef(null);
-  const art = useRef(null);
-  useImperativeHandle(
-    ref,
-    () => ({
-      reveal(p) {
-        circle.current?.setAttribute('r', String(radius * p));
-        if (p >= 0.999) art.current?.removeAttribute('mask');
-        else art.current?.setAttribute('mask', `url(#mask${id})`);
-      },
-    }),
-    [id, radius],
-  );
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio={fit} aria-hidden="true" className={className}>
-      <defs>
-        <filter id={`edge${id}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feTurbulence type="fractalNoise" baseFrequency={freq} numOctaves={octaves} seed={seed} result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale={scale} xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        <mask id={`mask${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
-          <circle ref={circle} cx={width / 2} cy={height / 2} r="0" fill="#fff" filter={`url(#edge${id})`} />
-        </mask>
-      </defs>
-      <image ref={art} href={image} width={width} height={height} preserveAspectRatio={fit} mask={`url(#mask${id})`} className={imageClass} />
-    </svg>
-  );
-};
-
-/* Picture slot: shows an image, lets an editor replace or remove it (kept in this browser) */
-const SLOT_EVENT = 'tis-img';
-const subscribeSlots = (notify) => {
-  window.addEventListener(SLOT_EVENT, notify);
-  return () => window.removeEventListener(SLOT_EVENT, notify);
-};
-
-const saveSlot = (id, value) => {
-  try {
-    localStorage.setItem(`tis-img:${id}`, value);
-  } catch {
-    return;
-  }
-  window.dispatchEvent(new Event(SLOT_EVENT));
-};
-
-const uploadSlot = async (id, file) => {
-  if (!file) return;
-  const bitmap = await createImageBitmap(file);
-  const ratio = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = bitmap.width * ratio;
-  canvas.height = bitmap.height * ratio;
-  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  saveSlot(id, canvas.toDataURL('image/jpeg', 0.82));
-};
-
-const ImageSlot = ({ id, src = '', tag, fallback, className = '' }) => {
-  const stored = useSyncExternalStore(subscribeSlots, () => localStorage.getItem(`tis-img:${id}`), () => null);
-  const value = stored ?? src;
-  return (
-    <div className={`group/slot relative overflow-hidden bg-(--cream) ${className}`}>
-      {value ? (
-        <Image src={value} alt="" fill sizes="(max-width: 760px) 60vw, 40vw" className="object-cover" />
-      ) : (
-        <>
-          {fallback && <span aria-hidden="true" style={{ backgroundImage: `url("${fallback}")` }} className="absolute inset-0 hidden bg-cover bg-center max-[761px]:block" />}
-          <span className={`absolute inset-0 grid place-items-center text-[11px] uppercase tracking-[.1em] text-(--muted) ${fallback ? 'max-[761px]:hidden' : ''}`}>
-            Add image
-          </span>
-        </>
-      )}
-      {tag && <span className="absolute bottom-2 left-2 bg-(--paper) px-2 py-1 text-[10px] font-semibold uppercase tracking-[.08em] text-(--red)">{tag}</span>}
-      <input
-        type="file"
-        accept="image/*"
-        aria-label="Add image"
-        onChange={(event) => uploadSlot(id, event.target.files[0])}
-        className={`absolute inset-0 cursor-pointer opacity-0 ${fallback ? 'max-[761px]:hidden' : ''}`}
-      />
-      {value && (
-        <Button
-          type="button"
-          aria-label="Remove image"
-          onClick={() => saveSlot(id, '')}
-          className="absolute! right-2 top-2 size-7 rounded-full bg-black/60 text-white opacity-0 group-hover/slot:opacity-100 focus-visible:opacity-100"
-        >
-          ×
-        </Button>
-      )}
-    </div>
-  );
-};
-
-/* Centred or left-aligned section heading */
-const Heading = ({ title, intro, variant = 'title', className = '', introClass = 'text-(--muted)' }) => (
-  <header data-reveal className={`${REVEAL} ${className}`}>
-    <Text as="h2" variant={variant} className="text-(--red)">
-      {title}
-    </Text>
-    {intro && (
-      <Text variant="lead" className={`mt-3 ${introClass}`}>
-        {intro}
-      </Text>
-    )}
-  </header>
-);
-
-const Rail = ({ children }) => (
-  <div className="flex snap-x snap-mandatory gap-7 overflow-x-auto px-[max(24px,calc((100vw-1240px)/2))] pb-9 pt-6 [scrollbar-color:var(--gold)_transparent] [scrollbar-width:thin] max-[761px]:grid max-[761px]:grid-cols-2 max-[761px]:gap-3 max-[761px]:overflow-visible max-[761px]:px-4 max-[761px]:pb-4">
-    {children}
-  </div>
-);
-
-const RailCard = ({ className = '', ...props }) => (
-  <article
-    data-reveal
-    {...props}
-    className={`${REVEAL} flex shrink-0 basis-[clamp(310px,35vw,450px)] snap-start flex-col border border-[rgba(112,5,30,.2)] bg-(--paper) p-3 pb-[18px] ${SHADOW} odd:-rotate-[1.2deg] even:rotate-[1.2deg] hover:rotate-0 max-[761px]:basis-auto max-[761px]:p-2 max-[761px]:pb-3 max-[761px]:nth-[n+5]:hidden ${className}`}
-  />
-);
-
-const MoreLink = ({ href }) => (
-  <div className="hidden justify-center max-[761px]:flex">
-    <Cta href={href}>Explore more ↗</Cta>
-  </div>
-);
-
 /* ------------------------------- facts strip ------------------------------ */
 
-const FACTS = ['CBSE Affiliated', 'Classes IV to XII, co-educational', '22 acres, Selaqui, Dehradun', '24×7 medical assistance'];
+const FACTS = [
+  ["CBSE", "Affiliated"],
+  ["Classes IV–XII", "Co-educational"],
+  ["22 Acres", "Selaqui, Dehradun"],
+  ["24×7", "Medical Assistance"],
+];
 
 const FactsStrip = () => (
-  <section aria-label="TIS at a glance" className="overflow-hidden border-b border-[rgba(169,8,45,.14)] max-[761px]:border-0">
-    <div className={`${WRAP} max-[761px]:w-full!`}>
-      <div className="grid grid-cols-4 max-[901px]:grid-cols-2 max-[761px]:flex max-[761px]:w-max max-[761px]:animate-hn-marquee motion-reduce:animate-none">
-        {[...FACTS, ...FACTS].map((fact, i) => (
-          <Text
-            key={i}
-            aria-hidden={i >= FACTS.length}
-            className={`flex items-center justify-center gap-2.5 whitespace-nowrap py-[clamp(18px,2vw,28px)] text-[clamp(9px,.72vw,11px)] font-semibold uppercase tracking-[.075em] text-(--red) max-[761px]:px-4 max-[761px]:py-3.5 max-[761px]:text-[10px] ${i >= FACTS.length ? 'hidden! max-[761px]:flex!' : ''}`}
+  <section aria-label="TIS at a glance">
+    <Container>
+      <ul className="grid grid-cols-4 max-md:grid-cols-2">
+        {FACTS.map(([value, label]) => (
+          <li
+            key={label}
+            className="flex flex-col items-center border-black1/10 py-4 text-center md:not-last:border-r max-md:odd:border-r max-md:nth-[-n+2]:border-b"
           >
-            <i aria-hidden="true" className="size-[7px] rotate-45 bg-(--gold) max-[761px]:size-[5px]" />
-            {fact}
-          </Text>
+            <i
+              aria-hidden="true"
+              className="mb-2 size-1.75 rotate-45 bg-gold max-md:size-1.5"
+            />
+            <Text
+              variant="R32_40"
+              color="primary"
+              className="font-serif max-md:leading-7!"
+            >
+              {value}
+            </Text>
+            <Text
+              variant="R12_16"
+              weight="medium"
+              className="uppercase tracking-widest! max-md:text-[10px]!"
+            >
+              {label}
+            </Text>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </Container>
   </section>
 );
 
 /* ------------------------------ enquiry forms ----------------------------- */
 
 const FIELDS = [
-  { name: 'parent', label: "Parent's name", type: 'text', placeholder: 'Full name', autoComplete: 'name' },
-  { name: 'mobile', label: 'Mobile', type: 'tel', placeholder: '+91', autoComplete: 'tel' },
-  { name: 'email', label: 'Email', type: 'email', placeholder: 'name@email.com', autoComplete: 'email' },
-  { name: 'class', label: 'Seeking admission to', prompt: 'Select class', options: ['Class IV–V', 'Class VI–VIII', 'Class IX', 'Class XI'] },
-  { name: 'state', label: 'State / Country', prompt: 'Select', options: ['Uttarakhand', 'Delhi NCR', 'Uttar Pradesh', 'Outside India'] },
+  {
+    name: "parent",
+    label: "Parent’s name",
+    placeholder: "Full name",
+    autoComplete: "name",
+  },
+  {
+    name: "mobile",
+    label: "Mobile",
+    type: "tel",
+    placeholder: "+91",
+    autoComplete: "tel",
+  },
+  {
+    name: "email",
+    label: "Email",
+    type: "email",
+    placeholder: "name@email.com",
+    autoComplete: "email",
+  },
+  {
+    name: "class",
+    label: "Seeking admission to",
+    prompt: "Select class",
+    options: [
+      "Class IV–V",
+      "Class VI–VIII",
+      "Class IX",
+      "Class X",
+      "Class XI",
+      "Class XII",
+    ],
+  },
+  {
+    name: "state",
+    label: "Where are you based?",
+    prompt: "Select location",
+    options: [
+      "Uttarakhand",
+      "Delhi NCR",
+      "Uttar Pradesh",
+      "Other state in India",
+      "Outside India",
+    ],
+  },
 ];
-const SCHOLAR = ['Boarding', 'Day scholar'];
 
-const Field = ({ field, prefix, className }) => {
-  const { name, label, prompt, options, ...input } = field;
-  return options ? (
-    <select name={name} aria-label={label} required defaultValue="" className={className}>
-      <option value="" disabled className="text-(--ink)">
-        {prefix ? `${label}: ${prompt}` : prompt}
-      </option>
-      {options.map((option) => (
-        <option key={option} className="text-(--ink)">
-          {option}
-        </option>
-      ))}
-    </select>
-  ) : (
-    <input {...input} name={name} aria-label={label} required className={className} />
-  );
-};
+/* `changeColor` is the light-on-red version used in the first form */
+const EnquiryForm = ({ changeColor = false, className = "" }) => {
+  const [status, setStatus] = useState("");
 
-/* No form endpoint exists yet, so never report a submission as sent */
-const useEnquiry = () => {
-  const [status, setStatus] = useState('');
+  /* No form endpoint exists yet, so never report a submission as sent */
   const onSubmit = (event) => {
     event.preventDefault();
-    setStatus('This enquiry form is not connected yet. Please contact admissions using WhatsApp.');
+    setStatus(
+      "This enquiry form is not connected yet. Please contact admissions using WhatsApp.",
+    );
   };
-  return [status, onSubmit];
-};
 
-const FormFooter = ({ status, linkClass = '' }) => (
-  <>
-    <Text role="status" aria-live="polite" variant="small" className="font-semibold empty:hidden">
-      {status}
-    </Text>
-    <Text variant="small">
-      Or message us directly on{' '}
-      <a href={WHATSAPP} className={`underline underline-offset-3 ${linkClass}`}>
-        WhatsApp
-      </a>{' '}
-      at +91-9837983791
-    </Text>
-  </>
-);
+  const input = `mt-1.5 w-full min-w-0 appearance-auto border px-3.5 py-3 text-sm font-normal normal-case tracking-normal max-md:text-base ${
+    changeColor
+      ? "rounded border-white/35 bg-white/10! text-white placeholder:text-white/75"
+      : "border-ink/15 bg-white text-ink"
+  }`;
 
-const SUBMIT = `min-h-[52px] min-w-[252px] px-8 text-[11px] font-semibold uppercase tracking-[.1em] hover:opacity-90 max-[761px]:w-full ${NOTCH_IN}`;
-
-const PHONE = 'tel:+919837983791';
-const MAIL = 'mailto:info@tis.edu.in';
-const WHATSAPP = 'https://wa.me/919837983791';
-const ADDRESS = 'Dhoolkot, P.O. Selaqui, Chakrata Road, Dehradun – 248011, Uttarakhand';
-
-const CONTACTS = [
-  { icon: FiPhone, text: 'Admission Helpline No.:', link: '+91-9837983791', href: PHONE },
-  { icon: FiMail, link: 'info@tis.edu.in', href: MAIL },
-  { icon: FaWhatsapp, text: 'WhatsApp:', link: '+91-9837983791', href: WHATSAPP },
-  { icon: FiMapPin, text: ADDRESS },
-];
-
-const HeroEnquiry = () => {
-  const [status, onSubmit] = useEnquiry();
-  const input =
-    'w-full min-w-0 rounded border border-white/34 bg-white/10! px-[15px] py-3 text-[13.5px] text-white placeholder:text-white/75 max-[761px]:min-h-[46px] max-[761px]:text-base';
   return (
-    <section aria-label="Contact and enquiry" className={`${WRAP} mb-[clamp(30px,2.5vw,40px)] mt-4 max-[761px]:mb-8 max-[761px]:mt-3`}>
-      <div
-        data-reveal
-        className={`${REVEAL} grid -rotate-[.4deg] grid-cols-[360px_1fr] overflow-hidden rounded-md border-8 border-(--paper) bg-(--paper) shadow-[0_24px_60px_rgba(112,5,30,.2)] hover:rotate-0 max-[1051px]:grid-cols-1 max-[801px]:rotate-0 max-[761px]:border-[5px]`}
-      >
-        <div className="px-8 pb-8 pt-[38px] max-[761px]:px-[18px] max-[761px]:pb-5 max-[761px]:pt-[22px]">
-          <Text as="h3" variant="subtitle" className="mb-4 text-(--red)">
-            Contact Us.
-          </Text>
-          {CONTACTS.map(({ icon: Icon, text, link, href }) => (
-            <div key={text || link} className="flex gap-3 border-b border-[rgba(32,33,30,.1)] py-3.5 text-[14px] last:border-0">
-              <Icon aria-hidden="true" className="mt-0.5 size-[18px] shrink-0 text-(--red)" />
-              <Text>
-                {text}{' '}
-                {link && (
-                  <a href={href} className="font-semibold hover:text-(--red)">
-                    {link}
-                  </a>
-                )}
-              </Text>
-            </div>
-          ))}
-        </div>
-        <form onSubmit={onSubmit} className="bg-(--red) px-10 pb-8 pt-9 text-white max-[761px]:px-[18px] max-[761px]:pb-[22px] max-[761px]:pt-6">
-          <Text as="h3" variant="subtitle" className="mb-5 w-fit border-b-2 border-(--gold) pb-2 text-[34px]! max-[761px]:text-[26px]!">
-            Let’s Talk Admissions
-          </Text>
-          <div className="grid grid-cols-3 gap-3 max-[901px]:grid-cols-2 max-[761px]:grid-cols-1">
-            {FIELDS.map((field) => (
-              <Field key={field.name} field={field} prefix className={input} />
-            ))}
-            <select name="type" aria-label="Boarding or day scholar" required className={input}>
-              {SCHOLAR.map((option) => (
-                <option key={option} className="text-(--ink)">
+    <form
+      onSubmit={onSubmit}
+      className={`grid grid-cols-2 gap-x-3 gap-y-4 max-md:grid-cols-1 ${className}`}
+    >
+      {FIELDS.map(({ name, label, prompt, options, ...rest }) => (
+        <label
+          key={name}
+          className={`block ${name === "email" ? "md:col-span-2" : ""} ${
+            changeColor
+              ? "text-[13px] font-medium"
+              : "text-xs uppercase tracking-widest text-primary"
+          }`}
+        >
+          {label}
+          {options ? (
+            <select name={name} required defaultValue="" className={input}>
+              <option value="" disabled className="text-ink">
+                {prompt}
+              </option>
+              {options.map((option) => (
+                <option key={option} className="text-ink">
                   {option}
                 </option>
               ))}
             </select>
+          ) : (
+            <input name={name} required className={input} {...rest} />
+          )}
+        </label>
+      ))}
+      <label
+        className={`flex items-start gap-2.5 text-xs md:col-span-2 ${changeColor ? "" : "text-primary"}`}
+      >
+        <input
+          type="checkbox"
+          name="consent"
+          value="yes"
+          required
+          className="mt-0.5 accent-gold"
+        />
+        I agree to be contacted by the TIS admissions team regarding this
+        enquiry.
+      </label>
+      <Button
+        type="submit"
+        variant={changeColor ? "white" : "red"}
+        className={`min-h-13 md:col-span-2 max-md:w-full ${changeColor ? "min-w-63 justify-self-center" : "w-full"}`}
+      >
+        Request a call back
+      </Button>
+      <Text
+        role="status"
+        variant="S14_20"
+        className="text-inherit! empty:hidden md:col-span-2"
+      >
+        {status}
+      </Text>
+      <Text
+        variant="R12_16"
+        className={`md:col-span-2 max-md:text-center ${changeColor ? "text-white!" : "text-primary!"}`}
+      >
+        Or message us directly on{" "}
+        <a href={WHATSAPP} className="underline underline-offset-3">
+          WhatsApp
+        </a>{" "}
+        at +91-9837983791
+      </Text>
+    </form>
+  );
+};
+
+const CONTACTS = [
+  {
+    icon: FiPhone,
+    label: "Admissions helpline",
+    text: "+91-9837983791",
+    href: PHONE,
+  },
+  { icon: FiMail, label: "Email", text: "info@tis.edu.in", href: MAIL },
+  { icon: FiMapPin, label: "Visit", text: ADDRESS },
+];
+
+const CONTACT_BUTTON =
+  "flex-1 rounded-xs border border-primary px-2 py-3 text-[11px] font-semibold max-md:text-xs";
+
+const HeroEnquiry = () => {
+  const [open, setOpen] = useState(false); // phones only: the form starts folded
+  return (
+    <section id="contact" aria-label="Contact and enquiry">
+      <Container className="max-md:px-2.5!">
+        <Reveal className="grid grid-cols-[360px_1fr] overflow-hidden rounded-md border-8 border-paper bg-paper shadow-[0_28px_65px_rgba(112,5,30,.22)] max-lg:grid-cols-1 max-md:border-[5px]">
+          <div className="p-8 max-md:px-4 max-md:py-5 max-md:text-center">
+            <Text
+              as="h3"
+              variant="R32_40"
+              color="primary"
+              className="mb-5 uppercase max-md:mb-4 max-md:text-[27px]!"
+            >
+              Contact Us.
+            </Text>
+            {CONTACTS.map(({ icon: Icon, label, text, href }) => {
+              const Value = href ? "a" : "span";
+              return (
+                <div key={label} className="mb-4 flex gap-3.5 max-md:block">
+                  <Icon
+                    aria-hidden="true"
+                    className="mt-0.5 size-4.5 shrink-0 text-primary max-md:hidden"
+                  />
+                  <div className="text-[13px] leading-normal">
+                    <span
+                      className={`max-md:block max-md:text-[11px] max-md:uppercase max-md:tracking-widest max-md:text-muted ${href === PHONE ? "" : "md:sr-only"}`}
+                    >
+                      {label}
+                      <span className="max-md:hidden">: </span>
+                    </span>
+                    <Value
+                      href={href}
+                      className={`max-md:mx-auto max-md:block max-md:max-w-65 max-md:font-serif max-md:text-primary ${href ? "hover:text-primary max-md:text-[22px]" : "max-md:text-base"}`}
+                    >
+                      {text}
+                    </Value>
+                  </div>
+                </div>
+              );
+            })}
+            <div className="mt-6 flex gap-2.5 max-md:mt-5">
+              <LinkButton
+                href={PHONE}
+                className={`bg-primary text-white hover:bg-dark-red ${CONTACT_BUTTON}`}
+              >
+                Call Admissions
+              </LinkButton>
+              <LinkButton
+                href={WHATSAPP}
+                target="_blank"
+                className={`text-primary hover:bg-cream ${CONTACT_BUTTON}`}
+              >
+                Chat on WhatsApp
+              </LinkButton>
+            </div>
           </div>
-          <label className="my-4 flex items-start gap-2.5 text-xs leading-normal">
-            <input type="checkbox" name="consent" value="yes" required className="mt-0.5 accent-(--gold)" />I agree to receive information regarding my submitted application by signing up on Tulas International School, Dehradun
-          </label>
-          <div className="flex flex-col items-start gap-3">
-            <Button type="submit" className={`bg-(--paper) text-(--red) ${SUBMIT}`}>
-              Request a call back ↗
-            </Button>
-            <FormFooter status={status} />
+
+          <div className="bg-primary px-10 py-8 text-white max-md:p-0">
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls="contact-form"
+              onClick={() => setOpen(!open)}
+              className="relative w-full py-3.5 text-lg font-medium md:hidden"
+            >
+              Enquire Now
+              <span aria-hidden="true" className="absolute right-5">
+                {open ? "−" : "+"}
+              </span>
+            </button>
+            <div
+              id="contact-form"
+              className={`max-md:px-4 max-md:pb-6 ${open ? "" : "max-md:hidden"}`}
+            >
+              <Text
+                as="h3"
+                variant="R32_40"
+                color="white"
+                className="mx-auto mb-6 w-fit uppercase tracking-[.04em]! after:mx-auto after:mt-1.5 after:block after:h-0.5 after:w-3/5 after:bg-gold max-md:text-center"
+              >
+                Let’s Talk Admissions
+              </Text>
+              <EnquiryForm changeColor />
+            </div>
           </div>
-        </form>
-      </div>
+        </Reveal>
+      </Container>
     </section>
   );
 };
 
 /* --------------------------------- welcome -------------------------------- */
 
-const WELCOME_ART = '/home-new/welcome-campus-watercolor.webp';
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const ease = (k) => 1 - (1 - k) ** 3;
 
+/* Campus painting revealed through a growing, soft-edged wash as the section scrolls in */
 const Welcome = () => {
-  const runway = useRef(null);
+  const id = useId().replace(/:/g, "");
   const section = useRef(null);
-  const art = useRef(null);
-  const splash = useRef(null);
-  const mini = useRef(null);
-  const smooth = useRef(0);
+  const circle = useRef(null);
 
-  useScrollFrame(() => {
-    const run = runway.current;
-    if (!run) return false;
-    const vh = window.innerHeight;
-    const phone = isPhone();
-    run.style.height = window.innerWidth >= 901 ? `${section.current.offsetHeight + vh * 0.08}px` : '';
+  useEffect(() => {
+    const el = section.current;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
 
-    const top = run.getBoundingClientRect().top;
-    const span = phone ? vh * 0.96 - vh * 0.02 : vh * 0.96 - 92 + vh * 0.08 * 0.92;
-    const target = clamp((vh * 0.96 - top) / span);
-    const reduce = reducedMotion();
-    smooth.current = reduce ? 1 : smooth.current + (target - smooth.current) * 0.06;
-    if (Math.abs(target - smooth.current) < 0.001) smooth.current = reduce ? 1 : target;
-    const p = smooth.current;
-    const part = (from, to) => ease(clamp((p - from) / (to - from)));
+    const paint = () => {
+      frame = 0;
+      const { top, height } = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const end = Math.max(90, vh - height);
+      const p = reduce.matches ? 1 : clamp((vh - top) / (vh - end));
 
-    section.current.querySelectorAll('[data-drop]').forEach((el) => {
-      const [from, to] = el.dataset.drop.split(',').map(Number);
-      const k = clamp((p - from) / (to - from));
-      const e = ease(k);
-      el.style.opacity = Math.min(1, k * 4);
-      el.style.translate = `0 ${-28 * (1 - e)}px`;
-      el.style.rotate = `${-0.8 * (1 - e)}deg`;
-    });
-    section.current.querySelector('[data-phrase]').toggleAttribute('data-on', p > 0.19);
-    section.current.querySelector('[data-link]').toggleAttribute('data-on', p > 0.47);
-
-    const box = art.current;
-    if (window.innerWidth > 900) {
-      const left = box.parentElement.getBoundingClientRect().left;
-      box.style.width = `${Math.max(300, (window.innerWidth - left) * 1.16 + window.innerWidth * 0.035)}px`;
-    } else box.style.removeProperty('width');
-    box.style.translate = `0 ${-p * (phone ? 54 : 118)}px`;
-    box.style.scale = String(1.015 + p * (phone ? 0.022 : 0.035));
-    splash.current.reveal(reduce ? 1 : part(0.06, 0.8));
-    mini.current.reveal(reduce ? 1 : part(0.22, 0.78));
-    return Math.abs(target - p) >= 0.001;
-  });
+      circle.current.setAttribute("r", String(1440 * p ** 1.22));
+      el.querySelectorAll("[data-drop]").forEach((item) => {
+        const [from, to] = item.dataset.drop.split(",").map(Number);
+        const k = clamp((p - from) / (to - from));
+        item.style.opacity = Math.min(1, k * 4);
+        item.style.translate = `0 ${-28 * (1 - ease(k))}px`;
+      });
+    };
+    const schedule = () => {
+      frame ||= requestAnimationFrame(paint);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
 
   return (
-    <div ref={runway} id="welcome">
-      <section
-        ref={section}
-        className="overflow-x-clip pb-5 pt-[clamp(28px,2.5vw,38px)] min-[901px]:sticky min-[901px]:top-[92px] min-[901px]:pt-[clamp(0px,.7vw,10px)] max-[901px]:pb-3.5 max-[761px]:pb-[26px] max-[761px]:pt-[clamp(76px,18vw,92px)]"
+    <section ref={section} id="welcome">
+      <Container
+        variant="padding2"
+        className="relative flex min-h-170 items-center max-lg:min-h-0 max-lg:flex-col max-lg:gap-6"
       >
-        <div className={`${WRAP} relative grid grid-cols-[46%_1fr] [grid-template-areas:'title_title''copy_art'] max-[761px]:block max-[761px]:text-center`}>
-          <header className="[grid-area:title]">
-            <Text variant="subtitle" data-drop="0,0.32" className="text-[clamp(24px,2.45vw,46px)]! text-(--red)">
-              Welcome to
-            </Text>
-            <Text as="h2" variant="title" data-drop="0.03,0.38" className="text-[clamp(30px,3.2vw,60px)]! tracking-[.05em]! text-(--red)">
-              Tulas International School
-            </Text>
-          </header>
-          <div className="relative z-[2] mt-6 [grid-area:copy]">
-            <Text data-drop="0.1,0.46" className="text-[clamp(15px,1.18vw,22px)] leading-[1.45]">
-              <span data-phrase className="border-b-2 border-transparent font-semibold transition-colors duration-500 data-on:border-(--gold)">
-                The Modern Gurukul
-              </span>
-              , where timeless Indian values meet modern learning, and every child is encouraged to think independently, discover their strengths and grow with confidence. Since 2013, students from Classes IV to XII have learned and lived together on our campus in the foothills of Dehradun.
-            </Text>
-            <LinkButton
-              data-link
-              href={`${SITE}/about-tis/about-management/`}
-              className="mt-6 translate-y-2 border-b-2 border-(--red) pb-1 text-sm font-semibold opacity-0 data-on:translate-y-0 data-on:opacity-100"
-              useImage="right"
-            >
-              Meet the School Leadership
-            </LinkButton>
-          </div>
-          <div className="relative [grid-area:art]">
-            <div ref={art} className="-ml-[6.5vw] -mt-[6vw] w-[min(72vw,1500px)] max-[761px]:-ml-[10%] max-[761px]:mt-0 max-[761px]:w-[min(120%,500px)]">
-              <Splash ref={splash} image={WELCOME_ART} width={1058} height={599} freq="0.02 0.026" seed={7} scale={55} radius={700} className="block h-auto w-full" />
-            </div>
-          </div>
-          <div className="pointer-events-none absolute left-[calc(50%-50vw)] top-[clamp(444px,35vw,530px)] w-[clamp(300px,36vw,560px)] max-[761px]:hidden">
-            <Splash ref={mini} image={WELCOME_ART} width={1058} height={599} freq="0.023 0.029" seed={11} scale={58} radius={700} className="block h-auto w-full opacity-60" />
-          </div>
+        <div className="relative z-2 max-w-200 lg:pl-12 max-lg:text-center">
+          <Text
+            variant="R32_40"
+            color="primary"
+            data-drop="0,0.32"
+            className="font-serif uppercase tracking-[.07em]! max-md:text-[19px]! max-md:leading-6!"
+          >
+            Welcome to
+          </Text>
+          <Text
+            as="h2"
+            variant="R56_64"
+            color="dark-red"
+            data-drop="0.03,0.38"
+            className="uppercase tracking-[.02em]! xl:whitespace-nowrap! max-md:text-[30px]! max-md:leading-9!"
+          >
+            Tulas International School
+          </Text>
+          <Text
+            variant="M16_24"
+            weight="regular"
+            data-drop="0.1,0.46"
+            className="mt-10 md:text-lg! md:leading-8! max-md:mt-3"
+          >
+            <strong className="border-b border-gold font-semibold max-md:mx-auto max-md:mb-1 max-md:block max-md:w-fit">
+              Education extends beyond the classroom.
+            </strong>{" "}
+            Since 2013, students in Classes IV–XII have learned and lived
+            together at Tulas International School in Dehradun, combining
+            academic study with the responsibilities, friendships and
+            experiences of residential school life.
+          </Text>
+          <LinkButton
+            href="/about-tis/about-management/"
+            useImage="right"
+            className="mt-12 border-b-2 border-primary pb-2 text-[17px] hover:text-primary max-md:mt-5 max-md:text-[15px]"
+          >
+            Meet the School Leadership
+          </LinkButton>
         </div>
-      </section>
-    </div>
+        <svg
+          viewBox="0 0 1058 599"
+          role="img"
+          aria-label="Watercolour illustration of the Tulas International School campus and sports grounds"
+          className="h-auto lg:absolute lg:right-6 lg:top-1/2 lg:w-[80%] lg:max-w-350 lg:-translate-y-1/2 lg:mask-[linear-gradient(90deg,transparent,rgba(0,0,0,.16)_28%,rgba(0,0,0,.36)_43%,#000_72%)] max-lg:w-[112%] max-lg:max-w-182"
+        >
+          <defs>
+            <radialGradient id={`wash${id}`}>
+              <stop offset=".6" stopColor="#fff" />
+              <stop offset=".83" stopColor="#fff" stopOpacity=".38" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+            <mask id={`mask${id}`}>
+              <circle
+                ref={circle}
+                cx="529"
+                cy="299"
+                r="0"
+                fill={`url(#wash${id})`}
+              />
+            </mask>
+          </defs>
+          <image
+            href="/home-new/welcome-campus.webp"
+            width="1058"
+            height="599"
+            mask={`url(#mask${id})`}
+          />
+        </svg>
+      </Container>
+    </section>
   );
 };
 
 /* -------------------------------- rankings -------------------------------- */
 
-const INDIA_TODAY = { logo: '/home-new/india-today-logo.png', brand: 'India Today' };
+const AWARDS_URL = "/about-tis/awards-achievements/";
+const INDIA_TODAY = ["india-today-logo", "India Today"];
+const OUTLOOK = ["outlook-logo", "Outlook"];
 const RANKINGS = [
-  { rank: 4, place: 'In India', ...INDIA_TODAY },
-  { rank: 1, place: 'In North India', logo: '/home-new/outlook-logo.png', brand: 'Outlook' },
-  { rank: 2, place: 'In Uttarakhand', ...INDIA_TODAY },
-  { rank: 1, place: 'In Dehradun', ...INDIA_TODAY },
+  [4, "In India", INDIA_TODAY],
+  [1, "In North India", OUTLOOK],
+  [2, "In Uttarakhand", INDIA_TODAY],
+  [1, "In Dehradun", INDIA_TODAY],
 ];
 
 const Rankings = () => (
-  <section aria-label="Tulas International School rankings" className="relative isolate overflow-hidden pb-[clamp(34px,4.2vw,58px)] pt-[clamp(18px,1.5vw,24px)] text-center max-[761px]:pb-8">
-    <span aria-hidden="true" className="absolute left-1/2 top-0 -z-10 h-full w-[min(1100px,110vw)] animate-hn-blob rounded-full bg-[radial-gradient(closest-side,rgba(169,8,45,.09),transparent)] motion-reduce:animate-none" />
-    <div className={WRAP}>
-      <Text as="h2" variant="title" data-reveal className={`${REVEAL} text-[clamp(24px,2.55vw,39px)]! tracking-[.05em]! text-(--red) max-[761px]:text-[clamp(30px,8.2vw,36px)]!`}>
-        Among India’s <em>Top Boarding Schools.</em>
-      </Text>
-      <div className="mt-6 grid grid-cols-4 gap-y-8 max-[921px]:grid-cols-2">
-        {RANKINGS.map((item) => (
-          <article key={item.place} data-reveal aria-label={`Number ${item.rank} ${item.place.replace('In', 'in')}, ${item.brand} ranking`} className={`${REVEAL} group flex flex-col items-center`}>
-            <div className="relative aspect-square w-[clamp(154px,14.8vw,192px)] max-[921px]:w-[clamp(142px,22vw,178px)] max-[481px]:w-[clamp(118px,38vw,150px)]">
-              <Image src="/home-new/tis-ranking-laurel.svg" alt="" aria-hidden="true" fill className="object-contain" />
-              <span className="absolute inset-x-0 top-[23%] text-[11px] font-semibold uppercase tracking-[.1em] text-(--red)">Ranked</span>
-              <Text as="strong" variant="display" className="absolute inset-0 grid place-items-center text-[clamp(46px,5.2vw,70px)]! font-normal text-(--red)">
-                #{item.rank}
-              </Text>
+  <section
+    aria-label="Tulas International School rankings"
+    className="bg-charcoal text-paper"
+  >
+    <Container variant="padding2" className="text-center">
+      <Reveal
+        as={SecHeader}
+        useCenter
+        removeBr
+        changeColor
+        title="Among India’s"
+        highlight="Top Boarding Schools."
+      />
+      <div className="mt-10 grid grid-cols-4 gap-y-7 max-lg:grid-cols-2 max-md:mt-7">
+        {RANKINGS.map(([rank, place, [logo, brand]]) => (
+          <Reveal
+            as="article"
+            key={place}
+            aria-label={`Number ${rank} ${place}, ${brand} ranking`}
+            className="flex flex-col items-center"
+          >
+            <div className="relative grid size-48 place-items-center max-md:size-37">
+              <Image
+                src="/home-new/ranking-laurel.webp"
+                alt=""
+                fill
+                sizes="192px"
+                className="object-contain"
+              />
+              <div className="relative -mt-2">
+                <span className="block text-[11px] font-semibold uppercase tracking-[.17em] text-gold max-md:text-[10px]">
+                  Ranked
+                </span>
+                <Text
+                  as="strong"
+                  variant="B63_67"
+                  weight="regular"
+                  color="paper"
+                  className="font-serif tracking-tighter!"
+                >
+                  #{rank}
+                </Text>
+              </div>
             </div>
-            <Text as="h3" variant="cardTitle" className="mt-2 text-[clamp(18px,1.55vw,23px)]! uppercase">
-              {item.place}
+            <Text
+              as="h3"
+              variant="B24_28"
+              weight="regular"
+              color="paper"
+              className="uppercase max-md:text-[17px]! max-md:leading-6!"
+            >
+              {place}
             </Text>
-            <Image src={item.logo} alt={item.brand} width={156} height={34} className="mt-2 h-[17px] w-[clamp(96px,7.7vw,120px)] object-contain" />
-            <i aria-hidden="true" className="mt-3 h-0.5 w-[35px] bg-(--gold) transition-all group-hover:w-[58px] group-hover:bg-(--red)" />
-          </article>
+            <span className="relative mt-2.5 h-7 w-33 rounded-xs bg-paper max-md:h-6 max-md:w-27">
+              <Image
+                src={`/home-new/logos/${logo}.webp`}
+                alt={brand}
+                fill
+                sizes="132px"
+                className="object-contain px-3 py-1.5"
+              />
+            </span>
+            <span aria-hidden="true" className="mt-3 h-0.5 w-9 bg-gold" />
+          </Reveal>
         ))}
       </div>
-    </div>
+      <Link
+        href={AWARDS_URL}
+        className="mt-8 inline-block text-xs font-medium text-gold underline underline-offset-4"
+      >
+        View awards and ranking details
+      </Link>
+    </Container>
   </section>
 );
 
-/* ------------------------------- difference ------------------------------- */
+/* -------------------------------- 14 things ------------------------------- */
 
-const IMG = (name) => `/home-new/${name}.webp`;
-/* [stat, stat label, tag, image, title, lead, copy, cta, href] */
 const FEATURES = [
-  ['24×7', 'Residential Support', 'Boarding Life', IMG('boarding-life'), 'Boarding Life', 'Grow in independence, with people looking out for you.', 'Separate boarding houses, residential mentors and structured routines help students feel supported.', 'See a day at TIS', '#day'],
-  ['24×7', 'Medical Care', '24/7 Medical Care', UNSPLASH('photo-1555854877-bab0e564b8d5'), 'Wellbeing & Medical Care', 'Support beyond the classroom.', 'Mentor–mentee guidance, counselling and round-the-clock medical assistance help students navigate everyday challenges.', 'Explore medical care', `${SITE}/boarding-life/facilities/`],
-  ['6:1', 'Student–Teacher Ratio', '6:1 Ratio', IMG('feature-02-classroom'), 'Personal Attention', 'Known as an individual. Guided to grow.', 'A 6:1 student–teacher ratio supports closer guidance and individual attention.', 'Discover our approach', `${SITE}/boarding-life/our-house-system/`],
-  ['CBSE', 'Curriculum', 'CBSE Curriculum', IMG('academics-lab'), 'Academics', 'Learn by doing. Understand by exploring.', 'Project-based, art-integrated and experiential learning brings the CBSE curriculum to life.', 'Explore the curriculum', `${SITE}/academics/affilation/`],
-  ['22 Acres', 'Pollution-Free Campus', '22-Acre Campus', IMG('feature-01-campus'), 'Campus', 'Room to explore. Space to grow.', 'A 22-acre campus in the Doon Valley gives students room to learn, play and discover.', 'Explore the campus', '#tour'],
-  ['16+', 'Sports', '16+ Sports', UNSPLASH('photo-1551958219-acbc608c6377'), 'Sports', '16+ sports. More ways to find your game.', 'From football and swimming to tennis, students can build skills, discipline and teamwork.', 'Explore sports', `${SITE}/beyond-academics/sports/`],
-  ['OLYMPIADS', 'Competitive Preparation', 'Olympiads & Exam Prep', IMG('feature-04-study-preparation'), 'Academic Enrichment', 'Go beyond the syllabus.', 'Olympiads and competitive-exam preparation help students pursue their academic ambitions.', 'Explore academic opportunities', `${SITE}/academics/pedagogy/`],
-  ['INNOVATE', 'Build & Experiment', 'Innovation & Clubs', '', 'Innovation & Clubs', 'Turn curiosity into creation.', 'Digital workstations, clubs and hands-on projects give students space to experiment, build and solve problems.', 'Visit the tinkering lab', `${SITE}/awadh-tinkering-lab/`],
-  ['25,000+', 'Books', 'Library & Reading', '', 'Library', '25,000+ books. Countless worlds to explore.', 'A welcoming space to discover ideas, build reading habits and follow curiosity.', 'Explore publications', `${SITE}/academics/publications/`],
-  ['MUSIC + ARTS', '', 'Music & Dance', '', 'Music & Dance', 'Find your rhythm. Find your voice.', 'Music, singing and dance invite students to explore performance and creative expression.', 'Discover clubs & societies', `${SITE}/beyond-academics/clubs-and-societies/`],
-  ['CREATE', 'Make It Happen', 'Arts & Creativity', '', 'Arts & Creativity', 'Make something only you could imagine.', 'Art, craft and creative pursuits turn ideas into something tangible.', 'Explore celebrations', `${SITE}/events/celebrations/`],
-  ['BEYOND THE USUAL', '', 'Specialist Sports', '', 'Distinctive Sports', 'Try something beyond the ordinary.', 'Horse riding and a dedicated shooting range extend the sporting experience.', 'View sports achievements', `${SITE}/about-tis/awards-achievements/`],
-  ['5 MEALS', 'Every Day', '5 Vegetarian Meals', IMG('feature-05-dining'), 'Nutrition', 'Five meals. Fuel for the whole day.', 'Five vegetarian meals help keep students nourished through classes, activities and boarding life.', 'Explore dining', `${SITE}/boarding-life/food-and-nutrition/`],
-  ['RASTAA', 'Career Counselling', 'Career Guidance', IMG('feature-03-career-guidance'), 'Future Pathways', 'Make choices with a clearer sense of direction.', 'Career counselling helps students explore interests, careers and higher-education options in India and abroad.', 'Explore career guidance', `${SITE}/academics/career-counselling/`],
+  {
+    image: "boarding-life",
+    alt: "Boarding students sharing a cheerful moment together",
+    title: "Boarding Life",
+    stat: "24×7",
+    label: "Residential Care",
+    details:
+      "Separate houses, mentors and routines help students feel at home.",
+    cta: "See a day at TIS",
+    href: "#day",
+  },
+  {
+    image: "campus",
+    alt: "Aerial view of the TIS campus and sports courts",
+    title: "Campus",
+    stat: "22 Acres",
+    label: "Campus in Dehradun",
+    details:
+      "Our 22-acre Doon Valley campus offers room to learn, play and explore.",
+    cta: "Ask about a tour",
+    href: "#tour",
+  },
+  {
+    image: "academics",
+    alt: "Students working together during a science lesson",
+    title: "Academics",
+    stat: "CBSE",
+    label: "Curriculum",
+    details: "Projects, art and hands-on learning bring CBSE to life.",
+    cta: "View CBSE affiliation",
+    href: "/academics/affilation/",
+  },
+  {
+    image: "personal-attention",
+    alt: "Teacher providing individual guidance to a student",
+    title: "Personal Attention",
+    stat: "6:1",
+    label: "Student–Teacher Ratio",
+    details: "A 6:1 student–teacher ratio supports individual guidance.",
+    cta: "Our house system",
+    href: "/boarding-life/our-house-system/",
+  },
+  {
+    image: "academic-enrichment",
+    alt: "Teacher guiding a student in a practical science session",
+    title: "Academic Enrichment",
+    stat: "OLYMPIADS",
+    label: "& Exam Preparation",
+    details:
+      "Olympiads and exam preparation help students challenge themselves.",
+    cta: "Our teaching approach",
+    href: "/academics/pedagogy/",
+  },
+  {
+    image: "future-pathways",
+    alt: "Student discussing study and career options with a counsellor",
+    title: "Future Pathways",
+    stat: "RASTAA",
+    label: "Career Counselling",
+    details:
+      "RASTAA counselling helps students explore careers and study options.",
+    cta: "Career counselling",
+    href: "/academics/career-counselling/",
+  },
+  {
+    image: "nutrition",
+    alt: "Students enjoying lunch together",
+    title: "Nutrition",
+    stat: "5 MEALS",
+    label: "Every Day",
+    details:
+      "Five vegetarian meals keep students nourished throughout the day.",
+    cta: "Food & nutrition",
+    href: "/boarding-life/food-and-nutrition/",
+  },
+  {
+    image: "sports",
+    alt: "A student playing volleyball on campus",
+    title: "Sports",
+    stat: "16+",
+    label: "Sports",
+    details: "Football, swimming and tennis build skills and teamwork.",
+    cta: "Explore sports",
+    href: "/beyond-academics/sports/",
+  },
+  {
+    image: "health-and-wellness",
+    alt: "A student practising yoga on the school grounds",
+    title: "Health & Wellness",
+    stat: "GYM & YOGA",
+    details:
+      "Gym sessions and yoga help students build fitness, balance and healthy habits.",
+    cta: "Explore facilities",
+    href: "/boarding-life/facilities/",
+  },
+  {
+    image: "medical-attention",
+    alt: "School medical staff attending to a student",
+    position: "49% 48%",
+    filter: "brightness(.95) contrast(.85) saturate(.78) sepia(.07)",
+    title: "Medical Attention",
+    stat: "24×7",
+    label: "Medical Care",
+    details:
+      "Mentors, counselling and on-campus medical care offer daily support.",
+    cta: "Explore medical care",
+    href: "/boarding-life/facilities/",
+  },
+  {
+    image: "innovation-and-clubs",
+    alt: "Student working on robotics and electronics projects",
+    title: "Innovation & Clubs",
+    stat: "HANDS-ON",
+    label: "Projects & Clubs",
+    details: "Clubs and hands-on projects inspire creative problem-solving.",
+    cta: "Visit the tinkering lab",
+    href: "/awadh-tinkering-lab/",
+  },
+  {
+    image: "library",
+    alt: "Student reading at a library study table",
+    title: "Library",
+    stat: "25,000+",
+    label: "Books",
+    details: "A welcoming library encourages reading and curiosity.",
+    cta: "Explore publications",
+    href: "/academics/publications/",
+  },
+  {
+    image: "music-and-dance",
+    alt: "Boarding students singing together with guitars",
+    title: "Music & Dance",
+    stat: "MUSIC + ARTS",
+    details: "Music, singing and dance inspire creative expression.",
+    cta: "Discover clubs & societies",
+    href: "/beyond-academics/clubs-and-societies/",
+  },
+  {
+    image: "arts-and-creativity",
+    alt: "Students creating pottery together",
+    title: "Arts & Creativity",
+    stat: "CREATE",
+    label: "Ideas Come to Life",
+    details: "Art and craft turn ideas into work students are proud of.",
+    cta: "Explore celebrations",
+    href: "/events/celebrations/",
+  },
 ];
 
-const Feature = ({ data, index }) => {
-  const [stat, label, , image, title, lead, copy, cta, href] = data;
-  const n = index + 1;
-  const flip = n % 2 === 0;
-  const [width, aspect] =
-    n === 5
-      ? ['min-[761px]:max-w-[1160px]', 'min-[761px]:aspect-[16/10]']
-      : [
-          ['min-[761px]:max-w-[1180px]', 'min-[761px]:aspect-[16/10]'],
-          ['min-[761px]:max-w-[1100px]', 'min-[761px]:aspect-[5/4]'],
-          ['min-[761px]:max-w-[1060px]', 'min-[761px]:aspect-[4/5]'],
-        ][n % 3];
-  const cols = n === 5 ? 'min-[761px]:grid-cols-[1.12fr_.88fr]' : flip ? 'min-[761px]:grid-cols-[.88fr_1.02fr]' : 'min-[761px]:grid-cols-[1.02fr_.88fr]';
-  const side = n % 4 === 0 ? 'min-[761px]:ml-auto min-[761px]:mr-[2%]' : n % 5 === 0 ? 'min-[761px]:ml-[2%]' : 'min-[761px]:mx-auto';
-  const offset = ['max-[761px]:translate-y-[13px]!', 'max-[761px]:translate-y-[5px]!', 'max-[761px]:translate-y-[19px]!', 'max-[761px]:translate-y-0!'][n % 4];
-  const size = stat.length <= 4 ? 'text-[clamp(24px,2.15vw,31px)]!' : stat.length <= 8 ? 'text-[clamp(17px,1.6vw,22px)]!' : 'text-[clamp(11px,1.05vw,14px)]!';
+const Difference = () => (
+  <section id="difference">
+    <Container variant="padding2">
+      <Reveal
+        as={SecHeader}
+        useCenter
+        title="14 Things You’ll Find at"
+        highlight="Tulas International School."
+        highlightClassName="normal-case text-[.85em] text-primary"
+        className="mb-6 max-md:mb-1"
+      />
+      <Carousel label="School features">
+        {FEATURES.map((data, index) => (
+          <ThingFeature key={data.title} data={data} index={index} />
+        ))}
+      </Carousel>
+    </Container>
+  </section>
+);
 
-  return (
-    <article
-      data-reveal
-      data-feature
-      className={`${REVEAL} ${width} ${cols} ${side} ${offset} mb-[clamp(48px,6vw,82px)] grid items-center gap-[clamp(24px,4vw,58px)] max-[761px]:mb-0 max-[761px]:w-[clamp(220px,58vw,255px)] max-[761px]:shrink-0 max-[761px]:grid-cols-1 max-[761px]:content-start max-[761px]:gap-3 max-[761px]:text-center max-[761px]:opacity-100!`}
-    >
-      <div className={`relative ${flip ? 'min-[761px]:order-2' : ''}`}>
-        <ImageSlot
-          id={`find-${String(n).padStart(2, '0')}`}
-          src={image}
-          className={`${aspect} max-[761px]:h-[clamp(138px,22svh,208px)] ${flip ? 'rotate-[.6deg] max-[761px]:rotate-[1.6deg]' : '-rotate-[.6deg] max-[761px]:-rotate-[1.8deg]'} ${SHADOW}`}
-        />
-        <div
-          className={`pointer-events-none absolute right-3 top-0 flex h-[clamp(136px,12.6vw,160px)] w-[clamp(96px,9.2vw,122px)] flex-col items-center justify-center gap-1.5 px-2 pb-5 text-center [clip-path:polygon(0_0,100%_0,100%_100%,50%_86%,0_100%)] max-[761px]:right-[5px] max-[761px]:h-[120px] max-[761px]:w-[86px] ${
-            flip ? 'bg-(--red) text-[#fff3d7]' : 'bg-[#fff3d7] text-[#25211d]'
-          }`}
-        >
-          <Text as="strong" variant="cardTitle" className={`font-normal uppercase ${size}`}>
-            {stat}
-          </Text>
-          {label && <span className="text-[clamp(10px,.9vw,12px)] leading-tight">{label}</span>}
-        </div>
-      </div>
-      <div className="flex flex-col items-center text-center">
-        <Text as="h3" variant="title" className="text-[clamp(30px,3.2vw,60px)]! text-(--red) max-[761px]:text-[clamp(24px,6.4vw,30px)]!">
-          <span className="mr-2 text-[.55em]">{String(n).padStart(2, '0')}.</span>
-          {title}
-        </Text>
-        <Text className="mt-3 whitespace-nowrap text-[clamp(14px,1.12vw,20px)] italic text-(--red) max-[761px]:whitespace-normal">{lead}</Text>
-        <Text className="mt-3 text-[clamp(15px,1.18vw,22px)] leading-[1.45] max-[761px]:text-sm">{copy}</Text>
-        <Cta href={href} aria-label={title} className="mt-6 max-[761px]:mt-3">
-          {cta} ↗
-        </Cta>
-      </div>
-    </article>
-  );
-};
+/* ------------------------------- a day at tis ----------------------------- */
 
-const Difference = () => {
-  const section = useRef(null);
-  const title = useRef(null);
-  const campus = useRef(null);
-  const splash = useRef(null);
-  const stage = useRef(null);
-  const track = useRef(null);
-  const touch = useRef(null);
-  const sectionTop = () => section.current.getBoundingClientRect().top + window.scrollY;
+const DAY = [
+  {
+    time: "06:00",
+    title: "Wake Up to a New Day",
+    image: "/home-new/day/wake-up-to-a-new-day.webp",
+    alt: "Students practising morning yoga outdoors",
+    details: "Morning routines, breakfast with housemates and a fresh start.",
+  },
+  {
+    time: "07:30",
+    title: "Learn by Asking Questions",
+    image: "/home-new/day/learn-by-asking-questions.webp",
+    alt: "Student standing to ask a question in class",
+    details:
+      "Lessons blend discussion, practical activities and ideas beyond textbooks.",
+  },
+  {
+    time: "16:00",
+    title: "Find What You Love",
+    image: "/home-new/day/find-what-you-love.webp",
+    alt: "Students learning photography with a mentor",
+    details: "Explore sports, clubs, music and the arts.",
+  },
+  {
+    time: "18:30",
+    title: "Study with Support",
+    image: "/home-new/features/academic-enrichment.webp",
+    alt: "Teacher guiding a student during a study session",
+    details: "Work on assignments and revision with teachers on hand.",
+  },
+  {
+    time: "21:00",
+    title: "Dinner, Friends and Downtime",
+    image: "/home-new/day/dinner-friends-and-downtime.webp",
+    alt: "Friends spending time together around a laptop in the evening",
+    details: "Share dinner, catch up with friends and wind down for the night.",
+  },
+];
 
-  useScrollFrame(() => {
-    const el = section.current;
-    if (!el) return;
-    const vh = window.innerHeight;
-    let p;
-    if (isPhone()) {
-      const max = track.current.scrollWidth - track.current.clientWidth;
-      el.style.height = `${stage.current.offsetHeight + max + 180}px`;
-      const x = clamp(window.scrollY - sectionTop(), 0, max);
-      track.current.style.translate = `${-x}px 0`;
-      p = max ? x / max : 1;
-      campus.current.style.translate = '';
-    } else {
-      el.style.height = '';
-      track.current.style.translate = '';
-      const lead = vh * 0.96 - title.current.getBoundingClientRect().top;
-      const rest = Math.max(0, el.getBoundingClientRect().bottom - vh * 0.96);
-      p = ease(clamp(lead / (lead + rest || 1)));
-      campus.current.style.translate = `0 ${Math.min(56, vh * 0.065) * p}px`;
-    }
-    splash.current.reveal(reducedMotion() ? 1 : clamp(p * 1.6));
-  });
-
-  return (
-    <section ref={section} id="difference" className="relative overflow-clip bg-(--paper) pb-[clamp(42px,4.5vw,68px)] pt-[clamp(88px,9vw,132px)] max-[761px]:pb-0 max-[761px]:pt-0">
-      <div ref={campus} className="pointer-events-none sticky top-[8vh] z-0 mx-auto -mb-[calc(min(94vw,1320px)*.677)] w-[min(94vw,1320px)] max-[761px]:top-[48svh] max-[761px]:-mb-[70.46vw] max-[761px]:-ml-[27.5vw] max-[761px]:w-[155vw] max-[761px]:opacity-90">
-        <Splash ref={splash} image="/home-new/tis-campus-parallax.png" width={1080} height={731} freq="0.02 0.026" seed={7} scale={55} radius={Math.hypot(1080, 731) * 0.62} className="block h-auto w-full" imageClass="opacity-[.38]" />
-      </div>
-      <div ref={stage} className="relative z-[1] max-[761px]:sticky max-[761px]:top-0 max-[761px]:h-svh max-[761px]:overflow-hidden max-[761px]:pb-[calc(98px+env(safe-area-inset-bottom,0px))] max-[761px]:pt-[clamp(112px,13svh,138px)]">
-        <header ref={title} data-reveal className={`${REVEAL} ${WRAP} mb-[clamp(78px,10vw,142px)] text-center max-[761px]:mb-4`}>
-          <Text as="h2" variant="display" className="uppercase text-(--red) max-[761px]:text-[clamp(22px,6.4vw,30px)]!">
-            14 Things You’ll Find at <em className="normal-case">Tulas International School.</em>
-          </Text>
-          <Text variant="lead" className="mt-3 text-(--muted)">
-            More than a school. A place to learn, explore and grow.
-          </Text>
-        </header>
-        <div
-          ref={track}
-          className={`${WRAP} max-[761px]:flex max-[761px]:w-full! max-[761px]:touch-pan-y max-[761px]:items-start max-[761px]:gap-[clamp(20px,5vw,28px)] max-[761px]:px-[12vw]`}
-          onTouchStart={(event) => (touch.current = event.touches[0])}
-          onTouchMove={(event) => {
-            const from = touch.current;
-            const to = event.touches[0];
-            if (!isPhone() || !from) return;
-            const dx = from.clientX - to.clientX;
-            if (Math.abs(dx) > Math.abs(from.clientY - to.clientY)) window.scrollBy({ top: dx, behavior: 'instant' });
-            touch.current = to;
-          }}
-          onFocus={(event) => {
-            const card = event.target.closest('[data-feature]');
-            if (isPhone() && card) window.scrollTo({ top: sectionTop() + card.offsetLeft - window.innerWidth * 0.12 });
-          }}
-        >
-          {FEATURES.map((data, index) => (
-            <Feature key={data[4]} data={data} index={index} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const DayAtTis = () => (
+  <section id="day" className="bg-charcoal">
+    <Container variant="padding2">
+      <Reveal
+        as={SecHeader}
+        useCenter
+        removeBr
+        changeColor
+        title="A Day at"
+        highlight="TIS"
+        para="From first light to lights out."
+        className="mb-3"
+      />
+      <Carousel changeColor label="A day at TIS">
+        {DAY.map((moment) => (
+          <DayCard key={moment.time} {...moment} />
+        ))}
+      </Carousel>
+    </Container>
+  </section>
+);
 
 /* ---------------------------------- film ---------------------------------- */
 
-const Film = () => (
-  <section id="film" className="pb-[clamp(64px,7vw,96px)] pt-[clamp(58px,5.5vw,82px)] text-center max-[761px]:bg-(--dark)">
-    <div className={WRAP}>
-      <Text as="h2" variant="title" data-reveal className={`${REVEAL} mb-8 text-[clamp(35px,4.5vw,66px)]! text-(--red) max-[761px]:text-(--paper)`}>
-        The school, in <em className="max-[761px]:text-(--gold)">fifty seconds.</em>
-      </Text>
-      <div
-        data-reveal
-        style={{ backgroundImage: `linear-gradient(135deg,rgba(32,33,30,.10),rgba(32,33,30,.25)),url("${UNSPLASH('photo-1523050854058-8df90110c9f1')}"),url("${WELCOME_ART}")` }}
-        className={`${REVEAL} relative grid aspect-[16/8.4] place-items-center overflow-hidden bg-cover bg-center max-[801px]:aspect-[4/3] max-[761px]:aspect-video ${SHADOW}`}
-      >
-        <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
-        <Button type="button" aria-label="Play the school film" className="relative! size-[clamp(64px,7vw,92px)] rounded-full bg-white pl-1 text-2xl text-(--red) hover:scale-105 hover:opacity-100 max-[761px]:bg-(--gold)">
-          ▶
-        </Button>
-        <Text variant="small" className="absolute bottom-4 right-5 uppercase tracking-[.14em] text-white">
-          Tulas International School
-        </Text>
-      </div>
-    </div>
-  </section>
-);
-
-/* ------------------------------- a day at TIS ----------------------------- */
-
-const DAY = [
-  ['06:00', 'Wake Up to a New Day', 'Morning routines, breakfast with housemates and a fresh start.', 'photo-1506126613408-eca07ce68773'],
-  ['07:30', 'Learn by Asking Questions', 'Lessons blend discussion, practical activities and ideas beyond textbooks.', 'photo-1509062522246-3755977927d7'],
-  ['16:00', 'Find What You Love', 'Explore sports, clubs, music and the arts.', 'photo-1526676037777-05a232554f77'],
-  ['18:30', 'Study with Support', 'Work on assignments and revision with teachers on hand.', 'photo-1434030216411-0b793f4b4173'],
-  ['21:00', 'Dinner, Friends and Downtime', 'Share dinner, catch up with friends and wind down for the night.', 'photo-1540420773420-3366772f4999'],
-];
-
-const DayAtTis = () => {
-  const [active, setActive] = useState(0);
-  const list = useRef(null);
-  const frame = useRef(null);
-
-  useScrollFrame(() => {
-    const line = isPhone() ? Math.max(window.innerHeight * 0.62, frame.current.getBoundingClientRect().bottom + 34) : window.innerHeight / 2;
-    const distances = [...list.current.children].map((el) => {
-      const box = el.getBoundingClientRect();
-      return Math.abs(box.top + box.height / 2 - line);
-    });
-    setActive(distances.indexOf(Math.min(...distances)));
-  });
-
-  const [time, , , photo] = DAY[active];
+const Film = () => {
+  const [playing, setPlaying] = useState(false);
   return (
-    <section id="day" className="pb-[clamp(72px,8.5vw,120px)] pt-[clamp(62px,6vw,92px)]">
-      <div className={WRAP}>
-        <Heading variant="display" title="A Day at TIS" intro="From first light to lights out." className="mb-10 max-[761px]:sticky max-[761px]:top-3 max-[761px]:z-[3] max-[761px]:-mx-4 max-[761px]:bg-[#fffdf8] max-[761px]:py-2 max-[761px]:text-center" />
-        <div className="grid grid-cols-[1.1fr_1fr] items-start gap-[6vw] max-[801px]:grid-cols-1 max-[761px]:block">
-          <div
-            ref={frame}
-            className={`sticky top-[105px] h-[calc(100vh-150px)] max-h-[650px] -rotate-[1.2deg] bg-(--paper) ${SHADOW} max-[761px]:top-[100px] max-[761px]:z-[2] max-[761px]:mx-auto max-[761px]:h-[clamp(220px,28svh,270px)] max-[761px]:w-[min(100%,430px)]`}
-          >
-            <div className="absolute inset-x-[18px] bottom-[86px] top-[18px] overflow-hidden max-[761px]:inset-x-2 max-[761px]:bottom-12 max-[761px]:top-2">
-              {DAY.map((item, i) => (
-                <span key={item[0]} aria-hidden="true" style={{ backgroundImage: `url("${UNSPLASH(item[3])}")` }} className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${i === active ? 'opacity-100' : 'opacity-0'}`} />
-              ))}
-            </div>
-            <Text variant="display" className="absolute bottom-4 left-5 text-(--red) max-[761px]:bottom-2 max-[761px]:text-[30px]!">
-              {time}
-            </Text>
-          </div>
-          <div ref={list}>
-            {DAY.map(([at, title, copy], i) => (
-              <article
-                key={at}
-                className={`flex min-h-[52vh] flex-col justify-center border-t border-[rgba(32,33,30,.14)] transition-opacity max-[761px]:min-h-0 max-[761px]:items-center max-[761px]:border-0 max-[761px]:py-12 max-[761px]:text-center max-[761px]:opacity-100 ${i === active ? 'opacity-100' : 'opacity-35'}`}
+    <section id="film">
+      <Container variant="padding2">
+        <Reveal
+          as={SecHeader}
+          useCenter
+          title="The school, in fifty seconds."
+          className="mb-9 max-md:mb-6"
+        />
+        <Reveal className="relative mx-auto aspect-video max-w-330 bg-charcoal shadow-shadow1">
+          {playing ? (
+            <video
+              src={VIDEO}
+              controls
+              autoPlay
+              playsInline
+              aria-label="TIS school film"
+              className="size-full"
+            />
+          ) : (
+            <button
+              type="button"
+              aria-label="Play the school film"
+              onClick={() => setPlaying(true)}
+              className="group relative size-full cursor-pointer"
+            >
+              <Image
+                src="/home-new/film-poster.webp"
+                alt=""
+                fill
+                sizes="(max-width: 767px) 100vw, 1320px"
+                className="object-cover"
+              />
+              <span className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
+              <span className="absolute left-1/2 top-1/2 grid size-23 -translate-1/2 place-items-center rounded-full bg-white text-3xl text-primary outline outline-offset-4 outline-white/70 transition-transform group-hover:scale-105 max-md:size-17 max-md:text-2xl">
+                <FiPlay fill="currentColor" className="ml-1" />
+              </span>
+              <Text
+                as="span"
+                variant="R12_16"
+                color="white"
+                className="absolute bottom-7 right-8 uppercase tracking-[.14em]! max-md:hidden"
               >
-                <time className="font-medium text-(--red)">{at}</time>
-                <Text as="h3" variant="subtitle" className="my-2 text-(--red)">
-                  {title}
-                </Text>
-                <Text variant="body" className="text-[#242521]">
-                  {copy}
-                </Text>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
+                Tulas International School
+              </Text>
+            </button>
+          )}
+        </Reveal>
+      </Container>
     </section>
   );
 };
 
 /* --------------------------------- sports --------------------------------- */
 
-const download = (id) => `https://unsplash.com/photos/${id}/download?force=true`;
-const photo = (id) => UNSPLASH(id).replace('w=900', 'w=1400');
+/* [file, name, photo position, filter, fit] */
 const SPORTS = [
-  ['Cricket', photo('photo-1531415074968-036ba1b575da')],
-  ['Football', photo('photo-1551958219-acbc608c6377')],
-  ['Basketball', photo('photo-1546519638-68e109498ffc')],
-  ['Volleyball', photo('photo-1592656094267-764a45160876')],
-  ['Swimming', photo('photo-1530549387789-4c1017266635')],
-  ['Lawn Tennis', photo('photo-1595435934249-5df7ed86e1c0')],
-  ['Squash', download('vvla8p0hXfc')],
-  ['Badminton', photo('photo-1626224583764-f87db24ac4ea')],
-  ['Table Tennis', download('JwxatcF2Oec')],
-  ['Boxing', download('sJ6az6-T1u8')],
-  ['Horse Riding', photo('photo-1553284965-83fd3e82fa5a')],
-  ['Shooting', download('jY9mXvA15W0')],
-  ['Athletics', photo('photo-1461896836934-ffe607ba8211')],
-  ['Yoga', photo('photo-1544367567-0f2fcb009e0b')],
-  ['Billiards', photo('photo-1756870238192-40d97ce7fcb7')],
+  ["cricket", "Cricket", "0% 50%"],
+  ["football", "Football", "50% 47%"],
+  ["basketball", "Basketball", "0% 48%"],
+  [
+    "volleyball",
+    "Volleyball",
+    "48% 50%",
+    "brightness(1.22) contrast(1.27) saturate(1.23)",
+  ],
+  ["swimming", "Swimming", "53% 50%"],
+  ["lawn-tennis", "Lawn Tennis"],
+  ["squash", "Squash", "38% 50%"],
+  ["badminton", "Badminton", "53% 50%"],
+  ["table-tennis", "Table Tennis", "0% 50%"],
+  [
+    "taekwondo",
+    "Taekwondo",
+    "50% 50%",
+    "brightness(1.13) contrast(1.12) saturate(1.10)",
+    "object-contain",
+  ],
+  [
+    "horse-riding",
+    "Horse Riding",
+    "70% 48%",
+    "brightness(1.22) contrast(1.27) saturate(1.23)",
+  ],
+  ["shooting-range", "Shooting Range", "100% 50%"],
+  ["cycling", "Cycling"],
+  ["hockey", "Hockey", "47% 50%"],
+  [
+    "billiards",
+    "Billiards",
+    "55% 52%",
+    "brightness(1.13) contrast(1.12) saturate(1.10)",
+  ],
+  ["archery", "Archery", "100% 50%"],
 ];
 
-const Sports = () => {
-  const [active, setActive] = useState(1);
-  const [seen, setSeen] = useState([1]);
-  const select = (i) => {
-    setActive(i);
-    setSeen((list) => (list.includes(i) ? list : [...list, i]));
-  };
-  return (
-    <section id="sports" className="grid min-h-[620px] grid-cols-2 bg-(--red) text-(--paper) max-[801px]:grid-cols-1">
-      <div className="relative overflow-hidden max-[801px]:min-h-[clamp(240px,68vw,330px)]">
-        {seen.map((i) => (
-          <span key={i} aria-hidden="true" style={{ backgroundImage: `url("${SPORTS[i][1]}")` }} className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${i === active ? 'opacity-100' : 'opacity-0'}`} />
-        ))}
-        <span className="absolute right-4 top-4 bg-(--paper) px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.1em] text-(--red)">{SPORTS[active][0]}</span>
-      </div>
-      <div className="p-[clamp(42px,5.2vw,78px)] max-[761px]:px-5">
-        <Text as="h2" variant="display">
-          ONE CAMPUS. <em className="block text-[#f6e9d8]">16+ SPORTS.</em>
-        </Text>
-        <Text variant="body" className="mt-4">
-          From first tries to serious competition, students can find their game across fields, courts, the pool and the shooting range.
-        </Text>
-        <div className="my-6 grid grid-cols-2 gap-x-6">
-          {SPORTS.map(([name], i) => (
-            <Button
-              key={name}
-              type="button"
-              aria-pressed={i === active}
-              onClick={() => select(i)}
-              onMouseEnter={() => select(i)}
-              onFocus={() => select(i)}
-              className={`justify-start! gap-3! border-b py-2 text-left text-sm hover:opacity-100 ${i === active ? 'border-(--gold) text-(--gold)' : 'border-white/28'}`}
-            >
-              <b className="w-6 text-[11px] font-medium">{String(i + 1).padStart(2, '0')}</b>
+const Sports = () => (
+  <section id="sports" className="bg-primary">
+    <Container variant="padding2" className="text-center">
+      <Reveal
+        as={SecHeader}
+        useCenter
+        removeBr
+        changeColor
+        title="One Campus."
+        highlight="16+ Sports."
+        para="From first tries to serious competition, students can find their game across fields, courts, the pool and the shooting range."
+        className="mb-8 max-md:mb-2"
+      />
+      <Carousel
+        changeColor
+        label="Sports"
+        className="lg:mx-0! lg:grid lg:grid-cols-8 lg:gap-x-4.5 lg:gap-y-7 lg:overflow-visible lg:px-0!"
+      >
+        {SPORTS.map(([file, name, position, filter, fit]) => (
+          <Reveal
+            as="figure"
+            key={file}
+            className="shrink-0 snap-start bg-paper p-1.5 pb-0 odd:rotate-[-1.4deg] even:rotate-[1.4deg] max-lg:w-39"
+          >
+            <div className="relative aspect-4/5 overflow-hidden bg-white">
+              <Image
+                src={`/home-new/sports/${file}.webp`}
+                alt=""
+                fill
+                sizes="160px"
+                style={{ objectPosition: position, filter }}
+                className={fit || "object-cover"}
+              />
+            </div>
+            <figcaption className="grid min-h-13 place-items-center text-[15px] uppercase leading-tight text-dark-red">
               {name}
-            </Button>
-          ))}
-          <Text variant="small" className="py-2">
-            <b className="mr-3">+</b>& more
-          </Text>
-        </div>
-        <Cta tone="paper" href={`${SITE}/beyond-academics/sports/`} aria-label="Explore sports at Tulas International School">
-          Explore sports ↗
-        </Cta>
-      </div>
-    </section>
-  );
-};
+            </figcaption>
+          </Reveal>
+        ))}
+      </Carousel>
+      <LinkButton
+        variant="white"
+        href="/beyond-academics/sports/"
+        className="mt-4"
+      >
+        Explore sports
+      </LinkButton>
+    </Container>
+  </section>
+);
 
-/* ---------------------------- events and awards --------------------------- */
+/* --------------------------------- parents -------------------------------- */
 
-const EVENTS = [
-  ['Annual Sports Day', 'Relive the Action', 'https://garhwalpost.in/tulas-international-school-hosts-11th-annual-sports-day/', 'photo-1526676037777-05a232554f77'],
-  ['Confluence: Annual Cultural Fest', 'Explore the Fest', `${SITE}/events/confluence/`, 'photo-1501386761578-eac5c94b800a'],
-  ['Founder’s Day', 'Discover the Tradition', `${SITE}/events/founders-day/`, 'photo-1529390079861-591de354faf5'],
-  ['38th National Games Torch Relay', 'See the Highlights', `${SITE}/events/national-games/`, 'photo-1551958219-acbc608c6377'],
-  ['Inter-House Folk Dance Competition', 'Watch the Performances', `${SITE}/events/celebrations/`, 'photo-1504609813442-a8924e83f76e'],
-  ['Ashirwad Ceremony', 'Discover the Ceremony', `${SITE}/events/celebrations/`, 'photo-1511632765486-a01980e01a18'],
+const PARENT_VIDEOS = "https://tis.edu.in/#:~:text=From%20The%20Parents";
+
+const VOICES = [
+  {
+    video: "Why would you recommend TIS to other parents?",
+    image: "video-why-recommend-tis",
+    length: "0:54",
+  },
+  {
+    quote:
+      "I would like to convey a big thanks to the Management and Teachers of Tulas International School for taking good care of my son.",
+    name: "Tashi Tsering",
+    relation: "Father of Jigmet Skaldon",
+    image: "tashi-tsering",
+  },
+  {
+    quote:
+      "Tulas gives a comprehensive environment for our child to grow. The sports, academics and extra-curricular activities have helped Krishna in knowing himself better.",
+    name: "Namita Agarwal",
+    relation: "Mother of Krishna Agarwal",
+    image: "namita-agarwal",
+  },
+  {
+    video: "Parent testimonial",
+    image: "video-parent-testimonial",
+    length: "0:22",
+  },
+  {
+    quote:
+      "Our experience is very amazing with school. Staff is very cooperative and supportive. Our son always admires the school whenever we talk with him.",
+    name: "Sandeep Kumar",
+    relation: "Father of Aryan",
+    image: "sandeep-kumar",
+  },
+  {
+    summary:
+      "Happy with her son’s experience, the teachers and the availability of Shweta Ma’am whenever support is needed.",
+    name: "Pinky Sharma",
+    relation: "Mother of Swastik Sharma",
+    image: "pinky-sharma",
+  },
+  {
+    video: "What about the educational growth in TIS?",
+    image: "video-educational-growth",
+    length: "0:54",
+  },
+  {
+    quote:
+      "TIS gives children excellent exposure and a well-planned academic experience.",
+    name: "Suresh Kumar",
+    relation: "Father of Aditya Kumar",
+    image: "suresh-kumar",
+  },
+  {
+    summary:
+      "Appreciates the helpfulness of Robin Sir and Shweta Ma’am and the teachers’ dedication to academics.",
+    name: "Mrs Urja Bhayani",
+    relation: "Mother of Shikha & Samarth Bhayani",
+    image: "mrs-urja-bhayani",
+  },
+  {
+    summary:
+      "Highlights the importance of safety, health, hygiene, academics, extracurricular opportunities and self-discipline when choosing a boarding school.",
+    name: "Amit Agrawal",
+    relation: "Father of Samruddhi Agrawal",
+    image: "amit-agrawal",
+  },
+  {
+    quote:
+      "It has been a wonderful journey for my daughter. The boarding facilities are excellent.",
+    name: "Ashu Arora",
+    relation: "Mother of Manisha Changrani",
+    image: "ashu-arora",
+  },
+  {
+    quote:
+      "We’re happy with the education, sports and recreational facilities at TIS.",
+    name: "Gulabdas Gupta",
+    relation: "Father of Annika Gulabdas Gupta",
+    image: "gulabdas-gupta",
+  },
+  {
+    summary:
+      "His visit to the campus reassured him that TIS was the right environment for his son.",
+    name: "Selendra K. Ajmera",
+    relation: "Father of Aman Ajmera",
+    image: "selendra-k-ajmera",
+  },
 ];
 
-const Events = () => (
-  <section id="campus" aria-labelledby="events-heading" className="py-[clamp(64px,7vw,96px)] text-center">
-    <div className={WRAP}>
-      <Text as="h2" id="events-heading" variant="title" className="text-(--red)">
-        EVENTS AT TIS
+const VOICE_CARD =
+  "w-[calc((100%-56px)/3)] shrink-0 snap-start border border-primary/12 bg-[#f8f2ee] max-lg:w-[calc((100%-28px)/2)] max-md:w-[84vw]";
+
+const VideoVoice = ({ video, image, length }) => (
+  <article className={`flex gap-4 p-2.5 ${VOICE_CARD}`}>
+    <a
+      href={PARENT_VIDEOS}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Watch: ${video}`}
+      className="relative aspect-9/16 h-77 max-h-full shrink-0 overflow-hidden bg-charcoal max-md:h-55"
+    >
+      <Image
+        src={`/home-new/parents/${image}.webp`}
+        alt=""
+        fill
+        sizes="175px"
+        className="object-cover"
+      />
+      <span className="absolute left-1/2 top-1/2 grid size-10 -translate-1/2 place-items-center rounded-full border border-white bg-primary text-white">
+        <FiPlay fill="currentColor" />
+      </span>
+      <span className="absolute bottom-2 right-2 bg-black/60 px-1.5 text-[11px] text-white">
+        {length}
+      </span>
+    </a>
+    <div className="flex flex-col items-start justify-center gap-2.5">
+      <Text variant="S12_16" color="primary" className="text-[10px]! uppercase">
+        Video testimonial
       </Text>
-      <Text variant="lead" className="mt-3 text-(--red)">
-        A year of performances, traditions, competition and community.
+      <Text
+        as="h3"
+        variant="R20_28"
+        color="dark-red"
+        className="max-md:text-lg! max-md:leading-6!"
+      >
+        {video}
       </Text>
+      <a
+        href={PARENT_VIDEOS}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-xs font-medium text-primary underline underline-offset-3"
+      >
+        Watch on TIS website ↗
+      </a>
     </div>
-    <Rail>
-      {EVENTS.map(([title, cta, href, image], i) => (
-        <RailCard key={title}>
-          <span aria-hidden="true" style={{ backgroundImage: `url("${UNSPLASH(image)}")` }} className="block aspect-[16/10] bg-cover bg-center max-[761px]:aspect-[4/3]" />
-          <Text variant="cardTitle" className="my-4 flex-1 text-(--red) max-[761px]:my-2 max-[761px]:text-sm!">
-            <b className="mr-2 font-normal max-[761px]:hidden">{String(i + 1).padStart(2, '0')}</b> {title}
-          </Text>
-          <Cta href={href} className="self-center max-[761px]:hidden!">
-            {cta} ↗
-          </Cta>
-        </RailCard>
-      ))}
-    </Rail>
-    <MoreLink href={`${SITE}/events/`} />
+  </article>
+);
+
+const ReviewVoice = ({ quote, summary, name, relation, image }) => (
+  <figure
+    className={`flex min-h-82 flex-col p-6 max-md:min-h-0 max-md:p-4.5 ${VOICE_CARD}`}
+  >
+    <Text variant="S12_16" color="primary" className="text-[10px]! uppercase">
+      {quote ? "Google review" : "Review summary"}
+    </Text>
+    <Text
+      as={quote ? "blockquote" : "p"}
+      variant="R16_24"
+      color="ink"
+      className="mb-5 mt-3 max-md:text-[15px]!"
+    >
+      {quote && (
+        <span
+          aria-hidden="true"
+          className="mr-1 font-serif text-3xl leading-0 text-primary"
+        >
+          “
+        </span>
+      )}
+      {quote || summary}
+    </Text>
+    <figcaption className="mt-auto flex items-center gap-2.5 border-t border-primary/12 pt-3">
+      <Image
+        src={`/home-new/parents/${image}.webp`}
+        alt=""
+        width={44}
+        height={44}
+        className="rounded-full"
+      />
+      <span className="text-[13px] font-semibold tracking-widest text-dark-red">
+        {name}
+        <span className="block text-[11px] font-normal tracking-normal text-muted">
+          {relation}
+        </span>
+      </span>
+    </figcaption>
+  </figure>
+);
+
+const Voices = () => (
+  <section id="voices">
+    <Container variant="padding2" className="text-center">
+      <Reveal
+        as={SecHeader}
+        useCenter
+        title="What Parents Say About TIS."
+        para="Parents share what TIS teachers, boarding life and opportunities have meant for their children."
+        paraClassName="text-muted!"
+        className="mb-4 max-md:mb-1"
+      />
+      <Carousel label="Parent testimonials" className="text-left">
+        {VOICES.map((voice) =>
+          voice.video ? (
+            <VideoVoice key={voice.image} {...voice} />
+          ) : (
+            <ReviewVoice key={voice.image} {...voice} />
+          ),
+        )}
+      </Carousel>
+      <a
+        href="https://tis.edu.in/#:~:text=Google%20Reviews"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-5 inline-block text-xs font-medium text-primary underline underline-offset-3"
+      >
+        Read the original Google reviews ↗
+      </a>
+    </Container>
   </section>
+);
+
+/* ----------------------------- awards and events -------------------------- */
+
+/* On phones the rail becomes a grid of four cards */
+const PHONE_GRID =
+  "max-md:grid max-md:grid-cols-2 max-md:overflow-visible max-md:[&>*]:w-auto max-md:[&>:nth-child(n+5)]:hidden";
+
+const ViewAll = ({ href, children }) => (
+  <div className="text-center md:hidden">
+    <LinkButton variant="red" href={href}>
+      {children}
+    </LinkButton>
+  </div>
 );
 
 const AWARDS = [
-  ['Education Today', 'Top 10 Best Boarding School of India', 'Awarded by Education Today in its nationwide ranking.', 'View Recognition'],
-  ['Golden Star Awards', 'Best Boarding School in Uttarakhand', 'Presented by Kirron Kher, Member of Parliament.', 'View Recognition'],
-  ['Discover Uttarakhand', 'Uttarakhand Icon Awards', 'Presented to Tulas International for educational excellence.', 'Discover the Award'],
+  {
+    image: "top-10-best-boarding-schools-of-india",
+    title: "Top 10 Boarding Schools in India",
+    copy: "Listed by Education Today in its boarding-school rankings.",
+  },
+  {
+    image: "best-boarding-school-in-uttarakhand",
+    title: "Best Boarding School in Uttarakhand",
+    copy: "Presented by Kirron Kher.",
+  },
+  {
+    image: "uttarakhand-icon-awards",
+    title: "Uttarakhand Icon Awards",
+    copy: "Presented to Tulas International for educational excellence.",
+  },
 ];
-const AWARDS_URL = `${SITE}/about-tis/awards-achievements/`;
-
-const SlotCard = ({ id, tag, title, copy, children }) => (
-  <RailCard className="px-3.5!">
-    <ImageSlot id={id} tag={tag} className="aspect-[16/10] max-[761px]:aspect-[4/3] max-[761px]:[&>span]:max-w-full" />
-    <Text as="h3" variant="cardTitle" className="mt-4 text-(--red) max-[761px]:mt-2 max-[761px]:text-sm!">
-      {title}
-    </Text>
-    <Text variant="small" className="mt-2 flex-1 max-[761px]:text-[11px]!">
-      {copy}
-    </Text>
-    {children}
-  </RailCard>
-);
 
 const Awards = () => (
-  <section id="awards" className="py-[clamp(58px,6.5vw,88px)] text-center">
-    <Heading variant="display" title={<>Recognised for <em>Excellence.</em></>} intro="Recognition for the education, care and opportunities we provide." introClass="whitespace-nowrap text-(--red) max-[701px]:whitespace-normal" className={WRAP} />
-    <Rail>
-      <RailCard className="items-center justify-center bg-(--red)! pb-10! text-(--paper) [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-22px),0_100%)]">
-        <span className="border border-(--gold) px-3 py-1 text-[11px] uppercase tracking-[.12em] text-(--gold)">Careers360 · 2024</span>
-        <Text as="strong" variant="display" className="my-3 text-[clamp(48px,6vw,84px)]! font-normal max-[761px]:text-[34px]!">
-          AAAA+
-        </Text>
-        <i aria-hidden="true" className="h-px w-16 bg-(--gold)" />
-        <Text as="h3" variant="cardTitle" className="mt-4 max-[761px]:text-sm!">
-          Residential School Rating
-        </Text>
-        <Text variant="small" className="mt-2 max-[761px]:text-[11px]!">
-          Careers360 rating for residential schools, 2024.
-        </Text>
-      </RailCard>
-      {AWARDS.map(([tag, title, copy, cta], i) => (
-        <SlotCard key={tag} id={`award-${i + 1}`} tag={tag} title={title} copy={copy}>
-          <Cta href={AWARDS_URL} className="mt-4 self-center max-[761px]:hidden!">
-            {cta} ↗
-          </Cta>
-        </SlotCard>
-      ))}
-    </Rail>
-    <MoreLink href={AWARDS_URL} />
+  <section id="awards">
+    <Container variant="padding2">
+      <Reveal
+        as={SecHeader}
+        useCenter
+        title="Recognised for Excellence."
+        para="Selected rankings and recognitions TIS has received over the years."
+        className="mb-4 max-md:mb-1"
+      />
+      <Carousel label="Awards" className={PHONE_GRID}>
+        <Reveal
+          as="article"
+          aria-label="Careers360 AAAA+ rating for residential schools, 2024"
+          className="flex w-115 shrink-0 rotate-[-1.2deg] snap-start flex-col items-center justify-center bg-primary p-6 pb-12 text-center text-paper [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-22px),0_100%)] max-md:px-3"
+        >
+          <span className="border border-gold/50 px-2.5 py-1.5 text-[10px] font-semibold uppercase leading-none tracking-widest text-gold max-md:hidden">
+            Careers360 · 2024
+          </span>
+          <Text
+            as="strong"
+            variant="B63_67"
+            weight="regular"
+            color="paper"
+            className="mt-4 font-serif"
+          >
+            AAAA+
+          </Text>
+          <span aria-hidden="true" className="mb-10 mt-4 h-0.5 w-9 bg-gold" />
+          <Text
+            as="h3"
+            variant="B24_28"
+            weight="regular"
+            color="paper"
+            className="max-md:text-[15px]! max-md:leading-tight!"
+          >
+            Residential School Rating
+          </Text>
+          <Text
+            variant="R16_24"
+            color="paper"
+            className="mt-2 max-md:text-sm! max-md:leading-normal!"
+          >
+            Careers360 rating for residential schools, 2024.
+          </Text>
+        </Reveal>
+        {AWARDS.map(({ image, title, copy }) => (
+          <PhotoCard
+            key={image}
+            contain
+            image={`/home-new/awards/${image}.webp`}
+            alt={title}
+            title={title}
+            copy={copy}
+            cta="View Award Details"
+            href={AWARDS_URL}
+          />
+        ))}
+      </Carousel>
+      <ViewAll href={AWARDS_URL}>View all awards</ViewAll>
+    </Container>
   </section>
 );
 
-/* ----------------------------- voices and guests -------------------------- */
-
-const VOICES = [
-  ['Tulas has helped Krishna grow through academics, sports and extracurricular activities.', 'Namita Agarwal', 'Mother of Krishna Agarwal', IMG('feature-03-career-guidance')],
-  ['I’m grateful to the management and teachers for taking such good care of my son.', 'Tashi Tsering', 'Father of Jigmet Skaldon', IMG('boarding-life')],
-  ['The staff are supportive and cooperative. Our son always speaks highly of the school.', 'Sandeep Kumar', 'Father of Aryan', IMG('feature-02-classroom')],
-  ['TIS gives children excellent exposure and a well-planned academic experience.', 'Suresh Kumar', 'Father of Aditya Kumar', IMG('academics-lab')],
-  ['It has been a wonderful journey for my daughter. The boarding facilities are excellent.', 'Ashu Arora', 'Mother of Manisha Changrani', IMG('feature-04-study-preparation')],
-  ['We’re happy with the education, sports and recreational facilities at TIS.', 'Gulabdas Gupta', 'Father of Annika Gulabdas Gupta', IMG('feature-01-campus')],
+/* [file, title, button, link, photo position] */
+const EVENTS = [
+  [
+    "annual-sports-day",
+    "Annual Sports Day",
+    "Relive the Action",
+    "https://garhwalpost.in/tulas-international-school-hosts-11th-annual-sports-day/",
+    "50% 45%",
+  ],
+  [
+    "confluence-annual-cultural-fest",
+    "Confluence: Annual Cultural Fest",
+    "Explore the Fest",
+    "/events/confluence/",
+  ],
+  [
+    "founders-day",
+    "Founder’s Day",
+    "Discover the Tradition",
+    "/events/founders-day/",
+  ],
+  [
+    "38th-national-games-torch-relay",
+    "38th National Games Torch Relay",
+    "See the Highlights",
+    "/events/national-games/",
+  ],
+  [
+    "inter-house-folk-dance-competition",
+    "Inter-House Folk Dance Competition",
+    "Watch the Performances",
+    "/events/celebrations/",
+  ],
+  [
+    "ashirwad-ceremony",
+    "Ashirwad Ceremony",
+    "Discover the Ceremony",
+    "/events/celebrations/",
+    "55% 47%",
+  ],
 ];
 
-const Voices = () => (
-  <section id="voices" className="bg-(--paper) py-[clamp(64px,7vw,108px)]">
-    <div className={WRAP}>
-      <Heading variant="display" title="What Families Say About TIS." intro="Hear from parents about the learning, care and community their children experience at TIS." className="mb-10 text-center" />
-      <div className="grid grid-cols-3 gap-[clamp(18px,2.4vw,32px)] max-[1001px]:grid-cols-2 max-[761px]:flex max-[761px]:snap-x max-[761px]:snap-mandatory max-[761px]:gap-3 max-[761px]:overflow-x-auto max-[761px]:pb-4">
-        {VOICES.map(([quote, name, relation, fallback], i) => (
-          <figure key={name} data-reveal className={`${REVEAL} flex flex-col border border-[rgba(169,8,45,.16)] bg-(--paper) p-3 ${SHADOW} odd:-rotate-[.9deg] even:rotate-[.9deg] max-[761px]:basis-[calc(50%-6px)] max-[761px]:shrink-0 max-[761px]:snap-start`}>
-            <ImageSlot id={`voice-${i + 1}`} fallback={fallback} className="aspect-[16/10] max-[761px]:aspect-[4/3]" />
-            <span aria-hidden="true" className="mt-2 text-[44px] leading-none text-(--red)">“</span>
-            <Text as="blockquote" variant="body" className="flex-1 font-serif italic max-[761px]:text-[13px]!">
-              {quote}
-            </Text>
-            <figcaption className="mt-4 text-sm font-semibold uppercase text-(--red) max-[761px]:text-[11px]">
-              {name} <span className="block font-serif font-normal normal-case italic text-(--muted)">{relation}</span>
-            </figcaption>
-          </figure>
+const Events = () => (
+  <section id="campus">
+    <Container variant="padding2">
+      <Reveal
+        as={SecHeader}
+        useCenter
+        title="Events at TIS"
+        para="Sports Day, Confluence and Founder’s Day bring competition, performance and celebration to the school calendar."
+        className="mb-4 max-md:mb-1"
+      />
+      <Carousel label="Events" className={PHONE_GRID}>
+        {EVENTS.map(([file, title, cta, href, position], i) => (
+          <PhotoCard
+            key={file}
+            image={`/home-new/events/${file}.webp`}
+            alt={title}
+            position={position}
+            title={
+              <span className="text-ink">
+                <b className="mr-2 font-sans text-[10px] font-normal tracking-widest text-primary">
+                  {String(i + 1).padStart(2, "0")}
+                </b>
+                {title}
+              </span>
+            }
+            cta={cta}
+            href={href}
+          />
         ))}
-      </div>
-    </div>
+      </Carousel>
+      <ViewAll href="/events/celebrations/">View all events</ViewAll>
+    </Container>
   </section>
 );
 
+/* --------------------------------- guests --------------------------------- */
+
+/* [file, field, name, about] */
 const GUESTS = [
-  ['Basketball', 'Vishesh Bhriguvanshi', 'Indian basketball captain and 2008 Asian Beach Games gold medallist.'],
-  ['Shooting', 'Prakashi & Chandro Tomar', 'The Shooter Dadis, celebrated national shooting medallists.'],
-  ['Archery', 'Abhishek Verma', 'Arjuna Awardee and Asian Games gold medallist in archery.'],
-  ['Archery', 'Aditi Gopichand Swami', 'Arjuna Awardee and world champion in compound archery.'],
+  [
+    "sakshi-malik",
+    "Wrestling",
+    "Sakshi Malik",
+    "Rio Olympic bronze medallist, Commonwealth Games silver medallist, Khel Ratna and Padma Shri awardee.",
+  ],
+  [
+    "vishesh-bhriguvanshi",
+    "Basketball",
+    "Vishesh Bhriguvanshi",
+    "Indian basketball captain and 2008 Asian Beach Games 3×3 gold medallist.",
+  ],
+  [
+    "prakashi-chandro-tomar",
+    "Shooting",
+    "Prakashi & Chandro Tomar",
+    "National shooting champions known as the Shooter Dadis; their story inspired Saand Ki Aankh.",
+  ],
+  [
+    "abhishek-verma",
+    "Archery",
+    "Abhishek Verma",
+    "Arjuna Award recipient and Asian Games gold medallist in compound archery.",
+  ],
+  [
+    "aditi-gopichand-swami",
+    "Archery",
+    "Aditi Gopichand Swami",
+    "World champion in compound archery and Arjuna Award recipient.",
+  ],
+  [
+    "jeevan-jyot-singh-teja",
+    "Archery",
+    "Jeevan Jyot Singh Teja",
+    "Archery coach honoured with the Dronacharya Award in 2022.",
+  ],
+  [
+    "ojas-pravin-deotale",
+    "Archery",
+    "Ojas Pravin Deotale",
+    "World champion in compound archery and 2023 Arjuna Award recipient.",
+  ],
+  [
+    "rajat-chauhan",
+    "Archery",
+    "Rajat Chauhan",
+    "Indian compound archer and 2016 Arjuna Award recipient.",
+  ],
+  [
+    "devendra-singh-bisht",
+    "Football",
+    "Devendra Singh Bisht",
+    "Selector for the Indian under-18 school football team.",
+  ],
+  ["manish-metani", "Football", "Manish Metani", "Indian football player."],
+  [
+    "saurabh-joshi",
+    "Digital creator",
+    "Saurabh Joshi",
+    "Popular YouTube vlogger and digital creator.",
+  ],
+  [
+    "arushi-nishank",
+    "Arts & environment",
+    "Arushi Nishank",
+    "Kathak dancer, actor, producer, environmental advocate and Sparsh Ganga national convener.",
+  ],
+  [
+    "laxmi-agarwal",
+    "Social impact",
+    "Laxmi Agarwal",
+    "Women’s empowerment advocate and founder of the Laxmi Foundation; her story inspired Chhapaak.",
+  ],
+  [
+    "dhan-singh-rawat",
+    "Public service",
+    "Dhan Singh Rawat",
+    "Education Minister, Uttarakhand.",
+  ],
+  [
+    "trivendra-singh-rawat",
+    "Public service",
+    "Trivendra Singh Rawat",
+    "Member of Parliament and former Chief Minister of Uttarakhand.",
+  ],
+  [
+    "subodh-uniyal",
+    "Public service",
+    "Subodh Uniyal",
+    "Uttarakhand minister associated with technical education and forests.",
+  ],
+  [
+    "dr-ramesh-pokhriyal-nishank",
+    "Public service",
+    "Dr Ramesh Pokhriyal Nishank",
+    "Former Union Education Minister and former Chief Minister of Uttarakhand.",
+  ],
+  [
+    "bhagat-singh-koshyari",
+    "Public service",
+    "Bhagat Singh Koshyari",
+    "Former Governor of Maharashtra and Goa, and former Chief Minister of Uttarakhand.",
+  ],
+  [
+    "dharmendra-pradhan",
+    "Public service",
+    "Dharmendra Pradhan",
+    "Union Education Minister.",
+  ],
+  [
+    "anurag-tripathi",
+    "Education",
+    "Anurag Tripathi",
+    "CBSE Secretary, as listed by TIS.",
+  ],
+  [
+    "arvind-pandey",
+    "Public service",
+    "Arvind Pandey",
+    "MLA and former Education Minister of Uttarakhand.",
+  ],
+  [
+    "namami-bansal",
+    "Administration",
+    "Namami Bansal",
+    "IAS officer and Municipal Commissioner, as listed by TIS.",
+  ],
+  [
+    "abhinav-kumar",
+    "Police leadership",
+    "Abhinav Kumar",
+    "Additional Director General and former DGP of Uttarakhand.",
+  ],
+  [
+    "janmejaya-khanduri",
+    "Police leadership",
+    "Janmejaya Khanduri",
+    "Inspector General, Dehradun, as listed by TIS.",
+  ],
+  [
+    "ashok-kumar",
+    "Police leadership",
+    "Ashok Kumar",
+    "Former Director General of Police, Uttarakhand.",
+  ],
+  [
+    "amit-kumar-sinha",
+    "Administration",
+    "Amit Kumar Sinha",
+    "ADG and Principal Secretary for Sports, as listed by TIS.",
+  ],
+  [
+    "sunil-uniyal-gama",
+    "Public service",
+    "Sunil Uniyal Gama",
+    "Former Mayor of Dehradun.",
+  ],
+  [
+    "sahdev-singh-pundir",
+    "Public service",
+    "Sahdev Singh Pundir",
+    "MLA, Sahaspur.",
+  ],
 ];
 
 const Guests = () => (
-  <section id="guests" className="py-[clamp(64px,7vw,108px)] text-center">
-    <header data-reveal className={`${REVEAL} ${WRAP}`}>
-      <Text variant="small" className="mb-2 font-serif uppercase tracking-[.14em] text-(--muted)">
-        Influential personalities on campus
-      </Text>
-      <Text as="h2" variant="title" className="text-(--red)">
-        Great People. Lasting Inspiration.
-      </Text>
-      <Text variant="lead" className="mx-auto mt-3 max-w-3xl text-(--muted)">
-        From sporting champions to cultural icons, the guests who visit TIS bring students face-to-face with remarkable journeys.
-      </Text>
-    </header>
-    <Rail>
-      {GUESTS.map(([tag, name, copy], i) => (
-        <SlotCard key={name} id={`guest-${i + 1}`} tag={tag} title={name} copy={copy} />
-      ))}
-    </Rail>
+  <section id="guests">
+    <Container variant="padding2" className="text-center">
+      <Reveal
+        as={SecHeader}
+        useCenter
+        title="Influential Personalities on Campus."
+        para="Athletes, artists, public figures and education leaders share their journeys, showing students different paths to achievement."
+        paraClassName="text-muted!"
+        className="mb-4 max-md:mb-1"
+      />
+      <Carousel
+        label="Influential personalities"
+        className="gap-5! text-left max-md:gap-3!"
+      >
+        {GUESTS.map(([file, field, name, about]) => (
+          <PhotoCard
+            key={file}
+            tilt={false}
+            image={`/home-new/guests/${file}.webp`}
+            alt={`${name} at TIS`}
+            position="50% 39%"
+            tag={field}
+            title={name}
+            copy={about}
+            className="w-79 max-md:w-43"
+          />
+        ))}
+      </Carousel>
+      <LinkButton
+        variant="red"
+        href="https://tis.edu.in/#:~:text=Influential%20Personalities%20On%20Campus"
+        className="mt-7"
+      >
+        Explore all personalities
+      </LinkButton>
+    </Container>
   </section>
 );
 
-/* ----------------------------- global pathways ---------------------------- */
+/* ---------------------------- global pathways ----------------------------- */
 
 const PARTNERS = [
-  ['trinity-college-london.png', 'Trinity College London', 'Speech, drama & music'],
-  ['inseec-u.png', 'INSEEC Business School', 'France · Higher education'],
-  ['highlands-islands.png', 'University of the Highlands and Islands', 'Scotland, UK'],
-  ['aaoa.jpg', 'Asian Academy of Aeronautics', 'Aviation & aerospace'],
-  ['autonoma-chile.png', 'Universidad Autónoma de Chile', 'Research & exchange'],
-  ['andorra.jpg', 'Universitat d’Andorra', 'European partner link'],
+  ["trinity-college-london", "Trinity College London", "Speech, drama & music"],
+  ["inseec-u", "INSEEC Business School", "France · Higher education"],
+  [
+    "university-highlands-islands",
+    "University of the Highlands and Islands",
+    "Scotland, UK",
+  ],
+  [
+    "asian-academy-of-aeronautics",
+    "Asian Academy of Aeronautics",
+    "Aviation & aerospace",
+  ],
+  [
+    "universidad-autonoma-de-chile",
+    "Universidad Autónoma de Chile",
+    "Research & exchange",
+  ],
+  ["universitat-andorra", "Universitat d’Andorra", "European partner link"],
 ];
-const DESTINATIONS = ['University of Texas · USA', 'University of Swansea · UK', 'Nova Scotia College · Canada', 'Canberra Business College · Australia', 'Middlesex University · Dubai', 'Karaganda Medical University'];
-const PATHWAY_CARD = 'border border-[rgba(169,8,45,.18)] border-t-[3px] border-t-(--red) bg-(--paper) p-[clamp(26px,3.4vw,48px)]';
+const DESTINATIONS = [
+  "University of Texas · USA",
+  "University of Swansea · UK",
+  "Nova Scotia College · Canada",
+  "Canberra Business College · Australia",
+  "Middlesex University · Dubai",
+  "Karaganda Medical University",
+];
 
 const GlobalPathways = () => (
-  <section id="global" className="bg-(--cream) py-[clamp(64px,7vw,108px)] max-[761px]:py-12">
-    <div className={WRAP}>
-      <Heading title="A World of Opportunity." intro="Global university links, cultural experiences and language learning help students explore opportunities beyond borders." introClass="mx-auto max-w-3xl text-(--red)" className="text-center" />
-      <div className="my-8 flex justify-center gap-12 text-center">
-        {[['12+', 'Global collaborations'], ['3+', 'Foreign languages']].map(([value, label]) => (
-          <div key={label}>
-            <Text as="strong" variant="display" className="block font-normal text-(--red)">
-              {value}
+  <section id="global" className="bg-cream">
+    <Container variant="padding2">
+      <Reveal
+        as={SecHeader}
+        useCenter
+        title="A World of Opportunity."
+        para="International institutions, study pathways and language-exam preparation introduce students to options beyond India."
+        paraClassName="max-w-140! text-ink!"
+        className="mb-12 max-md:mb-8"
+      />
+      <Reveal className="border-t-3 border-dark-red bg-paper p-12 shadow-[0_18px_42px_rgba(112,5,30,.06)] max-md:px-4.5 max-md:py-6">
+        <div className="flex gap-18 border-b border-primary/15 pb-6 max-md:justify-around max-md:gap-4 max-md:text-center">
+          {[
+            ["12+", "Global collaborations"],
+            ["3+", "Language exams"],
+          ].map(([value, label]) => (
+            <Text key={label} variant="R14_20" color="ink">
+              <span className="mr-2.5 font-serif text-[40px] leading-none text-primary max-md:mb-1 max-md:mr-0 max-md:block max-md:text-[29px]">
+                {value}
+              </span>
+              {label}
             </Text>
-            <Text variant="small">{label}</Text>
+          ))}
+        </div>
+        <div className="mt-9 grid grid-cols-[1.35fr_1fr] gap-14 max-lg:grid-cols-1 max-md:mt-7 max-md:gap-8 max-md:text-center">
+          <div className="lg:border-r lg:border-primary/15 lg:pr-14">
+            <Text
+              as="h3"
+              variant="R32_40"
+              color="primary"
+              className="uppercase max-md:text-2xl! max-md:leading-7!"
+            >
+              International Institutions & Programmes
+            </Text>
+            <Text variant="R16_24" color="ink" className="mt-2 max-md:text-sm!">
+              Institutions and programmes featured in the school’s international
+              learning activities.
+            </Text>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 border-t border-primary/15 text-left max-md:grid-cols-1">
+              {PARTNERS.map(([file, name, note]) => (
+                <li
+                  key={file}
+                  className="flex items-center gap-3 border-b border-primary/15 py-3.5"
+                >
+                  <span className="relative h-15 w-26 shrink-0 border border-primary/12 bg-white max-md:w-22.5">
+                    <Image
+                      src={`/home-new/logos/${file}.webp`}
+                      alt=""
+                      fill
+                      sizes="104px"
+                      className="object-contain p-1.5"
+                    />
+                  </span>
+                  <span className="text-[13px] font-semibold leading-snug max-md:text-sm">
+                    {name}
+                    <span className="mt-1 block text-[11px] font-normal text-muted max-md:text-[13px]">
+                      {note}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-        ))}
-      </div>
-      <div className="grid grid-cols-[1.15fr_minmax(300px,.85fr)] gap-6 max-[761px]:grid-cols-1">
-        <article data-reveal className={`${REVEAL} ${PATHWAY_CARD}`}>
-          <Text as="h3" variant="subtitle" className="text-(--red)">
-            Global University Partnerships
-          </Text>
-          <Text variant="body" className="mt-2">
-            Academic links that broaden learning and open doors to new opportunities.
-          </Text>
-          <ul className="mt-6 grid grid-cols-2 gap-4 max-[901px]:grid-cols-1">
-            {PARTNERS.map(([file, name, note]) => (
-              <li key={name} className="flex items-center gap-3">
-                <span className="grid h-12 w-[104px] shrink-0 place-items-center bg-white px-1">
-                  <Image src={`/home-new/university-${file}`} alt={`${name} logo`} width={104} height={48} className={`w-full object-contain ${file === 'aaoa.jpg' ? 'h-[52px]' : 'h-12'}`} />
-                </span>
-                <span className="text-sm font-semibold leading-snug">
+          <div>
+            <Text
+              as="h3"
+              variant="R32_40"
+              color="primary"
+              className="uppercase max-md:text-2xl! max-md:leading-7!"
+            >
+              Think Beyond Borders
+            </Text>
+            <Text variant="R16_24" color="ink" className="mt-2 max-md:text-sm!">
+              An introduction to possible higher-education destinations across
+              Europe, North America, Australia and the Middle East.
+            </Text>
+            <ul className="my-5 flex flex-wrap gap-2 max-md:grid max-md:grid-cols-2">
+              {DESTINATIONS.map((name) => (
+                <li
+                  key={name}
+                  className="grid place-items-center border border-primary/20 px-2.5 py-1.5 text-[11px] max-md:text-[13px] max-md:leading-snug"
+                >
                   {name}
-                  <small className="block font-normal text-(--muted)">{note}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </article>
-        <article data-reveal className={`${REVEAL} ${PATHWAY_CARD} flex flex-col items-start`}>
-          <Text as="h3" variant="subtitle" className="text-(--red)">
-            Think Beyond Borders
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#enquire"
+              className="border-b border-primary pb-1 text-xs font-medium uppercase tracking-widest text-primary"
+            >
+              Ask about study pathways
+            </a>
+          </div>
+        </div>
+        <div className="mt-8 flex items-center justify-between gap-4 border-l-3 border-gold bg-cream px-6 py-5 max-md:justify-center max-md:text-center">
+          <Text variant="R14_20" color="ink">
+            Preparation for DELE (Spanish), JLPT (Japanese) and TOEFL (English)
+            examinations.
           </Text>
-          <Text variant="body" className="mt-2">
-            Explore higher education pathways across Europe, North America, Australia and the Middle East.
+          <Text
+            variant="R20_28"
+            color="primary"
+            className="shrink-0 font-serif max-md:hidden"
+          >
+            3+ exams
           </Text>
-          <ul className="my-5 flex flex-wrap gap-2">
-            {DESTINATIONS.map((place) => (
-              <li key={place} className="border border-[rgba(169,8,45,.18)] px-3 py-1.5 text-xs">
-                {place}
-              </li>
-            ))}
-          </ul>
-          <LinkButton href="#enquire" className="text-xs font-semibold uppercase tracking-[.1em] text-(--red) underline underline-offset-4">
-            Explore study pathways ↗
-          </LinkButton>
-          <Text variant="small" className="mt-6 border-l-4 border-(--gold) bg-(--cream) p-4">
-            Preparation for DELE (Spanish), JLPT (Japanese) and TOEFL.
-          </Text>
-        </article>
-      </div>
-    </div>
+        </div>
+      </Reveal>
+    </Container>
   </section>
 );
 
-/* ------------------------------ tour and strip ---------------------------- */
+/* ---------------------------------- tour ---------------------------------- */
 
-const Tour = () => {
-  const section = useRef(null);
-  const art = useRef(null);
-  const splash = useRef(null);
-  useScrollFrame(() => {
-    const vh = window.innerHeight;
-    const box = section.current.getBoundingClientRect();
-    const p = clamp((vh - box.top) / (vh * 0.5 + box.height * 0.5));
-    art.current.style.translate = `0 ${(0.5 - p) * Math.min(34, vh * 0.045)}px`;
-    splash.current.reveal(reducedMotion() ? 1 : ease(p));
-  });
-  return (
-    <section ref={section} id="tour" className="relative isolate grid min-h-[clamp(500px,48vw,680px)] place-items-center overflow-hidden py-[clamp(84px,9vw,140px)] text-center">
-      <div ref={art} className="absolute -inset-y-10 inset-x-0 -z-20">
-        <Splash ref={splash} image={WELCOME_ART} width={1058} height={599} freq="0.025 0.035" octaves={2} seed={17} scale={34} radius={Math.hypot(1058, 599) * 0.72} fit="xMidYMid slice" className="size-full opacity-[.78]" />
-      </div>
-      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-[rgba(255,253,248,.8)] via-[rgba(255,253,248,.7)] to-[rgba(255,253,248,.84)]" />
-      <div data-reveal className={`${REVEAL} ${WRAP} flex flex-col items-center`}>
-        <Text as="h2" variant="title" className="text-(--red)">
-          Explore TIS, from anywhere.
-        </Text>
-        <Text variant="lead" className="mb-7 mt-4 max-w-2xl text-(--red)">
-          Take a closer look at our classrooms, labs, boarding houses and sports facilities.
-        </Text>
-        <Cta href="#enquire" className="-rotate-[.35deg]">
-          Ask About a Virtual Tour ↗
-        </Cta>
-      </div>
-    </section>
-  );
-};
-
-const WaStrip = () => (
-  <section aria-label="Prospectus on WhatsApp" className="bg-(--red) py-11 text-white">
-    <div className={`${WRAP} flex items-center justify-between gap-6 max-[761px]:flex-col max-[761px]:text-center`}>
-      <div>
-        <Text as="h2" variant="subtitle" className="text-[clamp(22px,2.7vw,40px)]!">
-          Planning for 2026–27?
-        </Text>
-        <Text variant="body" className="mt-1">
-          Get the prospectus, class availability and fee details on WhatsApp.
-        </Text>
-      </div>
-      <Cta tone="paper" href={WHATSAPP} className="shrink-0 text-(--ink)!">
-        Get prospectus on WhatsApp ↗
-      </Cta>
+const Tour = () => (
+  <section id="tour" className="relative overflow-hidden bg-primary">
+    <div
+      aria-hidden="true"
+      className="absolute inset-y-0 right-0 w-[58%] mask-[linear-gradient(90deg,transparent,#000_70%)] max-md:w-full max-md:opacity-45"
+    >
+      <Image
+        src="/home-new/virtual-tour.webp"
+        alt=""
+        fill
+        sizes="(max-width: 767px) 100vw, 60vw"
+        className="object-cover object-[50%_52%] opacity-70"
+      />
     </div>
+    <Container variant="padding2" className="relative">
+      <Reveal className="max-w-160 max-md:mx-auto max-md:flex max-md:flex-col max-md:items-center max-md:text-center">
+        <SecHeader
+          changeColor
+          title="Explore TIS,"
+          highlight="from anywhere."
+          highlightClassName="not-italic"
+          para="Ask our admissions team about viewing classrooms, labs, boarding houses and sports facilities remotely."
+          className="mb-6 max-md:items-center"
+        />
+        <LinkButton variant="white" href="#enquire">
+          Enquire About a Virtual Tour
+        </LinkButton>
+      </Reveal>
+    </Container>
   </section>
 );
 
 /* ----------------------------------- faq ---------------------------------- */
 
 const FAQS = [
-  ['How is student wellbeing supported?', 'Every student has a dedicated mentor, access to professional counselling and 24/7 on-campus medical assistance.'],
-  ['How does TIS balance academics and activities?', 'A structured school day brings together CBSE lessons, practical learning, clubs and sports. Ask admissions for the current timetable.'],
-  ['What does boarding include?', 'Boarding includes separate residential houses for boys and girls, five vegetarian meals, laundry, housekeeping and evening prep. Ask admissions to confirm current inclusions.'],
-  ['Which classes can apply?', 'Admissions are open for Classes IV–XII, subject to current class availability.'],
-  ['How can we understand the full cost?', 'Request the current fee schedule from admissions to review tuition, boarding, dining and other applicable charges.'],
+  [
+    "How is student wellbeing supported?",
+    "Every student has a dedicated mentor, access to professional counselling and 24/7 on-campus medical assistance.",
+  ],
+  [
+    "How does TIS balance academics and activities?",
+    "A structured school day brings together CBSE lessons, practical learning, clubs and sports. Ask admissions for the current timetable.",
+  ],
+  [
+    "What does boarding include?",
+    "Boarding includes separate residential houses for boys and girls, five vegetarian meals, laundry, housekeeping and evening prep. Ask admissions to confirm current inclusions.",
+  ],
+  [
+    "Which classes can apply?",
+    "Enquiries are welcome for Classes IV–XII. Please confirm the current intake and availability for each class with admissions.",
+  ],
+  [
+    "How can we understand the full cost?",
+    "Request the current fee schedule from admissions to review tuition, boarding, dining and other applicable charges.",
+  ],
 ];
 
 const Faq = () => {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" className="bg-(--cream) py-[clamp(64px,7vw,108px)]">
-      <div className={`${WRAP} grid grid-cols-[1fr_1.35fr] items-start gap-[7vw] max-[801px]:grid-cols-1`}>
-        <div data-reveal className={`${REVEAL} flex flex-col items-start`}>
-          <Text as="h2" variant="display" className="text-(--red)">
-            Choosing a Boarding School? Start Here.
-          </Text>
-          <Text variant="lead" className="my-5">
-            Get clear answers about student wellbeing, academics, boarding and fees.
-          </Text>
-          <Cta href="#enquire">Talk to admissions ↗</Cta>
-        </div>
-        <div>
+    <section id="faq" className="bg-cream">
+      <Container
+        variant="padding2"
+        className="grid grid-cols-[1fr_1.35fr] items-start gap-25 max-lg:grid-cols-1 max-lg:gap-8"
+      >
+        <Reveal className="flex flex-col items-start max-md:items-center max-md:text-center">
+          <SecHeader
+            title="Choosing a Boarding School? Start Here."
+            para="Get clear answers about student wellbeing, academics, boarding and fees."
+            className="mb-6 max-md:items-center"
+          />
+          <LinkButton variant="red" href="#enquire">
+            Talk to admissions
+          </LinkButton>
+        </Reveal>
+        <div className="border-t border-primary/25">
           {FAQS.map(([question, answer], i) => (
-            <div key={question} className="border-b border-[rgba(169,8,45,.22)]">
-              <Button
-                type="button"
-                aria-expanded={open === i}
-                aria-controls={`faq${i}`}
-                onClick={() => setOpen(open === i ? -1 : i)}
-                className="flex! w-full justify-between! gap-4! py-6 text-left text-(--red) hover:opacity-100 max-[761px]:py-[18px]"
-              >
-                <Text as="span" variant="cardTitle" className="text-[clamp(17px,1.5vw,22px)]!">
+            <div key={question} className="border-b border-primary/25">
+              <Text as="h3" variant="R20_28" color="primary">
+                <button
+                  type="button"
+                  aria-expanded={open === i}
+                  aria-controls={`faq-${i}`}
+                  onClick={() => setOpen(open === i ? -1 : i)}
+                  className="flex w-full items-center justify-between gap-5 py-5.5 text-left uppercase max-md:py-4.5"
+                >
                   {question}
-                </Text>
-                <span aria-hidden="true" className="text-2xl">{open === i ? '−' : '+'}</span>
-              </Button>
-              <Text id={`faq${i}`} variant="body" hidden={open !== i} className="pb-6">
+                  <span aria-hidden="true" className="font-sans">
+                    {open === i ? "−" : "+"}
+                  </span>
+                </button>
+              </Text>
+              <Text
+                id={`faq-${i}`}
+                hidden={open !== i}
+                variant="R16_24"
+                color="ink"
+                className="pb-6"
+              >
                 {answer}
               </Text>
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 };
 
 /* --------------------------------- enquire -------------------------------- */
 
-const Enquire = () => {
-  const [status, onSubmit] = useEnquiry();
-  const [scholar, setScholar] = useState(SCHOLAR[0]);
-  const label = 'flex flex-col gap-1.5 text-xs font-semibold uppercase tracking-[.06em] text-(--red)';
-  const input = 'w-full min-w-0 border border-[rgba(32,33,30,.2)] bg-white px-3 py-3 text-sm font-normal normal-case tracking-normal text-(--ink) max-[761px]:text-base';
-  return (
-    <section id="enquire" className="bg-(--red) py-[clamp(72px,8.5vw,120px)] text-white max-[761px]:pb-14 max-[761px]:pt-[58px]">
-      <div className={`${WRAP} grid grid-cols-2 items-start gap-[6vw] max-[761px]:grid-cols-1 max-[761px]:gap-10`}>
-        <div data-reveal className={REVEAL}>
-          <Text as="h2" variant="title">
-            Come See TIS for Yourself.
-          </Text>
-          <Text variant="lead" className="my-6">
-            Tell us about your child. Our admissions team will guide you through class availability, boarding and fees.
-          </Text>
-          <small className="mt-5 block text-xs uppercase tracking-[.1em] text-(--gold)">Admissions helpline</small>
-          <a href={PHONE} className="font-serif text-[28px] hover:text-(--gold)">
-            +91-9837983791
-          </a>
-          <small className="mt-5 block text-xs uppercase tracking-[.1em] text-(--gold)">Email</small>
-          <a href={MAIL} className="font-serif text-[28px] hover:text-(--gold)">
-            info@tis.edu.in
-          </a>
-          <small className="mt-5 block text-xs uppercase tracking-[.1em] text-(--gold)">Visit</small>
-          <Text variant="body">{ADDRESS}</Text>
-        </div>
-        <form onSubmit={onSubmit} className="flex rotate-[1.4deg] flex-col gap-4 bg-(--paper) p-[38px] text-(--ink) shadow-[0_28px_60px_rgba(0,0,0,.28)] transition-[rotate] hover:rotate-0 max-[761px]:rotate-0 max-[761px]:px-[18px] max-[761px]:py-6">
-          {FIELDS.map((field) => (
-            <label key={field.name} className={label}>
-              {field.label}
-              <Field field={field} className={input} />
-            </label>
-          ))}
-          <fieldset>
-            <legend className={`${label} mb-1.5`}>Boarding / Day scholar</legend>
-            <input type="hidden" name="type" value={scholar} />
-            <div className="grid grid-cols-2 gap-2">
-              {SCHOLAR.map((option) => (
-                <Button key={option} type="button" aria-pressed={scholar === option} onClick={() => setScholar(option)} className={`border border-(--ink) py-2.5 text-sm ${scholar === option ? 'bg-(--ink) text-white' : ''}`}>
-                  {option}
-                </Button>
-              ))}
+const Enquire = () => (
+  <section id="enquire" className="bg-primary text-white">
+    <Container
+      variant="padding2"
+      className="grid grid-cols-2 items-center gap-25 max-lg:gap-8 max-md:grid-cols-1"
+    >
+      <Reveal className="max-md:text-center">
+        <SecHeader
+          changeColor
+          title="Let’s Talk About Your Child."
+          para="Tell us about your child. Our admissions team will guide you through class availability, boarding and fees."
+          paraClassName="max-w-120 text-white!"
+          className="mb-7 max-md:items-center"
+        />
+        <div className="space-y-4">
+          {CONTACTS.map(({ label, text, href }) => (
+            <div key={label}>
+              <Text
+                variant="R12_16"
+                className="text-[10px]! uppercase tracking-[.14em]! text-white/75!"
+              >
+                {label}
+              </Text>
+              {href ? (
+                <a
+                  href={href}
+                  className="font-serif text-[28px] leading-tight hover:text-gold max-md:text-[22px]"
+                >
+                  {text}
+                </a>
+              ) : (
+                <Text variant="R16_24" color="white" className="font-serif">
+                  {text}
+                </Text>
+              )}
             </div>
-          </fieldset>
-          <Button type="submit" className={`self-start bg-(--red) text-white ${SUBMIT}`}>
-            Request a call back ↗
-          </Button>
-          <FormFooter status={status} linkClass="text-(--red)" />
-        </form>
-      </div>
-    </section>
-  );
-};
+          ))}
+        </div>
+      </Reveal>
+      <Reveal className="bg-paper p-9.5 shadow-[0_28px_60px_rgba(0,0,0,.28)] max-md:px-4 max-md:py-6">
+        <EnquiryForm />
+      </Reveal>
+    </Container>
+  </section>
+);
 
 /* --------------------------------- footer --------------------------------- */
 
-const EXPLORE = [
-  ['About', '#welcome'],
-  ['The Difference', '#difference'],
-  ['Boarding', '#day'],
-  ['Sports', '#sports'],
-  ['Global Alliances', '#global'],
-  ['Admission procedure', '#enquire'],
-  ['Fee structure', '#enquire'],
-  ['FAQs', '#faq'],
-  ['Mandatory disclosure', `${SITE}/cbse-documents/`],
-];
-const FOOT_CARD = 'bg-(--cream) px-9 py-[42px] text-(--red) max-[761px]:px-6 max-[761px]:py-8';
-
 const Footer = () => (
-  <footer id="footer" className="bg-[#1d1c1a] pb-6 pt-[85px] text-(--cream) max-[761px]:pt-[58px]">
-    <div className={WRAP}>
-      <div className="mb-[55px] grid grid-cols-[1fr_1.1fr_1.1fr] items-center gap-[38px] max-[1051px]:grid-cols-1">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <Image src="/home-new/tis-logo.png" alt="Tulas International School logo" width={1500} height={1784} className="h-auto max-h-[190px] w-[clamp(190px,19vw,290px)] object-contain" />
-          <Text variant="small">The Modern Gurukul · CBSE affiliation no. 3530370 · Co-educational · Dehradun</Text>
-        </div>
-        <div className={`${FOOT_CARD} -rotate-[2.2deg]`}>
-          <Text as="h4" variant="subtitle" className="mb-4">
-            Contact
-          </Text>
-          <Text variant="body">
-            <strong>Admissions helpline:</strong> <a href={PHONE}>+91-9837983791</a>
-            <br />
-            <strong>Email:</strong> <a href={MAIL}>info@tis.edu.in</a>
-          </Text>
-          <Text variant="body" className="mt-4">
-            {ADDRESS}
-          </Text>
-        </div>
-        <nav aria-label="Footer" className={`${FOOT_CARD} rotate-[1.8deg]`}>
-          <Text as="h4" variant="subtitle" className="mb-4">
-            Explore
-          </Text>
-          <ul className="grid grid-cols-2 gap-x-5 gap-y-2 text-sm">
-            {EXPLORE.map(([text, href]) => (
-              <li key={text}>
-                <a href={href} className="hover:underline">
-                  {text} →
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-      <div className="flex flex-wrap justify-between gap-3 border-t border-white/20 pt-[22px] text-[12.5px] opacity-85">
-        <span>© Tulas International School</span>
-        <span>Concept design. Photos to be updated.</span>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </div>
+  <footer id="footer" className="bg-dark-red text-[12.5px] text-paper">
+    <Container
+      variant="base"
+      className="flex justify-between gap-3 py-4 lg:px-14! max-md:flex-col max-md:items-center max-md:pb-18"
+    >
+      <span>© Tulas International School</span>
+      <nav aria-label="Footer links" className="flex gap-6 max-md:gap-4">
+        <Link href="/cbse-documents/">Mandatory disclosure</Link>
+        <a href="#faq">FAQs</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </Container>
   </footer>
 );
 
-const FloatingCta = () => (
-  <div className="fixed bottom-[18px] right-[18px] z-[80] flex max-[761px]:inset-x-0 max-[761px]:bottom-0">
-    {[
-      ['Enquire / apply ↗', '#enquire', 'bg-(--red) text-white [clip-path:polygon(12%_0,100%_0,100%_100%,12%_100%,0_50%)]'],
-      ['WhatsApp ↗', WHATSAPP, 'bg-(--teal) text-(--ink) [clip-path:polygon(0_0,88%_0,100%_50%,88%_100%,0_100%)]'],
-    ].map(([text, href, tone]) => (
-      <LinkButton key={href} href={href} className={`min-h-11 min-w-[150px] px-6 text-xs font-semibold uppercase tracking-[.06em] max-[761px]:h-[54px] max-[761px]:flex-1 max-[761px]:[clip-path:none] ${tone}`}>
-        {text}
-      </LinkButton>
-    ))}
-  </div>
-);
+/* Hidden while a contact form or the footer is on screen */
+const FloatingCta = () => {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const visible = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) =>
+        isIntersecting ? visible.add(target) : visible.delete(target),
+      );
+      setHidden(visible.size > 0);
+    });
+    ["contact", "enquire", "footer"].forEach((id) =>
+      observer.observe(document.getElementById(id)),
+    );
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      aria-label="Quick admissions actions"
+      role="group"
+      inert={hidden}
+      className={`fixed bottom-3.5 right-2.5 z-40 text-xs uppercase tracking-wider transition-[translate,opacity] duration-300 max-md:inset-x-0 max-md:bottom-0 max-md:grid max-md:grid-cols-2 max-md:font-semibold ${hidden ? "translate-y-20 opacity-0" : ""}`}
+    >
+      <a
+        href={WHATSAPP}
+        className="grid place-items-center bg-teal text-ink md:py-3 md:pl-9 md:pr-6 md:[clip-path:polygon(12%_0,100%_0,100%_100%,12%_100%,0_50%)] max-md:h-13.5"
+      >
+        WhatsApp
+      </a>
+      <a
+        href="#enquire"
+        className="grid h-13.5 place-items-center bg-primary text-white md:hidden"
+      >
+        Enquire Now
+      </a>
+    </div>
+  );
+};

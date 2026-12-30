@@ -13,7 +13,7 @@ export default function PastoralCareClient() {
         headerImg="/pages/boarding-life/pastoral-care/pastoral-care.webp"
         headerImgMobile="/pages/boarding-life/pastoral-care/pastoral-care-mobile.webp"
       />
-      <div className="m-auto w-[60%] px-0 py-12 font-['TT_Chocolates'] text-[clamp(18px,1.3vw,45px)] font-thin text-black upto-768:w-[80%] upto-768:text-[clamp(15px,4.5vw,30px)]">
+      <div className="m-auto w-[60%] px-0 py-12 font-['TT_Chocolates'] text-[clamp(18px,1.3vw,45px)] font-thin text-black max-[769px]:w-[80%] max-[769px]:text-[clamp(15px,4.5vw,30px)]">
         <strong className="font-black">
           At Tulas International School, we believe that your well-being is
           just as important as your academics. Our Pastoral Care team is here to

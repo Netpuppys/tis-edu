@@ -310,12 +310,12 @@ export default function FAQ() {
           <Image src="/common/doodles/line-img.webp" alt="" />
         </span>
       </h1>
-      <div className="mx-auto mb-12 w-[70%] cursor-pointer rounded-[22px] border-3 border-[#b90124] p-12 upto-768:w-[85%] upto-768:p-4">
+      <div className="mx-auto mb-12 w-[70%] cursor-pointer rounded-[22px] border-3 border-[#b90124] p-12 max-[769px]:w-[85%] max-[769px]:p-4">
         {questions.map((item, index) => (
           <div key={index} className="group/qa [box-shadow:0px_4px_20.6px_0px_rgba(0,0,0,0.25)]">
             <div
               onClick={() => toggleExpand(index)}
-              className={`mt-4 flex w-[96%] justify-between pt-[20px] pr-[30px] pb-0 pl-[30px] font-['PF_din_Display'] font-extralight tracking-[0.03em] text-[30px] leading-[35px] group-hover/qa:text-[rgb(0,158,158)] upto-1550:text-[27px] upto-768:w-[95%] upto-768:pt-[10px] upto-768:pr-[10px] upto-768:pl-[10px] upto-768:text-[15px] upto-768:leading-[20px] ${expanded === index ? "text-[#b90124]" : "text-black"}`}
+              className={`mt-4 flex w-[96%] justify-between pt-[20px] pr-[30px] pb-0 pl-[30px] font-['PF_din_Display'] font-extralight tracking-[0.03em] text-[30px] leading-[35px] group-hover/qa:text-[rgb(0,158,158)] max-[1551px]:text-[27px] max-[769px]:w-[95%] max-[769px]:pt-[10px] max-[769px]:pr-[10px] max-[769px]:pl-[10px] max-[769px]:text-[15px] max-[769px]:leading-[20px] ${expanded === index ? "text-[#b90124]" : "text-black"}`}
             >
               {item}
               <div className="group-hover/qa:animate-faq-bounce">
@@ -326,7 +326,7 @@ export default function FAQ() {
                 </div>
               </div>
             </div>
-            <div className={`overflow-hidden px-[30px] py-[10px] font-['PF_din_Display'] font-extralight tracking-[0.03em] text-[27px] leading-[35px] text-black [transition:max-height_0.6s_ease,opacity_0.6s_ease] upto-1550:text-[24px] upto-768:px-[10px] upto-768:pt-0 upto-768:pb-[10px] upto-768:text-[12px] upto-768:leading-[17px] [&_ul]:my-[0.3em] [&_ul]:pr-[40px] upto-768:[&_ul]:pl-[20px] ${expanded === index ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
+            <div className={`overflow-hidden px-[30px] py-[10px] font-['PF_din_Display'] font-extralight tracking-[0.03em] text-[27px] leading-[35px] text-black [transition:max-height_0.6s_ease,opacity_0.6s_ease] max-[1551px]:text-[24px] max-[769px]:px-[10px] max-[769px]:pt-0 max-[769px]:pb-[10px] max-[769px]:text-[12px] max-[769px]:leading-[17px] [&_ul]:my-[0.3em] [&_ul]:pr-[40px] max-[769px]:[&_ul]:pl-[20px] ${expanded === index ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
               {answers[index]}
             </div>
           </div>

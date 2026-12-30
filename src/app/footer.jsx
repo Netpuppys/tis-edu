@@ -15,14 +15,14 @@ const whiteLink = { textDecoration: "none", color: "#fff" };
 // Footer buttons: white on desktop; at <=768px three in a row, light grey.
 const FOOTER_BUTTON =
   "flex ml-[30%] mb-4 w-[180px] cursor-pointer self-center justify-center rounded-[5px] bg-white p-2 text-center font-['TT_Chocolates'] text-[25px] font-semibold text-[#b90124] transition-all duration-300 ease-[ease] hover:text-[#505050] "
-  + "upto-768:mb-0 upto-768:ml-auto upto-768:block upto-768:w-[calc(33%-15px)] upto-768:bg-[#efefefd8] upto-768:p-[0.2rem] upto-768:font-['PF_din_Display'] upto-768:text-[15px] upto-768:hover:text-[#b90124]";
+  + "max-[769px]:mb-0 max-[769px]:ml-auto max-[769px]:block max-[769px]:w-[calc(33%-15px)] max-[769px]:bg-[#efefefd8] max-[769px]:p-[0.2rem] max-[769px]:font-['PF_din_Display'] max-[769px]:text-[15px] max-[769px]:hover:text-[#b90124]";
 // Mobile footer link and social labels.
 const MOBILE_LINK_TEXT = "text-[0.875rem] leading-[1.5625rem] font-bold not-italic text-white capitalize";
 const [LANDLINE_1, LANDLINE_2] = CONTACT.landlines;
 
 function FooterButtons({ utmParams }) {
   return (
-    <div className="upto-768:mx-auto upto-768:my-4 upto-768:flex upto-768:w-full upto-768:flex-wrap upto-768:justify-between upto-768:gap-[15px]">
+    <div className="max-[769px]:mx-auto max-[769px]:my-4 max-[769px]:flex max-[769px]:w-full max-[769px]:flex-wrap max-[769px]:justify-between max-[769px]:gap-[15px]">
       <a target="_blank" href={EXTERNAL_LINKS.virtualTour} className={FOOTER_BUTTON}>
         Virtual Tour
       </a>
@@ -179,7 +179,7 @@ export default function Footer() {
   const utmParams = useUtmParams();
 
   return (
-    <footer className="z-999 box-border flex h-full w-full flex-row flex-wrap items-center justify-center gap-16 p-12 [background:linear-gradient(0deg,rgba(185,0,36,0.56)_0%,rgba(185,0,36,0.56)_100%),linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),url(/common/backgrounds/school-top-view.webp)_lightgray_50%_/_cover_no-repeat] upto-768:h-fit upto-768:flex-col upto-768:gap-[0.6rem] upto-768:border-t upto-768:border-b-12 upto-768:border-t-[#a41e34] upto-768:border-b-[#a41e34] upto-768:px-5 upto-768:py-12">
+    <footer className="z-999 box-border flex h-full w-full flex-row flex-wrap items-center justify-center gap-16 p-12 [background:linear-gradient(0deg,rgba(185,0,36,0.56)_0%,rgba(185,0,36,0.56)_100%),linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),url(/common/backgrounds/school-top-view.webp)_lightgray_50%_/_cover_no-repeat] max-[769px]:h-fit max-[769px]:flex-col max-[769px]:gap-[0.6rem] max-[769px]:border-t max-[769px]:border-b-12 max-[769px]:border-t-[#a41e34] max-[769px]:border-b-[#a41e34] max-[769px]:px-5 max-[769px]:py-12">
       <div className="contents max-md:hidden">
         <DesktopFooter utmParams={utmParams} />
       </div>

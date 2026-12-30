@@ -1,3 +1,4 @@
+import { Forum, Raleway } from "next/font/google";
 import "./globals.css";
 import ProvidersWrapper from "./providers";
 import ToastProvider from "@/components/common/toast/ToastProvider";
@@ -5,6 +6,19 @@ import { AnalyticsHead, AnalyticsNoScript, AnalyticsScripts } from "./scripts";
 import { JsonLd } from "@/lib/seo";
 import { SITE_SCHEMA } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/config";
+
+// Heading font: h1-h6 and `font-serif`.
+const forum = Forum({
+  variable: "--font-forum",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+// Text font: everything else (`font-sans`).
+const raleway = Raleway({
+  variable: "--font-raleway",
+  subsets: ["latin"],
+});
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -62,7 +76,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    <html
+      lang="en-IN"
+      className={`${forum.variable} ${raleway.variable} lining-nums`}
+    >
       <head>
         <JsonLd data={SITE_SCHEMA} />
         <AnalyticsHead />

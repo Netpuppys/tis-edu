@@ -86,12 +86,12 @@ Within a route folder, `page.jsx` is a server component that holds the page's me
 ```jsx
 import Image from "@/components/common/Image";
 
-<Image src="/pages/about-tis/awards-achievements/2023.png" alt="Award ceremony 2023" />
+<Image src="/pages/about-tis/awards-achievements/2023.webp" alt="Award ceremony 2023" />
 ```
 
 Width and height come from `src/lib/generated/image-sizes.json`, which is rebuilt on every `dev` and `build`, so there is no need for static imports. Use lowercase, hyphenated file names. Images are browser-cached for a week: when you replace an image, give the new file a new name.
 
-**Styling.** Tailwind v4 is configured in CSS: there is no `tailwind.config.js`. Colours, shadows and animations are theme tokens in `src/app/globals.css` (`bg-primary`, `text-navy`, `animate-nav-underline`, …); use the tokens rather than raw hex values in new code. Older sections still use the CSS files in `src/styles/`, imported by the component that needs them. The header is Tailwind only; its breakpoints are the `upto-1600` … `upto-768` variants (inclusive max-width).
+**Styling.** Tailwind v4 is configured in CSS: there is no `tailwind.config.js`. Colours, shadows and animations are theme tokens in `src/app/globals.css` (`bg-primary`, `text-navy`, `animate-nav-underline`, …); use the tokens rather than raw hex values in new code. Older sections still use the CSS files in `src/styles/`, imported by the component that needs them. The header is Tailwind only; its breakpoints are `max-[769px]:` style variants (one pixel up, so 768px itself is included).
 
 The site was designed on Tailwind v3, and `globals.css` keeps it looking the same on v4: v3 colours and font stacks, v3 border/placeholder/cursor defaults, element defaults in the base layer, and a `siblings:` variant that reproduces v3's `space-x/space-y` (`siblings:mt-4 siblings:mb-0` = v3 `space-y-4`). Tailwind v4 needs Safari 16.4+, Chrome 111+ or Firefox 128+.
 

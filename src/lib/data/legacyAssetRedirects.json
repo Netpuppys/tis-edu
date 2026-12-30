@@ -399,7 +399,7 @@
   "/ourhistory/silky.png": "/pages/about-tis/our-history/silky.webp",
   "/parents-testimonial/banner.png": "/pages/parent-testimonial/banner.webp",
   "/parents-testimonial/bannerMobile.png": "/pages/parent-testimonial/banner-mobile.webp",
-  "/phone_ringing.gif": "/pages/boarding-school/admission-open/phone-ringing.gif",
+  "/phone_ringing.gif": "/pages/boarding-school/admission-open/phone-ringing.webp",
   "/pictures/AtTIS.png": "/pages/home/at-tis.webp",
   "/pictures/Cpi6.jpg": "/pages/home/cpi6.webp",
   "/pictures/Cricket.png": "/common/sports/cricket.webp",
@@ -707,5 +707,7 @@
   "/workstations/stepUp.png": "/pages/digital-workstations/step-up.webp",
   "/workstations/steveJobs.png": "/pages/digital-workstations/steve-jobs.webp",
   "/workstations/tagore.png": "/pages/digital-workstations/tagore.webp",
+  "/logo.png": "/logo.webp",
+  "/school_logo.png": "/school_logo.webp",
   "/youtube.svg": "/common/social/youtube.svg"
 }

@@ -104,7 +104,7 @@ const validate = useCallback(() => {
           </div>
         )}
 
-        <div className="siblings:mt-4 siblings:mb-0">
+        <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
             <input type="text" name="name" value={form.name} onChange={handleChange}
@@ -142,7 +142,7 @@ const validate = useCallback(() => {
           </div>
 
           <button onClick={handlePay} disabled={loading || !checkoutReady}
-            className="mt-2 w-full rounded-lg bg-red-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+            className="w-full rounded-lg bg-red-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
             {loading ? 'Initiating...' : !checkoutReady ? 'Loading SDK...' : 'Proceed to Pay'}
           </button>
 

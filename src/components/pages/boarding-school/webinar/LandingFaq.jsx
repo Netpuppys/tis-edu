@@ -54,7 +54,7 @@ export default function LandingFaq() {
       ></div>
 
       {/* FAQ BOXES */}
-      <div className="siblings:mt-4 siblings:mb-0">
+      <div className="space-y-4">
         {faqs.map((item, index) => (
           <div
             key={index}
